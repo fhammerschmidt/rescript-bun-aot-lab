@@ -1,0 +1,6 @@
+       127ms  parsed
+       808ms  generated IR
+       262ms  rendered C
+     33528ms  compiled 16/16 units (using cc)
+       102ms  linked native (using cc)
+[34.9s] compiled entry.mjs -> /workspace/scratch/1791de3e6400/porf-check/pilot2/handwritten-ts/program (1.3MB)

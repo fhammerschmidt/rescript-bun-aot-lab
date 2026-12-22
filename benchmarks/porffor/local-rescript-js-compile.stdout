@@ -1,0 +1,6 @@
+       172ms  parsed
+       797ms  generated IR
+       327ms  rendered C
+     34030ms  compiled 16/16 units (using cc)
+       127ms  linked native (using cc)
+[35.5s] compiled entry.mjs -> /workspace/scratch/1791de3e6400/porf-check/pilot2/rescript-js/program (1.4MB)
