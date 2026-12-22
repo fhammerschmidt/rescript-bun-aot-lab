@@ -1,0 +1,527 @@
+{
+  "typed": [
+    {
+      "func": "perry_fn_kernel_mts__mix$spec_b_i32",
+      "lines": 153,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "llvm.fabs.f64": 3,
+        "llvm.expect.i1": 3,
+        "js_stack_overflow": 1
+      },
+      "slots": 2
+    },
+    {
+      "func": "perry_fn_kernel_mts__actionFor$spec_b",
+      "lines": 223,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "perry_checked_number_remainder": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 2,
+        "js_literal_shape_initialize": 2,
+        "perry_class_keys_kernel_mts____AnonShape_4fd05e7874563fd1": 2,
+        "js_ctor_return_override": 2
+      },
+      "slots": 2
+    },
+    {
+      "func": "perry_fn_kernel_mts__step$spec_b_i32",
+      "lines": 667,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_8": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_10": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "js_number_coerce": 1,
+        "llvm.fabs.f64": 2,
+        "llvm.expect.i1": 2,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_12": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__variants$spec_b_b",
+      "lines": 330,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4,
+        "perry_fn_kernel_mts__actionFor": 1,
+        "perry_fn_kernel_mts__step": 1,
+        "js_gc_loop_safepoint": 1
+      },
+      "slots": 8
+    },
+    {
+      "func": "perry_fn_kernel_mts__states$spec_b_b",
+      "lines": 555,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mts____AnonShape_757ce48faf1a04fa": 1,
+        "js_ctor_return_override": 1,
+        "llvm.fabs.f64": 5,
+        "llvm.expect.i1": 5,
+        "perry_fn_kernel_mts__actionFor$spec_b": 1,
+        "perry_fn_kernel_mts__applyState": 1,
+        "js_number_coerce": 1,
+        "js_is_truthy": 1,
+        "js_gc_loop_safepoint": 1
+      },
+      "slots": 7
+    },
+    {
+      "func": "perry_fn_kernel_mts__mix$generic",
+      "lines": 239,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 2,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__mix",
+      "lines": 58,
+      "counts": {
+        "perry_fn_kernel_mts__mix$spec_b_i32": 1,
+        "perry_fn_kernel_mts__mix$generic": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__actionFor$generic",
+      "lines": 249,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_dynamic_mod": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 2,
+        "js_literal_shape_initialize": 2,
+        "perry_class_keys_kernel_mts____AnonShape_4fd05e7874563fd1": 2,
+        "js_ctor_return_override": 2
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__actionFor",
+      "lines": 30,
+      "counts": {
+        "perry_fn_kernel_mts__actionFor$spec_b": 1,
+        "perry_fn_kernel_mts__actionFor$generic": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__step$generic",
+      "lines": 652,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_generic_52": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_generic_54": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "llvm.fabs.f64": 4,
+        "js_dynamic_bitand": 2,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_generic_56": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__step",
+      "lines": 40,
+      "counts": {
+        "js_param_type_guard": 1,
+        "perry_param_guard_kernel_mts_5_0": 1,
+        "perry_fn_kernel_mts__step$spec_b_i32": 1,
+        "perry_fn_kernel_mts__step$generic": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__variants$generic",
+      "lines": 404,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_string_addref_if_heap_string": 1,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4,
+        "perry_fn_kernel_mts__actionFor": 1,
+        "perry_fn_kernel_mts__step": 1
+      },
+      "slots": 5
+    },
+    {
+      "func": "perry_fn_kernel_mts__variants",
+      "lines": 45,
+      "counts": {
+        "perry_fn_kernel_mts__variants$spec_b_b": 1,
+        "perry_fn_kernel_mts__variants$generic": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__applyState",
+      "lines": 216,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "perry_fn_kernel_mts__step": 1,
+        "llvm.fabs.f64": 1,
+        "llvm.expect.i1": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mts____AnonShape_d9416eccad39c289": 1,
+        "js_ctor_return_override": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__states$generic",
+      "lines": 637,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mts____AnonShape_757ce48faf1a04fa": 1,
+        "js_ctor_return_override": 1,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 5,
+        "llvm.expect.i1": 5,
+        "perry_fn_kernel_mts__actionFor$spec_b": 1,
+        "perry_fn_kernel_mts__applyState": 1,
+        "js_number_coerce": 1,
+        "js_is_truthy": 1
+      },
+      "slots": 5
+    },
+    {
+      "func": "perry_fn_kernel_mts__states",
+      "lines": 45,
+      "counts": {
+        "perry_fn_kernel_mts__states$spec_b_b": 1,
+        "perry_fn_kernel_mts__states$generic": 1
+      },
+      "slots": 0
+    }
+  ],
+  "erased": [
+    {
+      "func": "perry_fn_kernel_mts__mix$spec_b_i32",
+      "lines": 178,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 3,
+        "llvm.expect.i1": 3
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__step$spec_b_i32",
+      "lines": 667,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_0": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_2": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "js_number_coerce": 1,
+        "llvm.fabs.f64": 2,
+        "llvm.expect.i1": 2,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_spec_b_i32_4": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__mix",
+      "lines": 239,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 2,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__actionFor",
+      "lines": 219,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_dynamic_mod": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 2,
+        "js_literal_shape_initialize": 2,
+        "perry_class_keys_kernel_mts____AnonShape_506fd87874dd8798": 2
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__step",
+      "lines": 652,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_14": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_16": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "llvm.fabs.f64": 4,
+        "js_dynamic_bitand": 2,
+        "perry_node_submod_str_perry_fn_kernel_mts__step_18": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mts__variants",
+      "lines": 447,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_string_addref_if_heap_string": 3,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4,
+        "perry_fn_kernel_mts__actionFor": 1,
+        "perry_fn_kernel_mts__step$spec_b_i32": 1
+      },
+      "slots": 7
+    },
+    {
+      "func": "perry_fn_kernel_mts__applyState",
+      "lines": 216,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "perry_fn_kernel_mts__step": 1,
+        "llvm.fabs.f64": 1,
+        "llvm.expect.i1": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mts____AnonShape_d9416eccad39c289": 1,
+        "js_ctor_return_override": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mts__states",
+      "lines": 689,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mts____AnonShape_11bd46bfb3b46d97": 1,
+        "js_ctor_return_override": 1,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_string_addref_if_heap_string": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 5,
+        "llvm.expect.i1": 5,
+        "perry_fn_kernel_mts__actionFor": 1,
+        "perry_fn_kernel_mts__applyState": 1,
+        "js_number_coerce": 2,
+        "js_is_truthy": 1
+      },
+      "slots": 7
+    }
+  ],
+  "js": [
+    {
+      "func": "perry_fn_kernel_mjs__mix$spec_b_i32",
+      "lines": 178,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 3,
+        "llvm.expect.i1": 3
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mjs__step$spec_b_i32",
+      "lines": 667,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_spec_b_i32_0": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_spec_b_i32_2": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "js_number_coerce": 1,
+        "llvm.fabs.f64": 2,
+        "llvm.expect.i1": 2,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_spec_b_i32_4": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mjs__mix",
+      "lines": 239,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_dynamic_mul": 2,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mjs__actionFor",
+      "lines": 219,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_dynamic_mod": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 2,
+        "js_literal_shape_initialize": 2,
+        "perry_class_keys_kernel_mjs____AnonShape_506fd87874dd8798": 2
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mjs__step",
+      "lines": 652,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_value_typeof_tag": 1,
+        "js_set_call_location": 3,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_14": 1,
+        "perry_probe_get": 3,
+        "js_object_get_field_value": 3,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_16": 1,
+        "js_dynamic_string_or_number_add": 1,
+        "llvm.fabs.f64": 4,
+        "js_dynamic_bitand": 2,
+        "perry_node_submod_str_perry_fn_kernel_mjs__step_18": 1,
+        "js_dynamic_sub": 1
+      },
+      "slots": 0
+    },
+    {
+      "func": "perry_fn_kernel_mjs__variants",
+      "lines": 447,
+      "counts": {
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "js_string_addref_if_heap_string": 3,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 4,
+        "llvm.expect.i1": 4,
+        "perry_fn_kernel_mjs__actionFor": 1,
+        "perry_fn_kernel_mjs__step$spec_b_i32": 1
+      },
+      "slots": 7
+    },
+    {
+      "func": "perry_fn_kernel_mjs__applyState",
+      "lines": 216,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "perry_fn_kernel_mjs__step": 1,
+        "llvm.fabs.f64": 1,
+        "llvm.expect.i1": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mjs____AnonShape_d9416eccad39c289": 1,
+        "js_ctor_return_override": 1
+      },
+      "slots": 1
+    },
+    {
+      "func": "perry_fn_kernel_mjs__states",
+      "lines": 689,
+      "counts": {
+        "llvm.threadlocal.address.p0": 1,
+        "PERRY_INLINE_ARENA_STATE": 1,
+        "llvm.read_register.i64": 1,
+        "js_stack_overflow": 1,
+        "perry_birth_class": 1,
+        "js_literal_shape_initialize": 1,
+        "perry_class_keys_kernel_mjs____AnonShape_11bd46bfb3b46d97": 1,
+        "js_ctor_return_override": 1,
+        "js_rel_lt": 1,
+        "js_gc_loop_safepoint": 2,
+        "js_string_addref_if_heap_string": 2,
+        "js_dynamic_mul": 1,
+        "llvm.fabs.f64": 5,
+        "llvm.expect.i1": 5,
+        "perry_fn_kernel_mjs__actionFor": 1,
+        "perry_fn_kernel_mjs__applyState": 1,
+        "js_number_coerce": 2,
+        "js_is_truthy": 1
+      },
+      "slots": 7
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[trace] LLVM IR → /home/runner/work/_temp/perry-trace/typed/.perry-trace/llvm
+Collecting modules...
+Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports
+Generating code...
+Asset manifest: /home/runner/work/_temp/perry-trace/typed/node_modules/.cache/perry/assets.json
+Linking (runtime-only)...
+Wrote executable: /home/runner/work/_temp/perry-trace/typed/program
+Binary size: 9.6MB
+[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.7 GiB memory (MemAvailable 14.2 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)
+[perry] codegen: largest module estimate 0.33 GiB (kernel.mts); total 0.6 GiB over 2 modules
+  decompressing bundled libperry_runtime.a (one-time; cached under /home/runner/.cache/perry/libs/ad6f09-1dc09d84)
+[perry] codegen: births pre-pass (resident 65 MiB)
+[perry] codegen: births pre-pass done in 0.0s (resident 71 MiB)
+[perry] codegen: whole-program facts (resident 71 MiB)
+[perry] codegen: whole-program facts done in 0.0s (resident 75 MiB)
+[perry] codegen: module options (resident 75 MiB)
+[perry] codegen: module options done in 0.0s (resident 75 MiB)
+perry: in-process LLVM backend active (LLVM 22.1.8)
+[perry] codegen: modules finished 1/2 (50%; 0.1 min elapsed; ETA ~0.1 min)
+[perry] codegen: modules finished 2/2 (100%; 0.1 min elapsed; ETA ~0.0 min)
+  decompressing bundled libperry_stdlib.a (one-time; cached under /home/runner/.cache/perry/libs/157d023-1dc09d84)
