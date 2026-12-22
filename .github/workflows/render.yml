@@ -1,0 +1,46 @@
+name: Raylib app responsiveness
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'render-benchmark/**'
+      - '.github/workflows/render.yml'
+      - 'benchmarks/current-compiler.json'
+permissions:
+  contents: read
+concurrency:
+  group: render-benchmark
+  cancel-in-progress: true
+jobs:
+  render:
+    name: Five app variants on one display
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+      - name: Install native graphics build tools and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libxext-dev libxfixes-dev xvfb xauth xdotool mesa-utils
+      - name: Pin ReScript and Bun, build identical raylib application variants
+        run: |
+          bash benchmarks/prepare-current.sh
+          bash benchmarks/install-bun.sh "$PWD/.toolchain/bun"
+          bash render-benchmark/build.sh
+      - name: Measure process-to-first-swap, frame intervals and input response
+        run: xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 node render-benchmark/measure.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: raylib-benchmark
+          path: |
+            render-benchmark/results/
+            render-benchmark/generated/js/Scene.mjs
+            render-benchmark/generated/ts/Scene.mts
+            benchmarks/generated/receipt.json
+          retention-days: 14
+          if-no-files-found: warn
