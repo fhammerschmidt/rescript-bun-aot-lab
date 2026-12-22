@@ -1,0 +1,53 @@
+0000000009c6cb00 t (module) benchmarks/generated/ts/Kernel.mts
+0000000009c6cb20 t actionFor benchmarks/generated/ts/Kernel.mts:71 GenericCallEntry
+0000000009c6cb2c t actionFor benchmarks/generated/ts/Kernel.mts:71
+0000000009c6cbaa t applyState benchmarks/generated/ts/Kernel.mts:187 GenericCallEntry
+0000000009c6cbb6 t applyState benchmarks/generated/ts/Kernel.mts:187
+0000000009c6cbfb t ast benchmarks/generated/ts/Kernel.mts:141 ParameterGuard
+0000000009c6cc1e t ast benchmarks/generated/ts/Kernel.mts:141
+0000000009c6d35c t ast benchmarks/generated/ts/Kernel.mts:141 SlowBody
+0000000009c6d4fc t checksum benchmarks/generated/ts/Kernel.mts:174 GenericCallEntry
+0000000009c6d508 t checksum benchmarks/generated/ts/Kernel.mts:174
+0000000009c6d84e t closures benchmarks/generated/ts/Kernel.mts:182
+0000000009c6d8d6 t collections benchmarks/generated/ts/Kernel.mts:265
+0000000009c6d996 t evaluate benchmarks/generated/ts/Kernel.mts:130 GenericCallEntry
+0000000009c6d9a2 t evaluate benchmarks/generated/ts/Kernel.mts:130
+0000000009c6e1c6 t loop benchmarks/generated/ts/Kernel.mts:149 GenericCallEntry
+0000000009c6e1d2 t loop benchmarks/generated/ts/Kernel.mts:149
+0000000009c6e406 t makeAst benchmarks/generated/ts/Kernel.mts:110 GenericCallEntry
+0000000009c6e412 t makeAst benchmarks/generated/ts/Kernel.mts:110
+0000000009c6e532 t makeRows benchmarks/generated/ts/Kernel.mts:48 GenericCallEntry
+0000000009c6e53e t makeRows benchmarks/generated/ts/Kernel.mts:48
+0000000009c6e8a6 t makeValues benchmarks/generated/ts/Kernel.mts:166 GenericCallEntry
+0000000009c6e8b2 t makeValues benchmarks/generated/ts/Kernel.mts:166
+0000000009c6ec8a t mix benchmarks/generated/ts/Kernel.mts:34 GenericCallEntry
+0000000009c6ecf6 t mix benchmarks/generated/ts/Kernel.mts:34
+0000000009c6ed8d t numeric benchmarks/generated/ts/Kernel.mts:38 ParameterGuard
+0000000009c6edb0 t numeric benchmarks/generated/ts/Kernel.mts:38
+0000000009c6f05c t numeric benchmarks/generated/ts/Kernel.mts:38 SlowBody
+0000000009c6f179 t options benchmarks/generated/ts/Kernel.mts:257 ParameterGuard
+0000000009c6f19c t options benchmarks/generated/ts/Kernel.mts:257
+0000000009c6fa8a t options benchmarks/generated/ts/Kernel.mts:257 SlowBody
+0000000009c6fbd6 t reconcile benchmarks/generated/ts/Kernel.mts:272 GenericCallEntry
+0000000009c6fbf0 t reconcile benchmarks/generated/ts/Kernel.mts:272
+0000000009c70044 t records benchmarks/generated/ts/Kernel.mts:61
+0000000009c70294 t states benchmarks/generated/ts/Kernel.mts:196
+0000000009c70b9c t step benchmarks/generated/ts/Kernel.mts:90 GenericCallEntry
+0000000009c70ba8 t step benchmarks/generated/ts/Kernel.mts:90
+0000000009c70cc2 t tail benchmarks/generated/ts/Kernel.mts:162
+0000000009c70d0c t ui benchmarks/generated/ts/Kernel.mts:288
+0000000009c70f3e t unwrap benchmarks/generated/ts/Kernel.mts:241 GenericCallEntry
+0000000009c70f4a t unwrap benchmarks/generated/ts/Kernel.mts:241
+0000000009c71035 t variants benchmarks/generated/ts/Kernel.mts:100 ParameterGuard
+0000000009c71058 t variants benchmarks/generated/ts/Kernel.mts:100
+0000000009c71540 t variants benchmarks/generated/ts/Kernel.mts:100 SlowBody
+0000000009c7167c t wrapped benchmarks/generated/ts/Kernel.mts:212 GenericCallEntry
+0000000009c71688 t wrapped benchmarks/generated/ts/Kernel.mts:212
+0000000009c71768 t fn benchmarks/generated/ts/Kernel.mts:183 GenericCallEntry
+0000000009c717c8 t fn benchmarks/generated/ts/Kernel.mts:183
+0000000009c717fe t (anonymous) benchmarks/generated/ts/Kernel.mts:267 GenericCallEntry
+0000000009c7185a t (anonymous) benchmarks/generated/ts/Kernel.mts:267
+0000000009c7190e t (anonymous) benchmarks/generated/ts/Kernel.mts:268 GenericCallEntry
+0000000009c7196e t (anonymous) benchmarks/generated/ts/Kernel.mts:268
+0000000009c719a4 t (anonymous) benchmarks/generated/ts/Kernel.mts:269 GenericCallEntry
+0000000009c71a5c t (anonymous) benchmarks/generated/ts/Kernel.mts:269

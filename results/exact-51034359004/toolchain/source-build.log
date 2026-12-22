@@ -1,0 +1,74 @@
+No configuration file found, using built-in defaults.
+Checking for available remotes: rsync and local, git, mercurial.
+  - you won't be able to use darcs repositories unless you install the darcs command on your system.
+
+[ERROR] Sandboxing is not working on your platform ubuntu:
+        "~/work/rescript-bun-aot-lab/rescript-bun-aot-lab/.toolchain/opam/opam-init/hooks/sandbox.sh build sh -c echo SUCCESS | tee check-write" exited with code 1 "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted"
+Do you want to disable it?  Note that this will result in less secure package builds, so please ensure that you have some other isolation mechanisms in place (such as running within a container or virtual machine). [y/N] y
+
+<><> Fetching repository information ><><><><><><><><><><><><><><><><><><><><><>
+[default] Initialised
+
+<><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
+Switch invariant: ["ocaml-base-compiler" {= "5.5.2"}]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed base-bigarray.base
+∗ installed base-threads.base
+∗ installed base-unix.base
+∗ installed compiler-cloning.enabled
+∗ installed ocaml-options-vanilla.1
+⬇ retrieved ocaml.5.5.2  (https://opam.ocaml.org/cache)
+⬇ retrieved ocaml-compiler.5.5.2  (https://opam.ocaml.org/cache)
+∗ installed ocaml-compiler.5.5.2
+∗ installed ocaml-base-compiler.5.5.2
+∗ installed ocaml.5.5.2
+∗ installed base-domains.base
+∗ installed base-effects.base
+∗ installed base-nnp.base
+Done.
+
+<><> ocaml-compiler.5.5.2 installed successfully ><><><><><><><><><><><><><><><>
+=> This switch had to be compiled from sources, but future switches with the 🐌
+   same compiler version and configuration should assemble instantly.
+# To update the current shell environment, run: eval $(opam env --switch=5.5.2)
+The following actions will be performed:
+=== install 11 packages
+  ∗ cppo                1.8.0
+  ∗ dune                3.25.0
+  ∗ ocaml-compiler-libs v0.17.0
+  ∗ ocamlfind           1.9.9~preview
+  ∗ ppx_derivers        1.2.1
+  ∗ ppx_deriving        6.2.0
+  ∗ ppx_gen_rec         2.0.0
+  ∗ ppxlib              0.39.0
+  ∗ sexplib0            v0.17.0
+  ∗ wtf8                1.0.2
+  ∗ yojson              3.0.0
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved ocaml-compiler-libs.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved cppo.1.8.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_derivers.1.2.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ocamlfind.1.9.9~preview  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_deriving.6.2.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_gen_rec.2.0.0  (https://opam.ocaml.org/cache)
+⬇ retrieved sexplib0.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved dune.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved wtf8.1.0.2  (https://opam.ocaml.org/cache)
+⬇ retrieved ppxlib.0.39.0  (https://opam.ocaml.org/cache)
+⬇ retrieved yojson.3.0.0  (https://opam.ocaml.org/cache)
+∗ installed ocamlfind.1.9.9~preview
+∗ installed dune.3.25.0
+∗ installed ppx_derivers.1.2.1
+∗ installed sexplib0.v0.17.0
+∗ installed cppo.1.8.0
+∗ installed wtf8.1.0.2
+∗ installed ocaml-compiler-libs.v0.17.0
+∗ installed yojson.3.0.0
+∗ installed ppxlib.0.39.0
+∗ installed ppx_gen_rec.2.0.0
+∗ installed ppx_deriving.6.2.0
+Done.
+# To update the current shell environment, run: eval $(opam env)
+<repo>/.toolchain/rescript/_build/default/compiler/bsc/rescript_compiler_main.exe

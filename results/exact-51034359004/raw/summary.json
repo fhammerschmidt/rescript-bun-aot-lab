@@ -1,0 +1,1955 @@
+{
+  "date": "2026-12-22T10:35:47.780Z",
+  "hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical": 4,
+    "os": "linux",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "memoryBytes": 16760320000
+  },
+  "settings": {
+    "runs": 15,
+    "n": "20000",
+    "repetitions": "8",
+    "warmups": "3"
+  },
+  "pipelines": {
+    "handwritten-ts-aot": {
+      "mode": "aot",
+      "extraFlags": [],
+      "kernel": "./handwritten.ts",
+      "entry": "./.work/handwritten-ts-aot/entry.mjs",
+      "compileTrialsMs": [
+        300.878808,
+        248.36927599999945,
+        268.8909219999987,
+        251.6409590000003,
+        256.59350599999925
+      ],
+      "executableBytes": 71200528,
+      "explain": {
+        "accesses": {
+          "byName": 7,
+          "tested": 12,
+          "free": 34,
+          "testedSlotOnly": 3,
+          "provenWithoutAnyTest": 28,
+          "needNoFix": 5
+        },
+        "dependencyAccesses": {
+          "byName": 0,
+          "tested": 0,
+          "free": 0,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 0,
+          "needNoFix": 0
+        },
+        "calls": {
+          "unknown": 10,
+          "guarded": 0,
+          "proven": 22
+        },
+        "causes": 23
+      },
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 256.59350599999925,
+          "p95": 300.878808
+        },
+        "startupMs": {
+          "median": 5.056547999999566,
+          "p95": 6.192001000000118
+        },
+        "maxRSSKiB": {
+          "median": 38592,
+          "p95": 40280
+        },
+        "throughput": {
+          "numeric": {
+            "median": 605129989.4858667,
+            "p95": 607944312.3009932
+          },
+          "records": {
+            "median": 23105497.245463707,
+            "p95": 28231411.468234546
+          },
+          "variants": {
+            "median": 85693290.85802557,
+            "p95": 111127780.27815287
+          },
+          "ast": {
+            "median": 8694462.35564068,
+            "p95": 9028170.996944247
+          },
+          "tail": {
+            "median": 628027287.7856454,
+            "p95": 630877511.1882274
+          },
+          "closures": {
+            "median": 75934000.06549285,
+            "p95": 96574618.98294841
+          },
+          "states": {
+            "median": 73940570.266648,
+            "p95": 74908576.42336835
+          },
+          "options": {
+            "median": 109129798.98291028,
+            "p95": 110106390.29962718
+          },
+          "collections": {
+            "median": 23989009.43532722,
+            "p95": 24658088.631342005
+          },
+          "ui": {
+            "median": 55213862.26833035,
+            "p95": 58189541.520965554
+          }
+        }
+      }
+    },
+    "rescript-js-aot": {
+      "mode": "aot",
+      "extraFlags": [],
+      "kernel": "./generated/js/Kernel.mjs",
+      "entry": "./.work/rescript-js-aot/entry.mjs",
+      "compileTrialsMs": [
+        305.214239,
+        255.80421000000024,
+        249.0546119999999,
+        254.25054699999964,
+        255.26038900000094
+      ],
+      "executableBytes": 71085840,
+      "explain": {
+        "accesses": {
+          "byName": 8,
+          "tested": 2,
+          "free": 33,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 24,
+          "needNoFix": 3
+        },
+        "dependencyAccesses": {
+          "byName": 0,
+          "tested": 0,
+          "free": 0,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 0,
+          "needNoFix": 0
+        },
+        "calls": {
+          "unknown": 9,
+          "guarded": 0,
+          "proven": 29
+        },
+        "causes": 10
+      },
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 255.26038900000094,
+          "p95": 305.214239
+        },
+        "startupMs": {
+          "median": 5.153473999999733,
+          "p95": 5.785800999999992
+        },
+        "maxRSSKiB": {
+          "median": 38684,
+          "p95": 42000
+        },
+        "throughput": {
+          "numeric": {
+            "median": 581913404.0115654,
+            "p95": 599904765.1185372
+          },
+          "records": {
+            "median": 27478392.108755354,
+            "p95": 29480936.520910457
+          },
+          "variants": {
+            "median": 103150406.83165143,
+            "p95": 147360587.6740236
+          },
+          "ast": {
+            "median": 6111241.86622354,
+            "p95": 6185403.607250066
+          },
+          "tail": {
+            "median": 595588180.5525573,
+            "p95": 595652481.451005
+          },
+          "closures": {
+            "median": 74492785.60650383,
+            "p95": 88027587.84603076
+          },
+          "states": {
+            "median": 102473978.01420811,
+            "p95": 104027286.35721153
+          },
+          "options": {
+            "median": 129814600.41037667,
+            "p95": 132449234.69176562
+          },
+          "collections": {
+            "median": 23690507.21375945,
+            "p95": 24445660.276520133
+          },
+          "ui": {
+            "median": 59760115.42666277,
+            "p95": 71991648.96871948
+          }
+        }
+      }
+    },
+    "rescript-ts-aot": {
+      "mode": "aot",
+      "extraFlags": [],
+      "kernel": "./generated/ts/Kernel.mts",
+      "entry": "./.work/rescript-ts-aot/entry.mjs",
+      "compileTrialsMs": [
+        266.83426599999996,
+        253.1866489999993,
+        258.7443099999982,
+        255.2540850000005,
+        256.4040750000004
+      ],
+      "executableBytes": 71102224,
+      "explain": {
+        "accesses": {
+          "byName": 7,
+          "tested": 4,
+          "free": 31,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 23,
+          "needNoFix": 5
+        },
+        "dependencyAccesses": {
+          "byName": 0,
+          "tested": 0,
+          "free": 0,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 0,
+          "needNoFix": 0
+        },
+        "calls": {
+          "unknown": 9,
+          "guarded": 0,
+          "proven": 28
+        },
+        "causes": 16
+      },
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 256.4040750000004,
+          "p95": 266.83426599999996
+        },
+        "startupMs": {
+          "median": 5.017182000000048,
+          "p95": 5.707841000000371
+        },
+        "maxRSSKiB": {
+          "median": 38568,
+          "p95": 40596
+        },
+        "throughput": {
+          "numeric": {
+            "median": 597055026.0838416,
+            "p95": 606051423.463281
+          },
+          "records": {
+            "median": 28223373.892673563,
+            "p95": 33853298.84528514
+          },
+          "variants": {
+            "median": 110994104.82560743,
+            "p95": 172117224.7388391
+          },
+          "ast": {
+            "median": 8382166.877102715,
+            "p95": 8730409.642824752
+          },
+          "tail": {
+            "median": 595610351.7079201,
+            "p95": 595674657.3940004
+          },
+          "closures": {
+            "median": 74299725.09101729,
+            "p95": 80946712.27339333
+          },
+          "states": {
+            "median": 99868423.35223337,
+            "p95": 101426821.81589514
+          },
+          "options": {
+            "median": 130877418.57379596,
+            "p95": 132638308.59628871
+          },
+          "collections": {
+            "median": 23539485.27973001,
+            "p95": 23955359.188152894
+          },
+          "ui": {
+            "median": 55826274.21726332,
+            "p95": 61572255.233930275
+          }
+        }
+      }
+    },
+    "rescript-js-jit": {
+      "mode": "jit",
+      "extraFlags": [],
+      "kernel": "./generated/js/Kernel.mjs",
+      "entry": "./.work/rescript-js-jit/entry.mjs",
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": null,
+        "startupMs": {
+          "median": 6.590021999999408,
+          "p95": 7.542899000000034
+        },
+        "maxRSSKiB": {
+          "median": 50084,
+          "p95": 52556
+        },
+        "throughput": {
+          "numeric": {
+            "median": 251042217.45590696,
+            "p95": 259434918.31853735
+          },
+          "records": {
+            "median": 32037753.288475145,
+            "p95": 38219862.145734735
+          },
+          "variants": {
+            "median": 38995676.11068824,
+            "p95": 50658705.65107363
+          },
+          "ast": {
+            "median": 4373540.125973263,
+            "p95": 5550298.959915603
+          },
+          "tail": {
+            "median": 317692283.2544422,
+            "p95": 523026229.7654118
+          },
+          "closures": {
+            "median": 43438446.228497595,
+            "p95": 47730803.04391251
+          },
+          "states": {
+            "median": 38612237.56951405,
+            "p95": 54838466.44228598
+          },
+          "options": {
+            "median": 44499958.142226785,
+            "p95": 66044363.65017302
+          },
+          "collections": {
+            "median": 15176637.084871555,
+            "p95": 16254861.600520723
+          },
+          "ui": {
+            "median": 26206674.020914543,
+            "p95": 35986182.20568768
+          }
+        }
+      }
+    },
+    "handwritten-ts-jit": {
+      "mode": "jit",
+      "extraFlags": [],
+      "kernel": "./handwritten.ts",
+      "entry": "./.work/handwritten-ts-jit/entry.mjs",
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": null,
+        "startupMs": {
+          "median": 7.283851000000141,
+          "p95": 8.390966999999364
+        },
+        "maxRSSKiB": {
+          "median": 51396,
+          "p95": 54076
+        },
+        "throughput": {
+          "numeric": {
+            "median": 253525188.5197456,
+            "p95": 259519499.64640465
+          },
+          "records": {
+            "median": 27195690.842785966,
+            "p95": 33786765.808299795
+          },
+          "variants": {
+            "median": 43371435.139103055,
+            "p95": 83235444.98189111
+          },
+          "ast": {
+            "median": 4609688.060392215,
+            "p95": 5215416.078886558
+          },
+          "tail": {
+            "median": 405095083.4116208,
+            "p95": 462284784.76310784
+          },
+          "closures": {
+            "median": 39062700.27263323,
+            "p95": 55974587.53725805
+          },
+          "states": {
+            "median": 30194678.30117947,
+            "p95": 34064811.28413908
+          },
+          "options": {
+            "median": 47900018.29181938,
+            "p95": 67943523.64455873
+          },
+          "collections": {
+            "median": 15583220.533542179,
+            "p95": 18832571.261566877
+          },
+          "ui": {
+            "median": 25327744.977468595,
+            "p95": 28788726.910316437
+          }
+        }
+      }
+    },
+    "rescript-ts-erased-aot": {
+      "mode": "aot",
+      "extraFlags": [],
+      "kernel": "./generated/ts-erased/Kernel.mts",
+      "entry": "./.work/rescript-ts-erased-aot/entry.mjs",
+      "compileTrialsMs": [
+        279.59075400000006,
+        251.9416309999997,
+        254.44142399999873,
+        254.45328299999892,
+        253.5226900000016
+      ],
+      "executableBytes": 71102224,
+      "explain": {
+        "accesses": {
+          "byName": 7,
+          "tested": 4,
+          "free": 31,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 23,
+          "needNoFix": 5
+        },
+        "dependencyAccesses": {
+          "byName": 0,
+          "tested": 0,
+          "free": 0,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 0,
+          "needNoFix": 0
+        },
+        "calls": {
+          "unknown": 9,
+          "guarded": 0,
+          "proven": 26
+        },
+        "causes": 17
+      },
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 254.44142399999873,
+          "p95": 279.59075400000006
+        },
+        "startupMs": {
+          "median": 5.254135999999562,
+          "p95": 6.512143999998443
+        },
+        "maxRSSKiB": {
+          "median": 38580,
+          "p95": 40828
+        },
+        "throughput": {
+          "numeric": {
+            "median": 594457427.5597894,
+            "p95": 607203713.0507057
+          },
+          "records": {
+            "median": 29809119.16847462,
+            "p95": 35701877.717944905
+          },
+          "variants": {
+            "median": 100001625.0264067,
+            "p95": 165704029.81844023
+          },
+          "ast": {
+            "median": 7955395.2919075675,
+            "p95": 8268279.6288762
+          },
+          "tail": {
+            "median": 595585963.5278106,
+            "p95": 595654698.9710122
+          },
+          "closures": {
+            "median": 75252011.93308792,
+            "p95": 88813791.89374325
+          },
+          "states": {
+            "median": 97806625.29853958,
+            "p95": 100777815.77941242
+          },
+          "options": {
+            "median": 140771091.24870095,
+            "p95": 143911940.2837399
+          },
+          "collections": {
+            "median": 23516501.89682634,
+            "p95": 23930880.438030817
+          },
+          "ui": {
+            "median": 58056690.18083571,
+            "p95": 61629032.51278147
+          }
+        }
+      }
+    },
+    "rescript-ts-internal-erased-aot": {
+      "mode": "aot",
+      "extraFlags": [
+        "--aot-erase-types"
+      ],
+      "kernel": "./generated/ts/Kernel.mts",
+      "entry": "./.work/rescript-ts-internal-erased-aot/entry.mjs",
+      "compileTrialsMs": [
+        270.86182800000006,
+        257.67101600000024,
+        251.0811990000002,
+        258.0660149999967,
+        253.51156099999935
+      ],
+      "executableBytes": 71085840,
+      "explain": {
+        "accesses": {
+          "byName": 5,
+          "tested": 4,
+          "free": 48,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 38,
+          "needNoFix": 3
+        },
+        "dependencyAccesses": {
+          "byName": 0,
+          "tested": 0,
+          "free": 0,
+          "testedSlotOnly": 0,
+          "provenWithoutAnyTest": 0,
+          "needNoFix": 0
+        },
+        "calls": {
+          "unknown": 9,
+          "guarded": 0,
+          "proven": 30
+        },
+        "causes": 12
+      },
+      "correctness": {
+        "same": true,
+        "inputs": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "100",
+            "13"
+          ],
+          [
+            "1000",
+            "42"
+          ],
+          [
+            "20000",
+            "1023"
+          ]
+        ],
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ]
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 257.67101600000024,
+          "p95": 270.86182800000006
+        },
+        "startupMs": {
+          "median": 5.550828999999794,
+          "p95": 6.675065000000359
+        },
+        "maxRSSKiB": {
+          "median": 38636,
+          "p95": 38832
+        },
+        "throughput": {
+          "numeric": {
+            "median": 568492712.6340398,
+            "p95": 606097339.2326808
+          },
+          "records": {
+            "median": 27033438.3357134,
+            "p95": 31115002.21499922
+          },
+          "variants": {
+            "median": 97512754.36354344,
+            "p95": 145278890.06928
+          },
+          "ast": {
+            "median": 7831177.051362145,
+            "p95": 7961601.989763568
+          },
+          "tail": {
+            "median": 595630307.1590925,
+            "p95": 595674657.3940004
+          },
+          "closures": {
+            "median": 73874237.42164129,
+            "p95": 79915010.38645394
+          },
+          "states": {
+            "median": 82960056.28839833,
+            "p95": 84292511.87470748
+          },
+          "options": {
+            "median": 123920919.86498839,
+            "p95": 126030297.6835629
+          },
+          "collections": {
+            "median": 23457091.481923766,
+            "p95": 24020576.025423408
+          },
+          "ui": {
+            "median": 47123340.927063294,
+            "p95": 49844904.464452505
+          }
+        }
+      }
+    }
+  },
+  "errors": [],
+  "bun": "1.5.0+9749a871a"
+}

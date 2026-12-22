@@ -1,0 +1,29 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  176M  100  176M    0     0   274M      0 --:--:-- --:--:-- --:--:--  274M
+
+added 8 packages, and audited 9 packages in 4s
+
+found 0 vulnerabilities
+Cleaned 0/0
+Parsed 12 source files
+Compiled 12 modules
+one check: 0 errors, 0 warnings
+Built web · dist · 602 ms
+SSR checks passed
+ts <repo>/one/.one/graph-ts/entry.ts ts export function square(x: number): number { return x * x } console.log(square(Number(process.argv[2])))
+js <repo>/one/.one/graph-js/entry.ts js export function square(x) { return x * x } console.log(square(Number(process.argv[2])))
+  [103ms]  bundle  2 modules
+  [313ms]   check  17 lines
+  [1.02s] compile  output.aot  4.8 MB
+         build id  4398c2aac156492d9ee0e499a99b395e
+         run with  BUN_BE_BUN=1 <repo>/one/.bin/one --aot-program-file <repo>/one/.one/graph-ts/output.aot
+   [86ms]  bundle  2 modules
+  [244ms]   check  17 lines
+  [837ms] compile  output.aot  4.8 MB
+         build id  962f40e3c576bec71de8cd7336b96deb
+         run with  BUN_BE_BUN=1 <repo>/one/.bin/one --aot-program-file <repo>/one/.one/graph-js/output.aot
+src/OneTypedProbe.ts:17:12 error [TS2339] Property 'setSource' does not exist on type 'value<number>'.
+src/OneTypedProbe.ts:22:3 error [TS2741] Property 'opaque' is missing in type 'DetailedReactHTMLElement<{ motion: { translateX: Value<number>; }; }, HTMLElement>' but required in type 'element'.
+one check: 2 errors, 0 warnings
+Built web · dist · 382 ms

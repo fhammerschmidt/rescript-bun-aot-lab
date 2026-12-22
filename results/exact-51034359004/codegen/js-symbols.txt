@@ -1,0 +1,44 @@
+0000000009c6c7c0 t (module) benchmarks/generated/js/Kernel.mjs
+0000000009c6c7e0 t actionFor benchmarks/generated/js/Kernel.mjs:41 GenericCallEntry
+0000000009c6c7ec t actionFor benchmarks/generated/js/Kernel.mjs:41
+0000000009c6c86a t applyState benchmarks/generated/js/Kernel.mjs:157 GenericCallEntry
+0000000009c6c876 t applyState benchmarks/generated/js/Kernel.mjs:157
+0000000009c6c8c4 t ast benchmarks/generated/js/Kernel.mjs:111
+0000000009c6cffe t checksum benchmarks/generated/js/Kernel.mjs:144 GenericCallEntry
+0000000009c6d00a t checksum benchmarks/generated/js/Kernel.mjs:144
+0000000009c6d350 t closures benchmarks/generated/js/Kernel.mjs:152
+0000000009c6d3d8 t collections benchmarks/generated/js/Kernel.mjs:235
+0000000009c6d4f0 t evaluate benchmarks/generated/js/Kernel.mjs:100 GenericCallEntry
+0000000009c6d4fc t evaluate benchmarks/generated/js/Kernel.mjs:100
+0000000009c6da82 t loop benchmarks/generated/js/Kernel.mjs:119 GenericCallEntry
+0000000009c6da8e t loop benchmarks/generated/js/Kernel.mjs:119
+0000000009c6dcc2 t makeAst benchmarks/generated/js/Kernel.mjs:80 GenericCallEntry
+0000000009c6dcce t makeAst benchmarks/generated/js/Kernel.mjs:80
+0000000009c6ddee t makeRows benchmarks/generated/js/Kernel.mjs:18 GenericCallEntry
+0000000009c6ddfa t makeRows benchmarks/generated/js/Kernel.mjs:18
+0000000009c6e162 t makeValues benchmarks/generated/js/Kernel.mjs:136 GenericCallEntry
+0000000009c6e16e t makeValues benchmarks/generated/js/Kernel.mjs:136
+0000000009c6e546 t mix benchmarks/generated/js/Kernel.mjs:4 GenericCallEntry
+0000000009c6e5b2 t mix benchmarks/generated/js/Kernel.mjs:4
+0000000009c6e64a t numeric benchmarks/generated/js/Kernel.mjs:8
+0000000009c6e9a0 t options benchmarks/generated/js/Kernel.mjs:227
+0000000009c6f360 t reconcile benchmarks/generated/js/Kernel.mjs:242 GenericCallEntry
+0000000009c6f370 t reconcile benchmarks/generated/js/Kernel.mjs:242
+0000000009c6f7c4 t records benchmarks/generated/js/Kernel.mjs:31
+0000000009c6fa0c t states benchmarks/generated/js/Kernel.mjs:166
+0000000009c702a2 t step benchmarks/generated/js/Kernel.mjs:60 GenericCallEntry
+0000000009c702ae t step benchmarks/generated/js/Kernel.mjs:60
+0000000009c703b0 t tail benchmarks/generated/js/Kernel.mjs:132
+0000000009c703e6 t ui benchmarks/generated/js/Kernel.mjs:258
+0000000009c70618 t unwrap benchmarks/generated/js/Kernel.mjs:211 GenericCallEntry
+0000000009c70624 t unwrap benchmarks/generated/js/Kernel.mjs:211
+0000000009c706da t variants benchmarks/generated/js/Kernel.mjs:70
+0000000009c70bdc t wrapped benchmarks/generated/js/Kernel.mjs:182 GenericCallEntry
+0000000009c70be8 t fn benchmarks/generated/js/Kernel.mjs:153 GenericCallEntry
+0000000009c70c48 t fn benchmarks/generated/js/Kernel.mjs:153
+0000000009c70c7e t (anonymous) benchmarks/generated/js/Kernel.mjs:237 GenericCallEntry
+0000000009c70cda t (anonymous) benchmarks/generated/js/Kernel.mjs:237
+0000000009c70d8e t (anonymous) benchmarks/generated/js/Kernel.mjs:238 GenericCallEntry
+0000000009c70dee t (anonymous) benchmarks/generated/js/Kernel.mjs:238
+0000000009c70e24 t (anonymous) benchmarks/generated/js/Kernel.mjs:239 GenericCallEntry
+0000000009c70edc t (anonymous) benchmarks/generated/js/Kernel.mjs:239
