@@ -8,7 +8,7 @@ Experimental investigation of [ReScript #9211](https://github.com/rescript-lang/
 - **ReScript:** pinned the exact experimental PR head `d5158ff0ac33987b4d141c6ce06372b7b5807de8`. Source-built OCaml 5.5.2 successfully. A cloud reset interrupted dependency installation before the experimental compiler was built; the fresh emitted TypeScript and the five-way performance comparison are still pending. Checked-in PR snapshots are a separate preliminary control, not a local build receipt.
 - **One:** the pinned One 3.19.1 release built a real ReScript JS web app with typed state, spring and gesture. Browser interaction and the separate installed AOT graph/embedded compiler controls were verified. No native release build has succeeded. The Linux native path is not a suitable typed-AOT control.
 
-The scratch reset also lost transient raw outputs. The recovery records distinguish observed results from reconstructed source; no missing benchmark measurements are fabricated. The next run will produce new raw artifacts.
+The scratch reset interrupted the exact source build. The recovered controls were rerun and raw pilot/AOT analysis outputs are now committed. One's earlier real web/browser observations are recorded with their recovery caveat. The [durable CI experiment](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/workflows/experiment.yml) is building the exact compiler. Its first attempt failed on a missing opam sandbox dependency, now added.
 
 ## Research plan
 
@@ -34,3 +34,13 @@ node benchmarks/run.mjs
 ```
 
 [Compiler setup and findings](toolchain/observations.md) · [Benchmark methodology](benchmarks/README.md) · [Bun codegen analysis](aot-analysis/FINDINGS.md) · [One feasibility](one/README.md)
+
+## Preliminary results (published alpha.7 control)
+
+[Raw pilot data and generated JS](benchmarks/pilot-alpha7/README.md): all four available pipelines agreed on 40 correctness cases apiece and all 60 measured checksum series matched. On the recorded AMD EPYC/Linux x64 cloud host, ReScript JS with AOT had median startup **5.74 ms** vs **9.74 ms** with JIT, and peak RSS **30,064 KiB** vs **46,800 KiB**. Ten workloads ranged from **1.31× to 4.04×** JIT throughput. These are exploratory host-specific measurements using the published compiler, NOT a measurement of ReScript's experimental typed backend. The user-code output from the actual PR compiler is the next comparison.
+
+## Code-generation finding
+
+[AOT controls and disassembly](aot-analysis/FINDINGS.md) provide a more discriminating result than performance alone. Typed and same-extension erased local record arrays both emit fixed-offset loads. An exact checked-in ReScript TypeScript snapshot of recursive Expr.size exhibits a simpler machine-level layout test with the annotations preserved; both emitted fixed-offset TAG accesses and matched runtime output. Another mixed JSON/local-object case gains extra potential guards and dynamic accesses with types. Bun's explicit int32 specialization was tested separately: retaining signed wrapping coercion is essential. The existing ReScript emitter maps int and float to ordinary TypeScript number.
+
+**Recommendation so far:** prioritize semantic compatibility and code-generation inspection, not blanket claims that TS emission makes AOT faster. One's real graph compiler can preserve TypeScript, but native target packaging and worker extraction have separate requirements. Aim initial integration at typed data kernels and an explicit One adapter, then validate supported native targets (iOS/macOS or Android). No Linux native AOT assumption.
