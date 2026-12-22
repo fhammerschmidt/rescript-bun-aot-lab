@@ -12,6 +12,13 @@ git -C "$dest/source" fetch --depth 1 origin "$pin"
 git -C "$dest/source" checkout --detach FETCH_HEAD
 test "$(git -C "$dest/source" rev-parse HEAD)" = "$pin"
 mkdir -p "$dest/receipt"
+if [ "${SHERMES_PATCH_TYPED_PRELUDE:-0}" = "1" ]; then
+  patch="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/typed-prelude-flow.patch"
+  git -C "$dest/source" apply --check "$patch"
+  git -C "$dest/source" apply "$patch"
+  git -C "$dest/source" diff > "$dest/receipt/typed-prelude-local.diff"
+  sha256sum "$patch" > "$dest/receipt/typed-prelude-patch-sha256.txt"
+fi
 {
   git -C "$dest/source" rev-parse HEAD
   cmake --version
