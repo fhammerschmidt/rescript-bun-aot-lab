@@ -35,6 +35,14 @@ if(process.env.PORF_TUNE==="1"){
  sources.push(["rescript-ts-no-opt-types",typed,[...common,"--no-opt-types"]]);
  result.tuning={compiler,cxx,description:"Matched same-host typed/erased matrix and optimizer-side type ablation. Native architecture is runner-specific."};
 }
+if(process.env.JS_BASELINES==="1"){
+ if(process.env.PORF_TUNE==="1")throw Error("run the baseline and tuning matrices separately");
+ const compiler=process.env.PORF_CC||"clang-18 -fuse-ld=lld-18",cxx=process.env.PORF_CXX||"clang++-18 -fuse-ld=lld-18";
+ const common=["--compiler="+compiler,"--cxx="+cxx];
+ sources=sources.map(([name,file])=>[name,file,common]);
+ sources.push(["handwritten-ts-erased",process.env.HANDWRITTEN_ERASED||join(bench,".handwritten","handwritten-erased.ts"),common],["handwritten-js",join(bench,"handwritten-js.mjs"),common]);
+ result.tuning={compiler,cxx,description:"Matched baseline including independent handwritten JavaScript and same-extension physical handwritten TS erasure; no optional LTO/CPU tuning."};
+}
 try{result.version=cmd(porf,["--version"]).stdout.trim(); if(!/alpha[ -]?28|728a70c/.test(result.version))throw Error("Porffor version mismatch");result.hostCompiler=cmd(result.tuning?.compiler.split(" ")[0]||process.env.CC||"cc",["--version"]).stdout;result.node=process.version;result.porfSha256=existsSync(porf)?sha(porf):null}catch(e){failure("toolchain","setup",e);process.exit(1)}
 const refDir=join(out,"reference");mkdirSync(refDir,{recursive:true});createDriver(refDir,sources[0][1]);
 const reference=(args)=>parse(cmd(process.execPath,[join(refDir,"entry.mjs"),...args],refDir));
