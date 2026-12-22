@@ -49,10 +49,16 @@ jobs:
         env:
           BENCHMARK_RUN: ${{ steps.benchmark.outputs.run_id }}
         run: |
-          for engine in bun porffor hermes perry scriptc; do
-            mv ".work/publish/current-$engine" ".work/publish/$engine"
-          done
-          node docs/generate-data.mjs .work/publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$BENCHMARK_RUN"
+          root=.work/publish
+          if [ -f "$root/current-benchmarks/benchmarks/generated/receipt.json" ]; then
+            root="$root/current-benchmarks"
+          elif [ ! -f "$root/benchmarks/generated/receipt.json" ]; then
+            # Backward compatibility with the last separate-runner artifact set.
+            for engine in bun porffor hermes perry scriptc; do
+              mv "$root/current-$engine" "$root/$engine"
+            done
+          fi
+          node docs/generate-data.mjs "$root" "https://github.com/$GITHUB_REPOSITORY/actions/runs/$BENCHMARK_RUN"
           node --check docs/data.js
           node docs/version-assets.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

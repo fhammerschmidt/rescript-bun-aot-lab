@@ -2,7 +2,7 @@
 
 [Live benchmarks](https://fhammerschmidt.github.io/rescript-bun-aot-lab/)
 
-Investigating the [experimental ReScript TypeScript emitter](https://github.com/rescript-lang/rescript/pull/9607) with Bun, Porffor, Static Hermes, Perry and scriptc. One current benchmark set per engine; not a cross-host leaderboard.
+Investigating the [experimental ReScript TypeScript emitter](https://github.com/rescript-lang/rescript/pull/9607) with Bun, Porffor, Static Hermes, Perry and scriptc. One current benchmark set per engine, timed sequentially on the same runner.
 
 ## Reproduce
 

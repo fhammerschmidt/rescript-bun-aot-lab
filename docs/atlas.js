@@ -33,7 +33,7 @@ function render(){
  tbl.append(body);$('data-table').replaceChildren(tbl);const axis=el('div','axis');axis.append(el('span','','0'),el('span','',format(max/2,metric)),el('span','',format(max,metric)));graph.replaceChildren(grid,axis);
 }
 $('baseline-provenance').textContent='Agent-written TS: model '+(provenance.typescript.model||'not recorded')+' · reasoning effort '+(provenance.typescript.reasoningEffort||'not recorded')+'.';
-$('revision').textContent='ReScript emitter '+runs[0].commit.slice(0,7);
+$('revision').textContent='ReScript emitter '+runs[0].commit.slice(0,7)+(runs.every(r=>r.sameRunner===true)?' · One runner, sequential measurements':' · Separate runners; cross-engine comparisons are provisional');
 runs.forEach((r,i)=>{const b=el('button','',r.short);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setRun(i));$('run-tabs').append(b)});
 ['metric','stat','workload'].forEach(id=>$(id).addEventListener('change',render));setRun(0);
 })();

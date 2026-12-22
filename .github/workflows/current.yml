@@ -12,13 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   benchmark:
-    name: ${{ matrix.engine }}
+    name: Five engines on one runner
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [bun, porffor, hermes, perry, scriptc]
+    timeout-minutes: 120
     env:
       JS_BASELINES: '1'
       BENCHMARK_CURRENT: '1'
@@ -29,22 +25,34 @@ jobs:
           node-version: '24.24.0'
       - name: Emit exact current preview and verify inputs
         run: bash benchmarks/prepare-current.sh
-      - name: Benchmark ${{ matrix.engine }}
+      - name: Benchmark each engine sequentially on this runner
         shell: bash
-        env:
-          ENGINE: ${{ matrix.engine }}
-        run: bash benchmarks/run-current.sh "$ENGINE"
+        run: |
+          status=0
+          for engine in bun porffor hermes perry scriptc; do
+            echo "::group::$engine"
+            if ! CURRENT_OUT="$PWD/.work/current/$engine" bash benchmarks/run-current.sh "$engine"; then
+              status=1
+              echo "::error::$engine did not complete successfully"
+            fi
+            echo '::endgroup::'
+          done
+          exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: current-${{ matrix.engine }}
+          name: current-benchmarks
           path: |
             benchmarks/generated/receipt.json
             benchmarks/generated/emission.json
             benchmarks/generated/js/Kernel.mjs
             benchmarks/generated/ts/Kernel.mts
             benchmarks/generated/ts-erased/Kernel.mts
-            .work/current/results.json
+            .work/current/bun/results.json
+            .work/current/porffor/results.json
+            .work/current/hermes/results.json
+            .work/current/perry/results.json
+            .work/current/scriptc/results.json
           include-hidden-files: true
           retention-days: 14
           if-no-files-found: warn

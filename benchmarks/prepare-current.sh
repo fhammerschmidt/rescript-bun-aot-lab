@@ -25,7 +25,7 @@ bash benchmarks/check-ts.sh
 node benchmarks/prepare-handwritten.mjs
 sha256sum "$root/rescript.tgz" "$root/platform.tgz" > "$root/packages.sha256"
 node --input-type=module - "$commit" <<'JS'
-import fs from 'node:fs'; import {createHash} from 'node:crypto';
+import fs from 'node:fs'; import {createHash} from 'node:crypto'; import os from 'node:os';
 const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-fs.writeFileSync('benchmarks/generated/receipt.json',JSON.stringify({commit:process.argv[2],compiler:hash('.toolchain/current/bin/bin/bsc.exe'),rootPackage:hash('.toolchain/current/rescript.tgz'),platformPackage:hash('.toolchain/current/platform.tgz'),source:hash('benchmarks/Kernel.res'),js:hash('benchmarks/generated/js/Kernel.mjs'),ts:hash('benchmarks/generated/ts/Kernel.mts'),erased:hash('benchmarks/generated/ts-erased/Kernel.mts')},null,2)+'\n');
+fs.writeFileSync('benchmarks/generated/receipt.json',JSON.stringify({commit:process.argv[2],protocol:JSON.parse(fs.readFileSync('benchmarks/current-compiler.json','utf8')).protocol??null,runner:{runId:process.env.GITHUB_RUN_ID??null,job:process.env.GITHUB_JOB??null,attempt:process.env.GITHUB_RUN_ATTEMPT??null,cpu:os.cpus()[0]?.model,logical:os.cpus().length,os:os.platform(),arch:os.arch()},compiler:hash('.toolchain/current/bin/bin/bsc.exe'),rootPackage:hash('.toolchain/current/rescript.tgz'),platformPackage:hash('.toolchain/current/platform.tgz'),source:hash('benchmarks/Kernel.res'),js:hash('benchmarks/generated/js/Kernel.mjs'),ts:hash('benchmarks/generated/ts/Kernel.mts'),erased:hash('benchmarks/generated/ts-erased/Kernel.mts')},null,2)+'\n');
 JS

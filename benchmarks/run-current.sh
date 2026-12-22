@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 engine=${1:?engine required}
 export BENCHMARK_CURRENT=1 JS_BASELINES=1
-out="$PWD/.work/current"
+out="${CURRENT_OUT:-$PWD/.work/current}"
 mkdir -p "$out"
 case "$engine" in
   bun)
