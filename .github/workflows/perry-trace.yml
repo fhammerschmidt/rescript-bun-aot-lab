@@ -1,0 +1,38 @@
+name: Perry LLVM diagnostic trace
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab-perry]
+    paths:
+      - '.github/workflows/perry-trace.yml'
+      - 'notes/perry/trace.mjs'
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install pinned Perry
+        run: |
+          echo "PERRY=$(bash benchmarks/perry/install.sh "$RUNNER_TEMP/perry")" >> "$GITHUB_ENV"
+          echo "PERRY_OUT=$RUNNER_TEMP/perry-trace" >> "$GITHUB_ENV"
+          echo "PERRY_LLVM_CLANG=/usr/bin/clang-18" >> "$GITHUB_ENV"
+      - name: Generate LLVM IR and symbols (not timed)
+        run: node notes/perry/trace.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: perry-llvm-trace
+          path: |
+            ${{ runner.temp }}/perry-trace/*/.perry-trace/llvm/*.ll
+            ${{ runner.temp }}/perry-trace/*/compile.log
+            ${{ runner.temp }}/perry-trace/*/symbols.txt
+            ${{ runner.temp }}/perry-trace/*/ir-inventory.json
+            ${{ runner.temp }}/perry-trace/*/check.json
+          include-hidden-files: true
+          if-no-files-found: warn
