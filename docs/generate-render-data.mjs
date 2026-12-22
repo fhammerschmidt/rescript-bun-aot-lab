@@ -4,7 +4,12 @@ import assert from "node:assert/strict";
 import path from "node:path";
 const dir=new URL("./render/",import.meta.url),target=JSON.parse(await readFile(new URL("../benchmarks/current-compiler.json",import.meta.url),"utf8"));
 const [root,runURL]=process.argv.slice(2);
-if(!root||root==="--pending"){await writeFile(new URL("data.json",dir),JSON.stringify({status:"pending",note:"No verified render artifact for this compiler yet."})+"\n");process.exit(0);}
+if(!root||root==="--pending"){
+ const saved=await readFile(new URL("data.json",dir),"utf8").then(JSON.parse,()=>null);
+ // A pinned, verified partial snapshot is legitimate when no newer successful run exists.
+ if(saved&&["complete","partial"].includes(saved.status)&&saved.commit===target.commit&&(!runURL||saved.runURL?.endsWith("/"+runURL))){console.log("Retaining pinned verified render snapshot");process.exit(0);}
+ await writeFile(new URL("data.json",dir),JSON.stringify({status:"pending",note:"No verified render artifact for this compiler yet."})+"\n");process.exit(0);
+}
 const receipt=JSON.parse(await readFile(path.join(root,"benchmarks/generated/receipt.json"),"utf8"));
 if(receipt.commit!==target.commit){await writeFile(new URL("data.json",dir),JSON.stringify({status:"pending",note:"The current compiler has not completed this graphical benchmark yet."})+"\n");process.exit(0);}
 const folder=path.join(root,"render-benchmark/results"),r=JSON.parse(await readFile(path.join(folder,"results.json"),"utf8"));

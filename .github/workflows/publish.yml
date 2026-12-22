@@ -90,7 +90,7 @@ jobs:
           if [ "$RENDER_ARCHIVE_STATUS" = success ] && [ -n "$RENDER_RUN" ] && [ -f .work/render-publish/render-benchmark/results/results.json ]; then
             node docs/generate-render-data.mjs .work/render-publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN"
           else
-            node docs/generate-render-data.mjs --pending
+            node docs/generate-render-data.mjs --pending "$RENDER_RUN"
           fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
