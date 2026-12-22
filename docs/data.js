@@ -908,7 +908,7 @@ window.LAB_RUNS = [
       "rescript-ts",
       "rescript-ts-erased"
     ],
-    "note": "Native AOT executables compiled through Porffor. One run only. Same-body numeric machine-code comparison shows different emitted static instructions (99 vs 220 lines), not dynamic executed instruction counts.",
+    "note": "Native AOT executables compiled through Porffor. Initial run. Same-body numeric machine-code comparison shows different emitted static instructions (99 vs 220 lines), not dynamic executed instruction counts.",
     "date": "2026-12-22T10:58:10.533Z",
     "hardware": {
       "cpu": "AMD EPYC 9V45 96-Core Processor",
@@ -1184,6 +1184,602 @@ window.LAB_RUNS = [
             "ui": {
               "median": 11529596.221290132,
               "p95": 11876875.989677813
+            }
+          }
+        },
+        "correct": true
+      }
+    }
+  },
+  {
+    "engine": "Porffor",
+    "short": "Porffor · flags",
+    "title": "Porffor alpha 28 — Clang 18 tuning",
+    "erasure": [
+      "rescript-ts-baseline",
+      "rescript-ts-erased-baseline"
+    ],
+    "note": "Nine native pipelines, all checksums passed. Same host, Clang 18 + lld. Default vs LTO, native CPU and both, plus same-source --no-opt-types. The ratio chart uses the matched physical-erasure baseline. Native CPU output is host-specific; compile time mixes cold and cached units.",
+    "date": "2026-12-22T11:50:47.667Z",
+    "hardware": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logical": 4,
+      "os": "linux",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "x64",
+      "memoryBytes": 16760320000
+    },
+    "settings": {
+      "runs": 15,
+      "n": "20000",
+      "warmups": "3",
+      "reps": "8",
+      "checks": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "100",
+          "13"
+        ],
+        [
+          "1000",
+          "42"
+        ],
+        [
+          "20000",
+          "1023"
+        ]
+      ]
+    },
+    "version": "alpha 28 (728a70c 2026-12-16)",
+    "url": "https://github.com/fhammerschmidt/rescript-bun-aot-lab/blob/main/results/porffor-tuning-51050091989/raw/summary.json",
+    "pipelines": {
+      "rescript-ts-baseline": {
+        "executableBytes": 1079208,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 885.6217390000238,
+            "p95": 13629.201958
+          },
+          "startupMs": {
+            "median": 3.3083240000123624,
+            "p95": 4.216161000018474
+          },
+          "maxRSSKiB": {
+            "median": 16940,
+            "p95": 17376
+          },
+          "throughput": {
+            "numeric": {
+              "median": 83126469.6500064,
+              "p95": 85222929.86845309
+            },
+            "records": {
+              "median": 11905728.359348217,
+              "p95": 12267391.097002247
+            },
+            "variants": {
+              "median": 27613105.870373737,
+              "p95": 28748163.037300937
+            },
+            "ast": {
+              "median": 1986873.521393561,
+              "p95": 2168803.7426178665
+            },
+            "tail": {
+              "median": 88157087.11352749,
+              "p95": 88559888.90161884
+            },
+            "closures": {
+              "median": 12835662.604981706,
+              "p95": 12951323.260981308
+            },
+            "states": {
+              "median": 15050508.566091035,
+              "p95": 15157728.95915382
+            },
+            "options": {
+              "median": 31749250.767290074,
+              "p95": 31943185.849647813
+            },
+            "collections": {
+              "median": 5466966.9626061125,
+              "p95": 5494505.305820559
+            },
+            "ui": {
+              "median": 8032188.594181768,
+              "p95": 8254468.76302658
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-erased-baseline": {
+        "executableBytes": 1079336,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 888.274911000015,
+            "p95": 12946.342633
+          },
+          "startupMs": {
+            "median": 3.327357000001939,
+            "p95": 3.834720999991987
+          },
+          "maxRSSKiB": {
+            "median": 18672,
+            "p95": 18920
+          },
+          "throughput": {
+            "numeric": {
+              "median": 55954522.96146307,
+              "p95": 72456647.15016684
+            },
+            "records": {
+              "median": 10111252.212231392,
+              "p95": 10207819.725820513
+            },
+            "variants": {
+              "median": 20205104.541842293,
+              "p95": 20253120.97429664
+            },
+            "ast": {
+              "median": 1689984.955859547,
+              "p95": 1812657.9901375093
+            },
+            "tail": {
+              "median": 67952353.50852868,
+              "p95": 68246749.53528209
+            },
+            "closures": {
+              "median": 11340059.831573177,
+              "p95": 11382032.735722076
+            },
+            "states": {
+              "median": 13016865.138606032,
+              "p95": 13062648.051848928
+            },
+            "options": {
+              "median": 24719247.28656049,
+              "p95": 24807643.855262913
+            },
+            "collections": {
+              "median": 5211290.469253259,
+              "p95": 5228657.01421724
+            },
+            "ui": {
+              "median": 5832375.487167395,
+              "p95": 6035553.711693903
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-lto": {
+        "executableBytes": 1101096,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 11093.675944999995,
+            "p95": 18621.212766
+          },
+          "startupMs": {
+            "median": 3.3881230000115465,
+            "p95": 4.067140000028303
+          },
+          "maxRSSKiB": {
+            "median": 17808,
+            "p95": 18296
+          },
+          "throughput": {
+            "numeric": {
+              "median": 82402018.84946181,
+              "p95": 84810178.91767369
+            },
+            "records": {
+              "median": 11225997.501794582,
+              "p95": 12116015.085044583
+            },
+            "variants": {
+              "median": 26119075.887505796,
+              "p95": 29594505.33616676
+            },
+            "ast": {
+              "median": 2215027.5972364927,
+              "p95": 2366634.593837431
+            },
+            "tail": {
+              "median": 88155144.23834434,
+              "p95": 88532349.44382255
+            },
+            "closures": {
+              "median": 13800396.24387714,
+              "p95": 13847697.997631546
+            },
+            "states": {
+              "median": 15926660.911833216,
+              "p95": 16093812.442106277
+            },
+            "options": {
+              "median": 36273324.030737095,
+              "p95": 36982675.92774518
+            },
+            "collections": {
+              "median": 5763200.258998216,
+              "p95": 5790163.323136856
+            },
+            "ui": {
+              "median": 8903789.875901204,
+              "p95": 8933068.371081226
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-erased-lto": {
+        "executableBytes": 1103144,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 11319.200703999959,
+            "p95": 19018.262192000002
+          },
+          "startupMs": {
+            "median": 3.3557199999922886,
+            "p95": 3.649031000008108
+          },
+          "maxRSSKiB": {
+            "median": 17752,
+            "p95": 19140
+          },
+          "throughput": {
+            "numeric": {
+              "median": 73058259.85270543,
+              "p95": 82270882.02098422
+            },
+            "records": {
+              "median": 9633798.834478933,
+              "p95": 10467998.706417061
+            },
+            "variants": {
+              "median": 20610161.247460935,
+              "p95": 20945001.828760467
+            },
+            "ast": {
+              "median": 1888533.0433616745,
+              "p95": 2020289.3364949345
+            },
+            "tail": {
+              "median": 71464718.53843933,
+              "p95": 71542912.3331044
+            },
+            "closures": {
+              "median": 12106065.782091584,
+              "p95": 12154882.065357542
+            },
+            "states": {
+              "median": 13718961.920448886,
+              "p95": 13782471.934580121
+            },
+            "options": {
+              "median": 27618830.44955343,
+              "p95": 28012136.258033723
+            },
+            "collections": {
+              "median": 5481710.820020082,
+              "p95": 5498939.770043962
+            },
+            "ui": {
+              "median": 7737352.101119077,
+              "p95": 7769044.185176327
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-native": {
+        "executableBytes": 1103144,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 935.5333000000101,
+            "p95": 13617.57071
+          },
+          "startupMs": {
+            "median": 3.305037000012817,
+            "p95": 4.059195000008913
+          },
+          "maxRSSKiB": {
+            "median": 16960,
+            "p95": 17720
+          },
+          "throughput": {
+            "numeric": {
+              "median": 81214481.35417026,
+              "p95": 85416198.4346414
+            },
+            "records": {
+              "median": 12237881.781756042,
+              "p95": 12504900.357827725
+            },
+            "variants": {
+              "median": 28014510.11551433,
+              "p95": 29337052.293662447
+            },
+            "ast": {
+              "median": 2059950.5344078175,
+              "p95": 2262846.700466148
+            },
+            "tail": {
+              "median": 88303778.24272184,
+              "p95": 88699564.59601215
+            },
+            "closures": {
+              "median": 13144618.24003092,
+              "p95": 13270504.131522637
+            },
+            "states": {
+              "median": 14739343.914953986,
+              "p95": 15025117.771098917
+            },
+            "options": {
+              "median": 32555626.884029835,
+              "p95": 32986929.341584872
+            },
+            "collections": {
+              "median": 5530126.5742283,
+              "p95": 5561879.876465089
+            },
+            "ui": {
+              "median": 8243053.861865585,
+              "p95": 8605609.900280882
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-erased-native": {
+        "executableBytes": 1103672,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 932.7671879999689,
+            "p95": 14143.083150999999
+          },
+          "startupMs": {
+            "median": 3.517427000013413,
+            "p95": 3.846014999988256
+          },
+          "maxRSSKiB": {
+            "median": 17676,
+            "p95": 17816
+          },
+          "throughput": {
+            "numeric": {
+              "median": 53633034.73141246,
+              "p95": 69941808.41539839
+            },
+            "records": {
+              "median": 10175222.41764302,
+              "p95": 10267451.057146387
+            },
+            "variants": {
+              "median": 19954371.834503926,
+              "p95": 20032231.861064456
+            },
+            "ast": {
+              "median": 1702819.5296414425,
+              "p95": 1844861.8964633753
+            },
+            "tail": {
+              "median": 71541632.75891292,
+              "p95": 71749586.76722316
+            },
+            "closures": {
+              "median": 11813718.91736717,
+              "p95": 11864334.01007001
+            },
+            "states": {
+              "median": 12682054.860667016,
+              "p95": 12812659.93302662
+            },
+            "options": {
+              "median": 25014868.21229367,
+              "p95": 25212883.405226875
+            },
+            "collections": {
+              "median": 5256417.749332671,
+              "p95": 5273751.021665659
+            },
+            "ui": {
+              "median": 7006907.190142194,
+              "p95": 7047943.060020431
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-lto-native": {
+        "executableBytes": 1175080,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 14056.853191999951,
+            "p95": 21398.18435899999
+          },
+          "startupMs": {
+            "median": 3.387260999996215,
+            "p95": 4.4587740000279155
+          },
+          "maxRSSKiB": {
+            "median": 17708,
+            "p95": 17876
+          },
+          "throughput": {
+            "numeric": {
+              "median": 80540304.63363473,
+              "p95": 85149727.81357318
+            },
+            "records": {
+              "median": 12531737.604525462,
+              "p95": 13271186.578450877
+            },
+            "variants": {
+              "median": 29282346.423701275,
+              "p95": 30416851.544092428
+            },
+            "ast": {
+              "median": 2277206.998215766,
+              "p95": 2473478.1307431064
+            },
+            "tail": {
+              "median": 88361957.08480667,
+              "p95": 88691156.88190728
+            },
+            "closures": {
+              "median": 13956468.727304397,
+              "p95": 14005303.108021833
+            },
+            "states": {
+              "median": 16212815.906717923,
+              "p95": 16325366.180514254
+            },
+            "options": {
+              "median": 38387062.02461524,
+              "p95": 38505347.550470196
+            },
+            "collections": {
+              "median": 5811405.2969579045,
+              "p95": 5835866.190445398
+            },
+            "ui": {
+              "median": 8533977.819338253,
+              "p95": 8566259.292852083
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-erased-lto-native": {
+        "executableBytes": 1177312,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 13801.418608000036,
+            "p95": 21134.67126999999
+          },
+          "startupMs": {
+            "median": 3.4437789999938104,
+            "p95": 4.463859999988927
+          },
+          "maxRSSKiB": {
+            "median": 18644,
+            "p95": 18800
+          },
+          "throughput": {
+            "numeric": {
+              "median": 78015899.6403467,
+              "p95": 80620820.62925558
+            },
+            "records": {
+              "median": 11385470.915174115,
+              "p95": 11674539.806058168
+            },
+            "variants": {
+              "median": 21105200.18941917,
+              "p95": 21218631.0720594
+            },
+            "ast": {
+              "median": 1959754.1218987885,
+              "p95": 2114663.197526447
+            },
+            "tail": {
+              "median": 71507325.2550917,
+              "p95": 72044779.43265614
+            },
+            "closures": {
+              "median": 12386696.564023284,
+              "p95": 12502911.810945965
+            },
+            "states": {
+              "median": 14010106.715858504,
+              "p95": 14114140.525146583
+            },
+            "options": {
+              "median": 30096023.24315876,
+              "p95": 30226582.238784745
+            },
+            "collections": {
+              "median": 5542490.48137881,
+              "p95": 5570674.520946364
+            },
+            "ui": {
+              "median": 6513505.652196318,
+              "p95": 6619642.382094853
+            }
+          }
+        },
+        "correct": true
+      },
+      "rescript-ts-no-opt-types": {
+        "executableBytes": 1079336,
+        "summary": {
+          "count": 15,
+          "compileMs": {
+            "median": 889.6070460000192,
+            "p95": 12708.15479900001
+          },
+          "startupMs": {
+            "median": 3.3415559999994002,
+            "p95": 4.295170999976108
+          },
+          "maxRSSKiB": {
+            "median": 18956,
+            "p95": 19120
+          },
+          "throughput": {
+            "numeric": {
+              "median": 55644722.3589189,
+              "p95": 68332674.20774671
+            },
+            "records": {
+              "median": 9095020.970560383,
+              "p95": 9288816.83347253
+            },
+            "variants": {
+              "median": 18598833.62064656,
+              "p95": 18743338.793111727
+            },
+            "ast": {
+              "median": 1602455.330130486,
+              "p95": 1712656.7452889576
+            },
+            "tail": {
+              "median": 67836909.89308053,
+              "p95": 68245352.27824314
+            },
+            "closures": {
+              "median": 10786376.025068074,
+              "p95": 10861565.143390993
+            },
+            "states": {
+              "median": 12156806.69864363,
+              "p95": 12231967.957748339
+            },
+            "options": {
+              "median": 23216905.389659517,
+              "p95": 23322958.98963782
+            },
+            "collections": {
+              "median": 5000342.367191451,
+              "p95": 5019577.922515908
+            },
+            "ui": {
+              "median": 6730884.351543652,
+              "p95": 6772650.749470008
             }
           }
         },

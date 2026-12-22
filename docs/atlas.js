@@ -4,22 +4,27 @@ const runs = window.LAB_RUNS;
 const $ = id => document.getElementById(id);
 const labels = {numeric:"Numeric",records:"Record access",variants:"Variants",ast:"Recursive AST",tail:"Tail recursion",closures:"Closures",states:"Immutable state",options:"Options/results",collections:"Collections",ui:"UI reconciliation"};
 const names = {"handwritten-ts-aot":"Handwritten TS · AOT","rescript-js-aot":"ReScript JS · AOT","rescript-ts-aot":"ReScript TS · AOT","rescript-js-jit":"ReScript JS · JIT","handwritten-ts-jit":"Handwritten TS · JIT","rescript-ts-erased-aot":"ReScript TS · erased","rescript-ts-internal-erased-aot":"ReScript TS · internal erasure","handwritten-ts":"Handwritten TS","rescript-js":"ReScript JS","rescript-ts":"ReScript TS","rescript-ts-erased":"ReScript TS · erased","handwritten-ts-erased-js-aot":"Handwritten TS → JS","rescript-ts-erased-js-aot":"ReScript TS → JS","rescript-ts-hermes-transform-aot":"ReScript TS → Hermes transform"};
-const colors=["#d63e45","#466cba","#167b6e"];
+const colors=["#d63e45","#466cba","#167b6e","#a96a19","#8459a3","#24708a"];
+for(const [suffix,label] of [["baseline","default"],["lto","LTO"],["native","native CPU"],["lto-native","LTO + CPU"]]){
+ names["rescript-ts-"+suffix]="ReScript TS · "+label;
+ names["rescript-ts-erased-"+suffix]="Erased TS · "+label;
+}
+names["rescript-ts-no-opt-types"]="ReScript TS · no type optimization";
 const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
 const n = (v,metric) => v == null ? "—" : metric==="throughput" ? (v>=1e6?fmt.format(v/1e6)+" M":v>=1e3?fmt.format(v/1e3)+" k":fmt.format(v)) : metric==="maxRSSKiB" ? fmt.format(v/1024)+" MiB" : metric==="executableBytes" ? (v>=1048576?fmt.format(v/1048576)+" MiB":fmt.format(v/1024)+" KiB") : fmt.format(v)+" ms";
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!=null)a.textContent=txt;return a;};
 const metrics={throughput:"Execution throughput",startupMs:"Cold startup",readyMs:"Ready sentinel",processWallMs:"Process wall time",maxRSSKiB:"Peak RSS",compileMs:"Compilation time",executableBytes:"Executable file size"};
-const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform"))?"erased":id.includes("rescript-ts")?"typed":id.includes("rescript-js")?"js":"";
+const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform")||id.includes("no-opt-types"))?"erased":id.includes("rescript-ts")?"typed":id.includes("rescript-js")?"js":"";
 let active=0;
 function ratio(run,key){const pair=run.erasure;if(!pair)return null;return run.pipelines[pair[0]].summary.throughput[key].median/run.pipelines[pair[1]].summary.throughput[key].median}
 function findings(){
  const box=$("findings-cards");box.replaceChildren();
  const bun=runs.slice(0,2).flatMap(r=>Object.keys(labels).map(k=>ratio(r,k)));
- const por=runs.find(r=>r.engine==="Porffor");const pr=por?Object.keys(labels).map(k=>ratio(por,k)):[];
+ const por=runs.filter(r=>r.engine==="Porffor");const pr=por.flatMap(r=>Object.keys(labels).map(k=>ratio(r,k)));
  const hermes=runs.find(r=>r.engine==="Static Hermes");
  function card(cls,tag,title,body){let a=el("article","card "+cls);a.append(el("div","tag",tag),el("h3","",title),el("p","",body));box.append(a)}
  card("","Bun · two independent runs",Math.min(...bun).toFixed(2)+"–"+Math.max(...bun).toFixed(2)+"×","Typed vs physically erased output: no consistent throughput advantage. Timing varies by workload and host.");
- if(por)card("green","Porffor · native machine code",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed output is faster in all ten measured medians here. Same-body native numeric symbol differs substantially; this is one experimental run.");
+ if(por.length)card("green","Porffor · two native runs",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed medians exceed physical erasure across both runs. In the tuning run, LTO + native CPU adds ~7% geometric-mean throughput to typed code; type optimization has a larger effect.");
  card("blue","Static Hermes · source build",hermes?"160 checks":"Pending","TypeScript transforms to untyped JS. ReScript variants produced identical C after source-location comments were removed. The native executable uses shared runtime libraries.");
 }
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el("option","",t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected}

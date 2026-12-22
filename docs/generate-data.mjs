@@ -32,7 +32,15 @@ const defs = [
       "rescript-ts",
       "rescript-ts-erased"
     ],
-    "Native AOT executables compiled through Porffor. One run only. Same-body numeric machine-code comparison shows different emitted static instructions (99 vs 220 lines), not dynamic executed instruction counts."
+    "Native AOT executables compiled through Porffor. Initial run. Same-body numeric machine-code comparison shows different emitted static instructions (99 vs 220 lines), not dynamic executed instruction counts."
+  ],
+  [
+    "porffor-tuning-51050091989",
+    "Porffor",
+    "Porffor · flags",
+    "Porffor alpha 28 — Clang 18 tuning",
+    ["rescript-ts-baseline", "rescript-ts-erased-baseline"],
+    "Nine native pipelines, all checksums passed. Same host, Clang 18 + lld. Default vs LTO, native CPU and both, plus same-source --no-opt-types. The ratio chart uses the matched physical-erasure baseline. Native CPU output is host-specific; compile time mixes cold and cached units."
   ],
   [
     "static-hermes-51039915836",
@@ -48,3 +56,4 @@ const runs = await Promise.all(defs.map(async ([folder,engine,short,title,erasur
  return {engine,short,title,erasure,note,date:d.date,hardware:d.hardware,settings:d.settings,version:d.bun||d.version||"Source "+d.upstream.slice(0,12),url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/blob/main/results/"+folder+"/raw/summary.json",pipelines:Object.fromEntries(Object.entries(d.pipelines).map(([id,p])=>[id,{executableBytes:p.executableBytes??null,summary:p.summary,correct:p.correctness?.same??null}]))};
 }));
 await writeFile(new URL("./data.js",import.meta.url),"// Generated from repository raw summaries; see generate-data.mjs.\nwindow.LAB_RUNS = "+JSON.stringify(runs,null,2)+";\n");
+
