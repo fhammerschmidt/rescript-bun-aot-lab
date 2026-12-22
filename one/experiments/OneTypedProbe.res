@@ -1,5 +1,8 @@
+@genType.import(("react", "ReactElement"))
 type element
+@genType.import(("one/values", "Value"))
 type value<'a>
+@genType.import(("one/values", "MotionSource"))
 type source
 type motion = {translateX: value<float>}
 type props = {motion: motion}

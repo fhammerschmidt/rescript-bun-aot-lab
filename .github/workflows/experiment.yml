@@ -95,12 +95,29 @@ jobs:
             fi
           done
       - name: Test One direct emitted TypeScript integration
+        id: one
         if: success()
         continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           { cd one; bash scripts/setup.sh && bash scripts/verify.sh && bash scripts/experimental-compiler.sh "$BSC"; } 2>&1 | tee results/one.log
+      - name: Save One emitted implementation and check outcome
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results/one
+          printf 'one=%s\n' '${{ steps.one.outcome }}' > results/one/status.txt
+          for p in one/.one/typed-probe/OneTypedProbe.ts one/package-lock.json; do
+            if [ -f "$p" ]; then cp "$p" results/one/; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-bsc-linux-x64
+          path: .toolchain/rescript/_build/default/compiler/bsc/rescript_compiler_main.exe
+          include-hidden-files: true
+          if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -116,6 +133,8 @@ jobs:
             import assert from "node:assert/strict";
             import fs from "node:fs";
             const r=JSON.parse(fs.readFileSync("benchmarks/.work/results.json","utf8"));
-            for(const p of ["handwritten-ts-aot","rescript-js-aot","rescript-ts-aot","rescript-js-jit","handwritten-ts-jit"])
+            for(const p of ["handwritten-ts-aot","rescript-js-aot","rescript-ts-aot","rescript-js-jit","handwritten-ts-jit","rescript-ts-erased-aot","rescript-ts-internal-erased-aot"])
               assert(r.pipelines[p]?.correctness?.same && r.pipelines[p]?.summary?.count===r.settings.runs, p);
           '
+          test '${{ steps.sample.outcome }}' = success
+          test '${{ steps.one.outcome }}' = success
