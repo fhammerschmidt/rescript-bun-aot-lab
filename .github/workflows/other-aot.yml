@@ -1,0 +1,86 @@
+name: Additional native JS AOT engines
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/other-aot.yml'
+permissions:
+  contents: read
+jobs:
+  porffor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install pinned Porffor
+        shell: bash
+        run: |
+          echo "PORF=$(bash benchmarks/porffor/install.sh "$RUNNER_TEMP/porffor")" >> "$GITHUB_ENV"
+          echo "PORF_OUT=$RUNNER_TEMP/porffor-results" >> "$GITHUB_ENV"
+      - name: Native smoke and actual benchmark
+        env:
+          RES_JS: results/exact-51034359004/generated/js.mjs
+          RES_TS: results/exact-51034359004/generated/ts.mts
+          RES_ERASED: results/exact-51034359004/generated/ts-erased.mts
+        shell: bash
+        run: |
+          mkdir -p "$PORF_OUT"
+          printf '%s\n' 'const n: number = Number(process.argv[2] || 1); console.log(n + 41)' > "$PORF_OUT/smoke.ts"
+          "$PORF" native "$PORF_OUT/smoke.ts" -o "$PORF_OUT/smoke"
+          file "$PORF_OUT/smoke" | tee "$PORF_OUT/smoke-file.txt"
+          "$PORF_OUT/smoke" 1 | tee "$PORF_OUT/smoke-output.txt"
+          grep -qx 42 "$PORF_OUT/smoke-output.txt"
+          node benchmarks/porffor/run.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: porffor-native-results
+          path: |
+            ${{ runner.temp }}/porffor-results/results.json
+            ${{ runner.temp }}/porffor-results/smoke-*.txt
+            ${{ runner.temp }}/porffor-results/*/compile.stdout
+            ${{ runner.temp }}/porffor-results/*/compile.stderr
+          include-hidden-files: true
+          if-no-files-found: warn
+  static-hermes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install source build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang g++ time binutils
+      - name: Build exact Static Hermes and execute native smoke
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .toolchain/static-hermes/receipt
+          bash benchmarks/static-hermes/build.sh 2>&1 | tee .toolchain/static-hermes/receipt/build.log
+      - name: Compile, check and measure native benchmarks
+        shell: bash
+        run: |
+          export SHERMES="$PWD/.toolchain/static-hermes/build/bin/shermes"
+          node benchmarks/static-hermes/run.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: static-hermes-native-results
+          path: |
+            .toolchain/static-hermes/receipt/*.txt
+            .toolchain/static-hermes/receipt/*.log
+            benchmarks/static-hermes/.work/results.json
+            benchmarks/static-hermes/.work/*/compile.log
+            benchmarks/static-hermes/.work/*/file.txt
+            benchmarks/static-hermes/.work/*/ldd.txt
+            benchmarks/static-hermes/.work/*/emit-c.log
+            benchmarks/static-hermes/.work/*/symbols.txt
+            benchmarks/static-hermes/.work/*/generated.c
+          include-hidden-files: true
+          if-no-files-found: warn
