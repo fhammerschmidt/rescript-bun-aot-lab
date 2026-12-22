@@ -22,15 +22,27 @@ function createDriver(dir,source){const ext=extname(source),kernel=join(dir,"ker
   if(!original.includes(withoutMemory)||!original.includes('"./kernel.mjs"'))throw Error("driver changed; inspect adaptation");
   writeFileSync(join(dir,"entry.mjs"),original.replace('"./kernel.mjs"',JSON.stringify("./kernel"+ext)).replace(withoutMemory,""));return sha(kernel)}
 function parse(r){const x=JSON.parse(r.stdout);if(!Array.isArray(x.rows)||x.rows.length!==names.length||!x.rows.every((row,i)=>row.name===names[i]&&Number.isFinite(row.checksum)))throw Error("unexpected workload rows");return x}
-const sources=[["handwritten-ts",join(bench,"handwritten.ts")],["rescript-js",process.env.RES_JS||join(bench,"generated/js/Kernel.mjs")],["rescript-ts",process.env.RES_TS||join(bench,"generated/ts/Kernel.mts")],["rescript-ts-erased",process.env.RES_ERASED||join(bench,"generated/ts-erased/Kernel.mts")]];
-try{result.version=cmd(porf,["--version"]).stdout.trim(); if(!/alpha[ -]?28|728a70c/.test(result.version))throw Error("Porffor version mismatch");result.hostCompiler=cmd(process.env.CC||"cc",["--version"]).stdout;result.node=process.version;result.porfSha256=existsSync(porf)?sha(porf):null}catch(e){failure("toolchain","setup",e);process.exit(1)}
+let sources=[["handwritten-ts",join(bench,"handwritten.ts")],["rescript-js",process.env.RES_JS||join(bench,"generated/js/Kernel.mjs")],["rescript-ts",process.env.RES_TS||join(bench,"generated/ts/Kernel.mts")],["rescript-ts-erased",process.env.RES_ERASED||join(bench,"generated/ts-erased/Kernel.mts")]];
+if(process.env.PORF_TUNE==="1"){
+ const typed=sources.find(x=>x[0]==="rescript-ts")[1],erased=sources.find(x=>x[0]==="rescript-ts-erased")[1];
+ const compiler=process.env.PORF_CC||"clang-18 -fuse-ld=lld";
+ const cxx=process.env.PORF_CXX||"clang++-18 -fuse-ld=lld";
+ const common=["--compiler="+compiler,"--cxx="+cxx];
+ sources=[];
+ for(const [suffix,opts] of [["baseline",[]],["lto",["--flto"]],["native",["--march=native"]],["lto-native",["--flto","--march=native"]]]){
+  sources.push(["rescript-ts-"+suffix,typed,[...common,...opts]],["rescript-ts-erased-"+suffix,erased,[...common,...opts]]);
+ }
+ sources.push(["rescript-ts-no-opt-types",typed,[...common,"--no-opt-types"]]);
+ result.tuning={compiler,cxx,description:"Matched same-host typed/erased matrix and optimizer-side type ablation. Native architecture is runner-specific."};
+}
+try{result.version=cmd(porf,["--version"]).stdout.trim(); if(!/alpha[ -]?28|728a70c/.test(result.version))throw Error("Porffor version mismatch");result.hostCompiler=cmd(result.tuning?.compiler.split(" ")[0]||process.env.CC||"cc",["--version"]).stdout;result.node=process.version;result.porfSha256=existsSync(porf)?sha(porf):null}catch(e){failure("toolchain","setup",e);process.exit(1)}
 const refDir=join(out,"reference");mkdirSync(refDir,{recursive:true});createDriver(refDir,sources[0][1]);
 const reference=(args)=>parse(cmd(process.execPath,[join(refDir,"entry.mjs"),...args],refDir));
 let expected;try{expected=checks.map(([len,seed])=>reference(["check",len,seed]).rows)}catch(e){failure("node-reference","correctness",e);process.exit(1)}
 const valid=[];
-for(const [name,path] of sources){try{
- const source=resolve(path),dir=join(out,name);mkdirSync(dir,{recursive:true});const row=result.pipelines[name]={source,sourceSha256:createDriver(dir,source),mode:"native-aot",compileTrialsMs:[]};
- const exe=join(dir,"program"),build=(target)=>cmd(porf,["native","entry.mjs","-o",target],dir);
+for(const [name,path,flags=[]] of sources){try{
+ const source=resolve(path),dir=join(out,name);mkdirSync(dir,{recursive:true});const row=result.pipelines[name]={source,sourceSha256:createDriver(dir,source),mode:"native-aot",flags,compileTrialsMs:[]};
+ const exe=join(dir,"program"),build=(target)=>cmd(porf,["native","entry.mjs",...flags,"-o",target],dir);
  const first=build(exe);row.compileTrialsMs.push(first.wallMs);writeFileSync(join(dir,"compile.stdout"),first.stdout);writeFileSync(join(dir,"compile.stderr"),first.stderr);
  if(readFileSync(exe).subarray(0,4).toString("hex")!=="7f454c46")throw Error("not a native ELF");
  row.executableBytes=statSync(exe).size;row.elf=cmd("readelf",["-h",exe]).stdout;
@@ -38,7 +50,7 @@ for(const [name,path] of sources){try{
  row.correctness={actual,expected,same:isDeepStrictEqual(actual,expected)};
  if(!row.correctness.same)throw Error("checksum disagreement");
  valid.push({name,dir,exe,row,build});save();
- try{const c=cmd(porf,["c","entry.mjs","-o",join(dir,"program.c")],dir);row.cSourceBytes=statSync(join(dir,"program.c")).size;row.cSha256=sha(join(dir,"program.c"));row.cCompileMs=c.wallMs;row.cEvidenceNote="C source only, not timed executable"}catch(e){failure(name,"c-source",e)}
+ try{const c=cmd(porf,["c","entry.mjs",...flags,"-o",join(dir,"program.c")],dir);row.cSourceBytes=statSync(join(dir,"program.c")).size;row.cSha256=sha(join(dir,"program.c"));row.cCompileMs=c.wallMs;row.cEvidenceNote="C source only, not timed executable"}catch(e){failure(name,"c-source",e)}
  }catch(e){failure(name,"compile-or-correctness",e)}}
 for(let i=0;i<runs;i++){
  const seed=String(42+i%11),args=["bench",n,seed,warmups,reps],ref=reference(args);
