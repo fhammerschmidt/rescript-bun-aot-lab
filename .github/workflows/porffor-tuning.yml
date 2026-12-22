@@ -1,0 +1,47 @@
+name: Porffor optimization flags
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/porffor-tuning.yml'
+permissions:
+  contents: read
+jobs:
+  flags:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install pinned host compiler and linker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 time binutils
+          clang-18 --version
+          ld.lld-18 --version
+      - name: Install pinned Porffor
+        shell: bash
+        run: |
+          echo "PORF=$(bash benchmarks/porffor/install.sh "$RUNNER_TEMP/porffor")" >> "$GITHUB_ENV"
+          echo "PORF_OUT=$RUNNER_TEMP/porffor-tuning" >> "$GITHUB_ENV"
+      - name: Run matched optimization flags
+        env:
+          RES_JS: results/exact-51034359004/generated/js.mjs
+          RES_TS: results/exact-51034359004/generated/ts.mts
+          RES_ERASED: results/exact-51034359004/generated/ts-erased.mts
+          PORF_TUNE: '1'
+          PORF_CC: clang-18 -fuse-ld=lld-18
+          PORF_CXX: clang++-18 -fuse-ld=lld-18
+        run: node benchmarks/porffor/run.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: porffor-tuning
+          path: |
+            ${{ runner.temp }}/porffor-tuning/results.json
+            ${{ runner.temp }}/porffor-tuning/*/compile.stdout
+            ${{ runner.temp }}/porffor-tuning/*/compile.stderr
+            ${{ runner.temp }}/porffor-tuning/*/program.c
+          if-no-files-found: warn
