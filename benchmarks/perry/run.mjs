@@ -1,3 +1,4 @@
+import {benchmarkSchedule,calibrationReceipt,rowsMatchSchedule,checksumStep} from "../calibration.mjs";
 import {spawnSync} from "node:child_process";
 import {existsSync,readFileSync,writeFileSync,mkdirSync,statSync,unlinkSync,copyFileSync} from "node:fs";
 import {resolve,dirname,join,extname} from "node:path";
@@ -8,9 +9,12 @@ import {isDeepStrictEqual} from "node:util";
 const here=dirname(fileURLToPath(import.meta.url)),bench=dirname(here),root=dirname(bench);
 const perry=resolve(process.env.PERRY||"perry"),out=resolve(process.env.PERRY_OUT||join(here,".work"));
 const runs=Number(process.env.RUNS||15),n=Number(process.env.N||20000),warmups=Number(process.env.WARMUPS||3),reps=Number(process.env.REPS||8);
+const compileTrials=Number(process.env.COMPILE_TRIALS||5);
+if(!Number.isSafeInteger(compileTrials)||compileTrials<1)throw Error("invalid compile trials");
+const schedule=benchmarkSchedule({n,warmups,repetitions:reps}),calibration=calibrationReceipt();
 const checks=[[1,0],[100,13],[1000,42],[20000,1023]],names=["numeric","records","variants","ast","tail","closures","states","options","collections","ui"];
 mkdirSync(out,{recursive:true});
-const result={date:new Date().toISOString(),settings:{runs,n,warmups,reps,checks},hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},pipelines:{},errors:[],raw:[]};
+const result={date:new Date().toISOString(),settings:{runs,n,warmups,reps,checks,schedule,calibration,compileTrials},hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},pipelines:{},errors:[],raw:[]};
 const sha=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
 function save(){writeFileSync(join(out,"results.json"),JSON.stringify(result,null,2)+"\n")}
 function cmd(command,args,cwd=out){const t=performance.now(),p=spawnSync(command,args,{cwd,encoding:"utf8",timeout:180000,maxBuffer:40*1024*1024});const r={wallMs:performance.now()-t,status:p.status,signal:p.signal,stdout:p.stdout||"",stderr:p.stderr||"",error:p.error?.message};if(p.error||p.status!==0)throw Object.assign(Error(command+" "+args.join(" ")+" failed"),{result:r});return r}
@@ -29,7 +33,8 @@ function makeDriver(source,selected){
  let body='const args=process.argv.slice(2);\nconst n=Number(args[1]||20000),seed=Number(args[2]||42),warmups=Number(args[3]||3),repetitions=Number(args[4]||8);\n';
  body+='if(args[0]==="startup"){ console.log("ready") } else {\nconst rows=[];\n';
  for(const name of selected){
- body+=' { const expected='+name+'(n,seed); if(args[0]==="check") rows.push({name:'+JSON.stringify(name)+',checksum:expected,expected:expected,elapsedMs:0,throughputUnitsPerSec:0}); else { for(let i=0;i<warmups;i++) '+name+'(n,seed); const t=performance.now(); let checksum=0; for(let i=0;i<repetitions;i++) checksum+='+name+'(n,(seed+i)&1023); const elapsedMs=performance.now()-t; rows.push({name:'+JSON.stringify(name)+',checksum,expected,elapsedMs,throughputUnitsPerSec:n*repetitions*1000/elapsedMs}); } }\n'
+ const actual=schedule[name];
+ body+=' { const expected='+name+'(n,seed); if(args[0]==="check") rows.push({name:'+JSON.stringify(name)+',checksum:expected,expected:expected,elapsedMs:0,throughputUnitsPerSec:0}); else { for(let i=0;i<'+actual.warmups+';i++) '+name+'(n,seed); const t=performance.now(); let checksum=0; for(let i=0;i<'+actual.repetitions+';i++) checksum=(checksum+'+name+'(n,(seed+i)&1023))%1000000007; const elapsedMs=performance.now()-t; rows.push({name:'+JSON.stringify(name)+',checksum,expected,elapsedMs,warmups:'+actual.warmups+',repetitions:'+actual.repetitions+',throughputUnitsPerSec:n*'+actual.repetitions+'/elapsedMs*1000}); } }\n'
  }
  body+='console.log(JSON.stringify({n,seed,warmups,repetitions,rows})); }\n';return d+body;
 }
@@ -74,17 +79,17 @@ for(let i=0;i<runs;i++){
   const {name,dir,exe,selected}=stage,start=cmd(exe,["startup"],dir);
   if(start.stdout.trim()!=="ready")throw Error("startup output disagreement");
   const rss=join(dir,"rss.txt"),work=cmd("/usr/bin/time",["-f","%M","-o",rss,exe,"bench",String(n),String(seed),String(warmups),String(reps)],dir),data=parse(work,selected);
-  const refRows=selected.map(name=>{let checksum=0;for(let j=0;j<reps;j++)checksum+=ref[name](n,(seed+j)&1023);return {name,checksum,expected:ref[name](n,seed)}});
+  const refRows=selected.map(name=>{let checksum=0;for(let j=0;j<schedule[name].repetitions;j++)checksum=checksumStep(checksum,ref[name](n,(seed+j)&1023));return {name,checksum,expected:ref[name](n,seed)}});
   const match=isDeepStrictEqual(data.rows.map(({name,checksum,expected})=>({name,checksum,expected})),refRows);
   const peakRSSKiB=Number(readFileSync(rss,"utf8").trim()),finite=data.rows.every(x=>Number.isFinite(x.elapsedMs)&&x.elapsedMs>0&&Number.isFinite(x.throughputUnitsPerSec));
-  const measuredChecksumsMatch=match&&finite&&Number.isFinite(peakRSSKiB)&&peakRSSKiB>0;
+  const measuredChecksumsMatch=match&&rowsMatchSchedule(data.rows,schedule,selected)&&finite&&Number.isFinite(peakRSSKiB)&&peakRSSKiB>0;
   result.raw.push({pipeline:name,run:i,startupMs:start.wallMs,processWallMs:work.wallMs,peakRSSKiB,measuredChecksumsMatch,...data});
   if(!measuredChecksumsMatch)throw Error("measured checksum/RSS/timing disagreement");
  }catch(e){fail(stage.name,"benchmark",e)}
  save();
 }
 for(const {name,row,build,exe,selected} of valid){
- for(let trial=0;trial<4;trial++)try{const p=exe+".repeat";row.compileTrialsMs.push(build(p).wallMs);unlinkSync(p)}catch(e){fail(name,"compile-trials",e);break}
+ for(let trial=1;trial<compileTrials;trial++)try{const p=exe+".repeat";row.compileTrialsMs.push(build(p).wallMs);unlinkSync(p)}catch(e){fail(name,"compile-trials",e);break}
  const rows=result.raw.filter(x=>x.pipeline===name&&x.measuredChecksumsMatch);
  row.summary={count:rows.length,compileMs:stats(row.compileTrialsMs),startupMs:stats(rows.map(x=>x.startupMs)),maxRSSKiB:stats(rows.map(x=>x.peakRSSKiB)),throughput:Object.fromEntries(selected.map(name=>[name,stats(rows.map(x=>x.rows.find(y=>y.name===name).throughputUnitsPerSec))]))};
 }

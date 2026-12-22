@@ -12,24 +12,28 @@ concurrency:
   cancel-in-progress: true
 jobs:
   benchmark:
-    name: Five engines on one runner
+    name: Six engines on one runner
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 30
     env:
       JS_BASELINES: '1'
       BENCHMARK_CURRENT: '1'
+      RUNS: '7'
+      COMPILE_TRIALS: '3'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
+      - name: Verify workload calibration
+        run: node --test benchmarks/calibration.test.mjs
       - name: Emit exact current preview and verify inputs
         run: bash benchmarks/prepare-current.sh
       - name: Benchmark each engine sequentially on this runner
         shell: bash
         run: |
           status=0
-          for engine in bun porffor hermes perry scriptc; do
+          for engine in bun node porffor hermes perry scriptc; do
             echo "::group::$engine"
             if ! CURRENT_OUT="$PWD/.work/current/$engine" bash benchmarks/run-current.sh "$engine"; then
               status=1
@@ -38,6 +42,8 @@ jobs:
             echo '::endgroup::'
           done
           exit "$status"
+      - name: Validate calibrated receipts and results
+        run: node docs/generate-data.mjs "$PWD" "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -48,7 +54,9 @@ jobs:
             benchmarks/generated/js/Kernel.mjs
             benchmarks/generated/ts/Kernel.mts
             benchmarks/generated/ts-erased/Kernel.mts
+            benchmarks/calibration.json
             .work/current/bun/results.json
+            .work/current/node/results.json
             .work/current/porffor/results.json
             .work/current/hermes/results.json
             .work/current/perry/results.json

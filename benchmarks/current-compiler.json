@@ -2,5 +2,5 @@
   "repository": "rescript-lang/rescript",
   "pullRequest": 9607,
   "commit": "05f5c8e3cab7d39d4386e91348e9d990ff227de3",
-  "protocol": "same-runner-v1"
+  "protocol": "same-runner-calibrated-v2"
 }

@@ -3,3 +3,5 @@
 
 
 .fill.handwritten-js{background:#a96a19}
+
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button.node-tab{color:#176827}.tabs button.node-tab[aria-pressed=true]:after{background:#339933}.fill.node{background:#339933}.node-meta strong{color:#78cf7b}.bar-name .route{display:block;color:var(--muted);font:500 .68rem var(--mono);margin-top:3px}.compare-label{color:#176827}.compare-empty{padding:10px 0 16px;font-size:.95rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:850px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

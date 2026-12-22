@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": "51074192706",
+  "sourceUrl": "https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51074192706",
+  "n": 20000,
+  "targetMs": 20,
+  "rounding": 5,
+  "sampleRuns": 7,
+  "compileTrials": 3,
+  "warmupCount": 50,
+  "rule": "ceil(max of valid lanes' prior median throughput × targetSeconds / n / 5) × 5; warmups=50",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "logical": 4,
+    "os": "linux",
+    "kernel": "7.0.0-1018-aws",
+    "arch": "x64",
+    "memoryBytes": 16464277504
+  },
+  "sources": {
+    "bun": "652b3fe7ed47d055985a1af78d480d165e2b18d0a044e651871b0a044bb843a0",
+    "hermes": "a7bd0c8f1612f2c855ec734d2e93e60f003b93f8bc6d971fd6209e3796bbb8f6",
+    "perry": "242611f6ab991ff8f8472ab1a7b0a8e962ebb7f53784f7cf0a70bff328452660",
+    "scriptc": "c8202d89287704012dae84625f3ae91a68a2c2275be5156459a840c754e1f921",
+    "porffor": "4b974c10591b122c23723b0ab5f0ee9a604b78a6d71454582a6930e32806f2d4"
+  },
+  "validLanes": [
+    "bun/handwritten-ts-aot",
+    "bun/rescript-js-aot",
+    "bun/rescript-ts-aot",
+    "bun/rescript-js-jit",
+    "bun/handwritten-ts-jit",
+    "bun/rescript-ts-erased-aot",
+    "bun/handwritten-js-aot",
+    "hermes/rescript-js-aot",
+    "hermes/rescript-ts-erased-js-aot",
+    "hermes/handwritten-js-aot",
+    "perry/rescript-ts",
+    "perry/rescript-ts-erased",
+    "perry/rescript-js",
+    "perry/handwritten-ts",
+    "perry/handwritten-js",
+    "scriptc/handwritten-ts",
+    "scriptc/rescript-js",
+    "scriptc/rescript-ts",
+    "scriptc/handwritten-js",
+    "porffor/handwritten-ts",
+    "porffor/rescript-js",
+    "porffor/rescript-ts",
+    "porffor/rescript-ts-erased",
+    "porffor/handwritten-js"
+  ],
+  "workloads": {
+    "numeric": {
+      "engine": "bun",
+      "lane": "handwritten-ts-aot",
+      "medianThroughputUnitsPerSec": 889625300.9435589,
+      "repetitions": 890,
+      "warmups": 50,
+      "predictedFastestMs": 20.00842375
+    },
+    "records": {
+      "engine": "scriptc",
+      "lane": "rescript-ts",
+      "medianThroughputUnitsPerSec": 124649909.05150875,
+      "repetitions": 125,
+      "warmups": 50,
+      "predictedFastestMs": 20.056171873875428
+    },
+    "variants": {
+      "engine": "bun",
+      "lane": "rescript-js-aot",
+      "medianThroughputUnitsPerSec": 136447055.13143265,
+      "repetitions": 140,
+      "warmups": 50,
+      "predictedFastestMs": 20.520779999999995
+    },
+    "ast": {
+      "engine": "bun",
+      "lane": "handwritten-js-aot",
+      "medianThroughputUnitsPerSec": 14392425.122733654,
+      "repetitions": 15,
+      "warmups": 50,
+      "predictedFastestMs": 20.844298124999998
+    },
+    "tail": {
+      "engine": "bun",
+      "lane": "handwritten-js-aot",
+      "medianThroughputUnitsPerSec": 913539222.2355525,
+      "repetitions": 915,
+      "warmups": 50,
+      "predictedFastestMs": 20.03198062499983
+    },
+    "closures": {
+      "engine": "bun",
+      "lane": "rescript-js-aot",
+      "medianThroughputUnitsPerSec": 108192981.1155913,
+      "repetitions": 110,
+      "warmups": 50,
+      "predictedFastestMs": 20.33403625000001
+    },
+    "states": {
+      "engine": "bun",
+      "lane": "rescript-js-aot",
+      "medianThroughputUnitsPerSec": 159485340.80522114,
+      "repetitions": 160,
+      "warmups": 50,
+      "predictedFastestMs": 20.06454000000005
+    },
+    "options": {
+      "engine": "bun",
+      "lane": "rescript-ts-erased-aot",
+      "medianThroughputUnitsPerSec": 190297673.1352026,
+      "repetitions": 195,
+      "warmups": 50,
+      "predictedFastestMs": 20.49420749999991
+    },
+    "collections": {
+      "engine": "bun",
+      "lane": "handwritten-js-aot",
+      "medianThroughputUnitsPerSec": 76191056.69376531,
+      "repetitions": 80,
+      "warmups": 50,
+      "predictedFastestMs": 20.999839999999992
+    },
+    "ui": {
+      "engine": "scriptc",
+      "lane": "rescript-ts",
+      "medianThroughputUnitsPerSec": 79944159.00319137,
+      "repetitions": 80,
+      "warmups": 50,
+      "predictedFastestMs": 20.01397000043653
+    }
+  }
+}

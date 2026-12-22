@@ -3,12 +3,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 engine=${1:?engine required}
 export BENCHMARK_CURRENT=1 JS_BASELINES=1
+export RUNS="${RUNS:-$(node -p 'require("./benchmarks/calibration.json").sampleRuns')}"
+export COMPILE_TRIALS="${COMPILE_TRIALS:-$(node -p 'require("./benchmarks/calibration.json").compileTrials')}"
 out="${CURRENT_OUT:-$PWD/.work/current}"
 mkdir -p "$out"
 case "$engine" in
   bun)
     bash benchmarks/install-bun.sh "$PWD/.toolchain/bun"
     BUN="$PWD/.toolchain/bun/package/bin/bun" BENCH_OUT="$out" node benchmarks/run.mjs ;;
+  node)
+    NODE_OUT="$out" node benchmarks/node/run.mjs ;;
   porffor)
     sudo apt-get update
     sudo apt-get install -y clang-18 lld-18 time binutils
