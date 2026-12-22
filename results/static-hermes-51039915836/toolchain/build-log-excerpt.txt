@@ -1,0 +1,52 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in <repo>/.toolchain/static-hermes/source/.git/
+From https://github.com/meta/hermes
+ * branch            d741d1a662e05318f610a23829ffffa97a700b6f -> FETCH_HEAD
+HEAD is now at d741d1a Add Direct-to-HBC (-Od) testsuite runner support and Buck/GitHub CI
+-- The C compiler identification is Clang 18.1.3
+-- The CXX compiler identification is Clang 18.1.3
+-- Detecting C compiler ABI info
+
+[...full build log in CI artifact...]
+
+[427/449] Building CXX object API/hermes/CMakeFiles/hermesapi_obj.dir/extensions/contrib/ContribExtensions.cpp.o
+[428/449] Building CXX object API/hermes/CMakeFiles/hermesapi_obj.dir/extensions/contrib/ContribDummy.cpp.o
+[429/449] Building CXX object API/hermes/CMakeFiles/hermesapi_obj.dir/extensions/contrib/TextDecoder.cpp.o
+[430/449] Building CXX object lib/CMakeFiles/hermesvm.dir/dummy.cpp.o
+[431/449] Building CXX object lib/VM/CMakeFiles/hermesVMRuntime_obj.dir/gcs/HadesGC.cpp.o
+[432/449] Building CXX object API/hermes/CMakeFiles/hermesapi_obj.dir/extensions/contrib/TextDecoderUtils.cpp.o
+[433/449] Building CXX object lib/BCGen/HBC/CMakeFiles/hermesHBCBackendLean_obj.dir/UniquingFilenameTable.cpp.o
+[434/449] Building CXX object lib/CMakeFiles/hermesvmlean.dir/dummy.cpp.o
+[435/449] Building CXX object API/hermes/CMakeFiles/hermesapi_obj.dir/hermes.cpp.o
+[436/449] Linking CXX static library lib/libhermesvm_a.a
+[437/449] Building CXX object lib/BCGen/HBC/CMakeFiles/hermesHBCBackendLean_obj.dir/DebugInfo.cpp.o
+[438/449] Building CXX object lib/BCGen/HBC/CMakeFiles/hermesHBCBackendLean_obj.dir/SimpleBytecodeBuilder.cpp.o
+[439/449] Linking CXX shared library lib/libhermesvm.so
+[440/449] Linking CXX static library lib/libhermesvmlean_a.a
+[441/449] Building CXX object tools/shermes/CMakeFiles/shermes_console.dir/ConsoleBindings.cpp.o
+[442/449] Building CXX object tools/shermes/CMakeFiles/shermes_console_a.dir/ConsoleBindings.cpp.o
+[443/449] Linking CXX shared library lib/libhermesvmlean.so
+[444/449] Linking CXX shared library tools/shermes/libshermes_console.so
+[445/449] Linking CXX static library tools/shermes/libshermes_console_a.a
+[446/449] Building CXX object tools/shermes/CMakeFiles/shermes.dir/ParseJSFile.cpp.o
+[447/449] Building CXX object tools/shermes/CMakeFiles/shermes.dir/compile.cpp.o
+[448/449] Building CXX object tools/shermes/CMakeFiles/shermes.dir/shermes.cpp.o
+[449/449] Linking CXX executable bin/shermes
+LLVM (http://llvm.org/):
+  LLVH version 8.0.0svn
+  Optimized build
+
+Static Hermes JS Compiler v0.0
+static-hermes native smoke 42

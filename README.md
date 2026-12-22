@@ -51,7 +51,7 @@ node benchmarks/run.mjs
 
 ## Additional JavaScript AOT engines
 
-We are adding [Static Hermes](https://github.com/meta/hermes) and [Porffor](https://github.com/CanadaHonk/porffor) as independent AOT controls. See [cross-engine protocol](notes/cross-engine-protocol.md). Native compilation, execution correctness, available type modes and runtime support are evaluated separately; unsupported workloads are not treated as either zero performance or successful runs.
+We added [Static Hermes](https://github.com/meta/hermes) and [Porffor](https://github.com/CanadaHonk/porffor) as independent AOT controls. See [cross-engine protocol](notes/cross-engine-protocol.md). Native compilation, execution correctness, available type modes and runtime support are evaluated separately; unsupported workloads are not treated as either zero performance or successful runs.
 
 ## Replication and One imported types
 
@@ -62,3 +62,7 @@ We are adding [Static Hermes](https://github.com/meta/hermes) and [Porffor](http
 [Actual four-pipeline benchmark and raw results](results/porffor-51039915836/README.md): all 40 correctness cases per pipeline and all 60 measured checksum series passed. On one CI runner, the same ReScript TypeScript body with annotations preserved had **1.03–1.33×** median throughput versus same-extension erased input, all ten median ratios above parity. Real native binaries were about 1.09 MB and cold process median startup was ~2.57 ms for typed output. This supplies a promising independent annotation-only control. Do not rank it directly against the Bun or Static Hermes runs without matched-host measurement.
 
 The [matched typed/erased Porffor C and x64 disassembly](benchmarks/porffor/local-codegen.md) provides strong causal evidence: the exact numeric kernel's native symbol has 99 static instruction lines typed vs 220 erased, and the typed version lacks the erased generic compare/ToNumeric calls. Both still use boxed arguments and integer conversion. This is not a dynamic instruction count or universal safety/performance claim.
+
+### Static Hermes native AOT result
+
+[Actual four-pipeline benchmark, raw results and C-code proof](results/static-hermes-51039915836/README.md): all 40 correctness cases per pipeline and all 60 measured checksum series passed. Static Hermes's TypeScript frontend strips annotations. After removing source-location comments, its emitted C for all three ReScript input forms is byte-identical, confirming this path is an untyped AOT control rather than a type-informed one. Native ELF ~70 KB **plus** required shared Hermes libraries; readiness median ~6.94 ms, not directly the same startup metric as Bun or Porffor. No direct engine ranking from different hosts/drivers.

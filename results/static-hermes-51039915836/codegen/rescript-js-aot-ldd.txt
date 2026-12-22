@@ -1,0 +1,8 @@
+	linux-vdso.so.1 (0x00007f8c1940d000)
+	libshermes_console.so => <repo>/.toolchain/static-hermes/build/tools/shermes/libshermes_console.so (0x00007f8c193e5000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f8c192f2000)
+	libhermesvm.so => <repo>/.toolchain/static-hermes/build/lib/libhermesvm.so (0x00007f8c18e00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8c18a00000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f8c18600000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f8c18dd2000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f8c1940f000)
