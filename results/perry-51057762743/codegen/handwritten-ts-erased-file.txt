@@ -1,0 +1,1 @@
+/home/runner/work/_temp/perry-results/handwritten-ts-erased/program: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a75fd4df1830e4d749006e45b4ee340a47632114, for GNU/Linux 3.2.0, stripped

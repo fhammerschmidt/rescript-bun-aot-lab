@@ -1,0 +1,2692 @@
+{
+  "date": "2026-12-22T12:30:17.516Z",
+  "settings": {
+    "runs": 15,
+    "n": 20000,
+    "warmups": 3,
+    "reps": 8,
+    "checks": [
+      [
+        1,
+        0
+      ],
+      [
+        100,
+        13
+      ],
+      [
+        1000,
+        42
+      ],
+      [
+        20000,
+        1023
+      ]
+    ]
+  },
+  "hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical": 4,
+    "os": "linux",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "memoryBytes": 16760320000
+  },
+  "pipelines": {
+    "rescript-ts": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/results/exact-51034359004/generated/ts.mts",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        3059.812645,
+        2981.581671,
+        2994.044011999991,
+        3007.386360999997,
+        2977.734528000001
+      ],
+      "sourceSha256": "ec4ced3faaeef35aea51bfbeb52f53b45dce29f2c6718aa8807a674196c62f92",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7536872,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/rescript-ts/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.8 GiB memory (MemAvailable 14.4 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.mts); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 74 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 74 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2994.044011999991,
+          "p95": 3059.812645
+        },
+        "startupMs": {
+          "median": 5.615950999999768,
+          "p95": 6.62675599999784
+        },
+        "maxRSSKiB": {
+          "median": 53052,
+          "p95": 53148
+        },
+        "throughput": {
+          "numeric": {
+            "median": 52924001.464671746,
+            "p95": 54078480.71916268
+          },
+          "records": {
+            "median": 15708013.16802744,
+            "p95": 16666255.21849096
+          },
+          "variants": {
+            "median": 7843682.467732317,
+            "p95": 8329199.100654729
+          },
+          "ast": {
+            "median": 3092436.6421580752,
+            "p95": 3106325.282035891
+          },
+          "tail": {
+            "median": 56839052.40773782,
+            "p95": 57012725.5966829
+          },
+          "closures": {
+            "median": 21053199.46130126,
+            "p95": 21289454.348623876
+          },
+          "states": {
+            "median": 9034821.330761421,
+            "p95": 9086257.030562373
+          },
+          "options": {
+            "median": 43396797.533326164,
+            "p95": 43637883.02810873
+          },
+          "collections": {
+            "median": 11077274.652578592,
+            "p95": 11315103.569971759
+          },
+          "ui": {
+            "median": 10437737.849951256,
+            "p95": 10587389.003633384
+          }
+        }
+      }
+    },
+    "rescript-ts-erased": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/results/exact-51034359004/generated/ts-erased.mts",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        3033.7243399999998,
+        2591.997352000006,
+        2548.103885999997,
+        2559.970763999998,
+        2598.9676829999953
+      ],
+      "sourceSha256": "52b1b99ee547d6ad4948489b4788c86739c0b7d4d91052a83e8ab26665736e27",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7516208,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/rescript-ts-erased/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.8 GiB memory (MemAvailable 14.3 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.mts); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 74 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 74 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2591.997352000006,
+          "p95": 3033.7243399999998
+        },
+        "startupMs": {
+          "median": 5.606531000004907,
+          "p95": 6.302286999998614
+        },
+        "maxRSSKiB": {
+          "median": 52980,
+          "p95": 53084
+        },
+        "throughput": {
+          "numeric": {
+            "median": 53934759.84031266,
+            "p95": 54960059.49426441
+          },
+          "records": {
+            "median": 13024443.461460754,
+            "p95": 15190525.745045448
+          },
+          "variants": {
+            "median": 26765932.588660486,
+            "p95": 28566184.63610605
+          },
+          "ast": {
+            "median": 2498805.6099622757,
+            "p95": 2519195.6806500657
+          },
+          "tail": {
+            "median": 57293580.1827237,
+            "p95": 57464679.873247646
+          },
+          "closures": {
+            "median": 20307650.75511453,
+            "p95": 20519228.82582298
+          },
+          "states": {
+            "median": 28275320.328453295,
+            "p95": 28439363.2782053
+          },
+          "options": {
+            "median": 33110403.744124353,
+            "p95": 33342182.90437929
+          },
+          "collections": {
+            "median": 11016867.926482225,
+            "p95": 11119797.680841086
+          },
+          "ui": {
+            "median": 9781502.62832034,
+            "p95": 9968260.435756285
+          }
+        }
+      }
+    },
+    "rescript-js": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/results/exact-51034359004/generated/js.mjs",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        2607.9741620000004,
+        2556.4514289999934,
+        2575.5776989999868,
+        2570.3164410000027,
+        2566.9246570000105
+      ],
+      "sourceSha256": "9ca8f07a49657f5f7c4a922ed49887d1cf76d56c6682a658c3763dab81ae06e1",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7516208,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/rescript-js/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.7 GiB memory (MemAvailable 14.3 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.mjs); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 74 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 74 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2570.3164410000027,
+          "p95": 2607.9741620000004
+        },
+        "startupMs": {
+          "median": 5.487178000003041,
+          "p95": 5.879277000000002
+        },
+        "maxRSSKiB": {
+          "median": 53048,
+          "p95": 53256
+        },
+        "throughput": {
+          "numeric": {
+            "median": 53100681.547247656,
+            "p95": 55068637.89445062
+          },
+          "records": {
+            "median": 15099293.900394864,
+            "p95": 15426443.29562436
+          },
+          "variants": {
+            "median": 28155977.073995654,
+            "p95": 28747393.419937246
+          },
+          "ast": {
+            "median": 2511826.739968679,
+            "p95": 2531467.645897419
+          },
+          "tail": {
+            "median": 57279386.652328156,
+            "p95": 57484727.02658834
+          },
+          "closures": {
+            "median": 20333430.128933053,
+            "p95": 20532948.06678447
+          },
+          "states": {
+            "median": 28369196.72619475,
+            "p95": 28475618.28576051
+          },
+          "options": {
+            "median": 33174228.351898234,
+            "p95": 33294711.46803046
+          },
+          "collections": {
+            "median": 10984950.480529793,
+            "p95": 11199601.966146138
+          },
+          "ui": {
+            "median": 9841376.085173152,
+            "p95": 9973241.170611667
+          }
+        }
+      }
+    },
+    "handwritten-ts": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/benchmarks/handwritten.ts",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        2644.9035449999974,
+        2684.2758360000007,
+        2652.8845650000003,
+        2635.513434999986,
+        2620.964399999997
+      ],
+      "sourceSha256": "4f5848eac7546d9523e7be1716d9ec5807a5e5319f65f280462eb07c32e2247d",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7524488,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/handwritten-ts/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.6 GiB memory (MemAvailable 14.2 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.ts); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 74 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 74 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2644.9035449999974,
+          "p95": 2684.2758360000007
+        },
+        "startupMs": {
+          "median": 5.76367300000129,
+          "p95": 6.263915999996243
+        },
+        "maxRSSKiB": {
+          "median": 52808,
+          "p95": 52912
+        },
+        "throughput": {
+          "numeric": {
+            "median": 81731439.6839854,
+            "p95": 83991132.63617192
+          },
+          "records": {
+            "median": 15178153.097666578,
+            "p95": 16511349.901922584
+          },
+          "variants": {
+            "median": 8105621.927652664,
+            "p95": 8554741.631297264
+          },
+          "ast": {
+            "median": 3907170.607996526,
+            "p95": 3928493.0779338134
+          },
+          "tail": {
+            "median": 88876594.29334459,
+            "p95": 89299019.44095497
+          },
+          "closures": {
+            "median": 19255032.423067715,
+            "p95": 19466880.023671795
+          },
+          "states": {
+            "median": 8982542.372757638,
+            "p95": 9037158.026173985
+          },
+          "options": {
+            "median": 38131599.29885512,
+            "p95": 38295367.86410662
+          },
+          "collections": {
+            "median": 17700205.64320173,
+            "p95": 17901889.589200877
+          },
+          "ui": {
+            "median": 6150054.4087625975,
+            "p95": 6341282.011435629
+          }
+        }
+      }
+    },
+    "handwritten-ts-erased": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/benchmarks/.handwritten/handwritten-erased.ts",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        2459.678039000002,
+        2515.6073869999964,
+        2496.1240959999996,
+        2456.734823999999,
+        2438.4709809999913
+      ],
+      "sourceSha256": "48cfe2865bbd599cd7c096331bf6022517177364ea73f9c82bd1d172bc4d2b56",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7516128,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/handwritten-ts-erased/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.8 GiB memory (MemAvailable 14.4 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.ts); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 74 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 74 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2459.678039000002,
+          "p95": 2515.6073869999964
+        },
+        "startupMs": {
+          "median": 5.619383999997808,
+          "p95": 6.28592199999548
+        },
+        "maxRSSKiB": {
+          "median": 52872,
+          "p95": 52952
+        },
+        "throughput": {
+          "numeric": {
+            "median": 80207335.96346556,
+            "p95": 84925509.71229361
+          },
+          "records": {
+            "median": 15621335.69840356,
+            "p95": 16339862.606265271
+          },
+          "variants": {
+            "median": 33358762.43995161,
+            "p95": 34358055.17087659
+          },
+          "ast": {
+            "median": 3791949.6576971486,
+            "p95": 3823803.9876014106
+          },
+          "tail": {
+            "median": 87465007.16393094,
+            "p95": 87576745.96558605
+          },
+          "closures": {
+            "median": 19380229.936738078,
+            "p95": 19664051.962257285
+          },
+          "states": {
+            "median": 29222927.651519477,
+            "p95": 29358137.53443393
+          },
+          "options": {
+            "median": 37693221.93415679,
+            "p95": 38025108.93005437
+          },
+          "collections": {
+            "median": 17825578.055643886,
+            "p95": 18074653.969222277
+          },
+          "ui": {
+            "median": 6073455.099022367,
+            "p95": 6124908.552244258
+          }
+        }
+      }
+    },
+    "handwritten-js": {
+      "source": "/home/runner/work/rescript-bun-aot-lab/rescript-bun-aot-lab/benchmarks/handwritten-js.mjs",
+      "selected": [
+        "numeric",
+        "records",
+        "variants",
+        "ast",
+        "tail",
+        "closures",
+        "states",
+        "options",
+        "collections",
+        "ui"
+      ],
+      "mode": "native-aot (compiler reports two native modules, zero JavaScript)",
+      "compileTrialsMs": [
+        2538.0559890000004,
+        2493.850112,
+        2501.3701830000064,
+        2505.570411000008,
+        2450.7820659999998
+      ],
+      "sourceSha256": "05351aea93a034d545a8bed73e8a3398d519f1323d782e0e23922b552041e32d",
+      "flags": [
+        "--march",
+        "native",
+        "--no-cache"
+      ],
+      "executableBytes": 7516424,
+      "routing": [
+        "Collecting modules...",
+        "Found 2 module(s): 2 native, 0 JavaScript, 0 pruned as unreferenced side-effect-free re-exports",
+        "Asset manifest: /home/runner/work/_temp/perry-results/handwritten-js/node_modules/.cache/perry/assets.json",
+        "[perry] codegen: budget: 2 CPU slots (physical cores; 4 hardware threads available), 10.6 GiB memory (MemAvailable 14.2 GiB, cgroup headroom n/a); up to 2 module jobs, largest first (override with PERRY_MODULE_JOBS / PERRY_CODEGEN_UNIT_JOBS / PERRY_CODEGEN_CPU_SLOTS / PERRY_CODEGEN_MEMORY_MB)",
+        "[perry] codegen: largest module estimate 0.33 GiB (kernel.mjs); total 0.6 GiB over 2 modules",
+        "[perry] codegen: module options (resident 75 MiB)",
+        "[perry] codegen: module options done in 0.0s (resident 75 MiB)",
+        "[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)",
+        "[perry] codegen: modules finished 2/2 (100%; 0.0 min elapsed; ETA ~0.0 min)"
+      ],
+      "suspectedV8": false,
+      "correctness": {
+        "actual": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "expected": [
+          [
+            {
+              "name": "numeric",
+              "checksum": 0.875
+            },
+            {
+              "name": "records",
+              "checksum": 126
+            },
+            {
+              "name": "variants",
+              "checksum": 912
+            },
+            {
+              "name": "ast",
+              "checksum": 292
+            },
+            {
+              "name": "tail",
+              "checksum": 7
+            },
+            {
+              "name": "closures",
+              "checksum": 981
+            },
+            {
+              "name": "states",
+              "checksum": 912
+            },
+            {
+              "name": "options",
+              "checksum": 7
+            },
+            {
+              "name": "collections",
+              "checksum": 0
+            },
+            {
+              "name": "ui",
+              "checksum": 7
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 6604.5
+            },
+            {
+              "name": "records",
+              "checksum": 400
+            },
+            {
+              "name": "variants",
+              "checksum": 194
+            },
+            {
+              "name": "ast",
+              "checksum": 890
+            },
+            {
+              "name": "tail",
+              "checksum": 447
+            },
+            {
+              "name": "closures",
+              "checksum": 690
+            },
+            {
+              "name": "states",
+              "checksum": 154
+            },
+            {
+              "name": "options",
+              "checksum": 716
+            },
+            {
+              "name": "collections",
+              "checksum": 859
+            },
+            {
+              "name": "ui",
+              "checksum": 927
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 63108
+            },
+            {
+              "name": "records",
+              "checksum": 32
+            },
+            {
+              "name": "variants",
+              "checksum": 143
+            },
+            {
+              "name": "ast",
+              "checksum": 220
+            },
+            {
+              "name": "tail",
+              "checksum": 238
+            },
+            {
+              "name": "closures",
+              "checksum": 468
+            },
+            {
+              "name": "states",
+              "checksum": 587
+            },
+            {
+              "name": "options",
+              "checksum": 96
+            },
+            {
+              "name": "collections",
+              "checksum": 824
+            },
+            {
+              "name": "ui",
+              "checksum": 423
+            }
+          ],
+          [
+            {
+              "name": "numeric",
+              "checksum": 1279540
+            },
+            {
+              "name": "records",
+              "checksum": 640
+            },
+            {
+              "name": "variants",
+              "checksum": 929
+            },
+            {
+              "name": "ast",
+              "checksum": 336
+            },
+            {
+              "name": "tail",
+              "checksum": 719
+            },
+            {
+              "name": "closures",
+              "checksum": 848
+            },
+            {
+              "name": "states",
+              "checksum": 931
+            },
+            {
+              "name": "options",
+              "checksum": 352
+            },
+            {
+              "name": "collections",
+              "checksum": 168
+            },
+            {
+              "name": "ui",
+              "checksum": 711
+            }
+          ]
+        ],
+        "same": true
+      },
+      "summary": {
+        "count": 15,
+        "compileMs": {
+          "median": 2501.3701830000064,
+          "p95": 2538.0559890000004
+        },
+        "startupMs": {
+          "median": 5.699208999998518,
+          "p95": 6.355662000001757
+        },
+        "maxRSSKiB": {
+          "median": 49840,
+          "p95": 50268
+        },
+        "throughput": {
+          "numeric": {
+            "median": 99594277.81076838,
+            "p95": 103295047.4543904
+          },
+          "records": {
+            "median": 12551994.67669906,
+            "p95": 17222171.39289693
+          },
+          "variants": {
+            "median": 34893745.27435095,
+            "p95": 36321594.11844426
+          },
+          "ast": {
+            "median": 3362629.0479827626,
+            "p95": 3400256.472845105
+          },
+          "tail": {
+            "median": 107041239.64459576,
+            "p95": 107489390.46125737
+          },
+          "closures": {
+            "median": 22205589.618775778,
+            "p95": 22634039.133404914
+          },
+          "states": {
+            "median": 34168029.828690074,
+            "p95": 34292832.4979456
+          },
+          "options": {
+            "median": 43170157.33363835,
+            "p95": 43526423.80373066
+          },
+          "collections": {
+            "median": 20806420.445221003,
+            "p95": 21016099.514383595
+          },
+          "ui": {
+            "median": 6071538.740041111,
+            "p95": 6158281.300667497
+          }
+        }
+      }
+    }
+  },
+  "errors": [],
+  "version": "perry 0.5.1665",
+  "compilerSha256": "8edbba5906b347a435b01b8a4bf1a6f85d32ddd8291039eef21386dc736773b9"
+}
