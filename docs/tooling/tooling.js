@@ -5,11 +5,11 @@ const sections=[
  ["01 / CHECK","Clean typecheck","typecheck-clean",["ios","android","web"],"Three actual platform tsconfigs. No emit, no incremental cache."],
  ["02 / EDIT","Incremental feedback","typecheck-edit",["leaf implementation","shared public type"],"Web compiler cache primed; only the affected edit is timed."],
  ["03 / EMIT","Source → JavaScript","transpile",["tracked implementation files"],"Bun no-bundle transpilation. No Metro bundling or runtime correctness claim."],
- ["04 / FORMAT","Format and check",["format-write","format-clean-check"],["same dirty source","own formatted source"],"Identical dirty source for writes; checks use each formatter’s own formatted output."]
+ ["04 / FORMAT","Format and check",["format-write","format-clean-check"],["same dirty source","own formatted source"],"Identical alternate-style source for writes, checked file by file; clean checks use each formatter’s own output."]
 ];
 function ms(v){return v>=1000?(v/1000).toFixed(2)+" s":Math.round(v)+" ms"}
 function render(data){
- if(data.status!=="complete")return;
+ if(data.status!=="complete"){ $("baseline-status").textContent="Revalidating…";return;}
  $("baseline-status").textContent="Verified · "+data.samples+" samples";
  $("port-status").textContent=data.port?"Pinned port":"Awaiting equivalent port";
  $("machine").textContent=data.hardware.cpu;

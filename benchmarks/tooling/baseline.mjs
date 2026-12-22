@@ -32,7 +32,7 @@ assert.equal(files.length,pins.upstream.files);assert.equal(impl.length,pins.ups
 assert.equal(process.versions.node,pins.node);
 const version={ts7:ok(command(bin("tsc"),["--version"]),"TS7"),ts6:ok(command(bin("tsc6"),["--version"]),"TS6"),bun:ok(command(bun,["--revision"]),"Bun"),prettier:ok(command(bin("prettier"),["--version"]),"Prettier")};
 assert.equal(version.ts7,"Version "+pins.typescript);assert.equal(version.ts6,"Version "+pins.typescript6);assert.equal(version.bun,pins.bun);assert.equal(version.prettier,pins.prettier);
-const result={schema:1,upstream:pins.upstream,port:pins.port,source:{files:files.length,implementations:impl.length,sha256:initialHash,lockSha256:sha(readFileSync(join(root,"pnpm-lock.yaml"))),localArchive:!!fileList},versions:{...version,node:process.version,pnpm:pins.pnpm},hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),arch:arch(),memory:totalmem()},runId:process.env.GITHUB_RUN_ID||null,samples,raw:[],controls:[]};
+const result={schema:2,upstream:pins.upstream,port:pins.port,source:{files:files.length,implementations:impl.length,sha256:initialHash,lockSha256:sha(readFileSync(join(root,"pnpm-lock.yaml"))),localArchive:!!fileList},versions:{...version,node:process.version,pnpm:pins.pnpm},hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),arch:arch(),memory:totalmem()},runId:process.env.GITHUB_RUN_ID||null,samples,raw:[],controls:[]};
 const save=()=>writeFileSync(join(out,"results.json"),JSON.stringify(result,null,2)+"\n");
 save();
 const tools={ts7:[bin("tsc"),[]],bun:[bun,["check","--no-script"]],ts6:[bin("tsc6"),[]]};
@@ -102,21 +102,39 @@ for(let i=0;i<samples;i++){
  rmSync(dest,{recursive:true,force:true});
 }
 const formatters={prettier:[bin("prettier"),["--config",join(root,"prettier.config.ts"),"--no-editorconfig"]],bun:[bun,["fmt","--no-script","--no-config","--no-editorconfig","--no-semi","--single-quote","--no-bracket-spacing","--bracket-same-line","--arrow-parens=avoid","--trailing-comma=all"]]};
-const formatArgs=(kind,check)=>[...formatters[kind][1],...(check?["--check"]:kind==="prettier"?["--write"]:[])];
+const ignore=join(out,"empty-format-ignore");writeFileSync(ignore,"");
+const formatArgs=(kind,check)=>[...formatters[kind][1],"--ignore-path",ignore,...(check?["--check"]:kind==="prettier"?["--write"]:[])];
+// Prepare the same nontrivial, syntactically valid alternate-style worktree
+// outside the timed interval: flip common formatting choices using Prettier.
+const seedDir=join(out,"format-seed");rmSync(seedDir,{recursive:true,force:true});mkdirSync(seedDir,{recursive:true});
+for(const f of files){const dest=join(seedDir,f);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,readFileSync(join(root,f)));}
+ok(command(bin("prettier"),["--config",join(root,"prettier.config.ts"),"--no-editorconfig","--ignore-path",ignore,"--semi","--no-single-quote","--bracket-spacing","--arrow-parens","always","--no-bracket-same-line","--write",...files],seedDir),"prepare alternate style");
+const alternateFiles=files.filter(f=>sha(readFileSync(join(seedDir,f)))!==sha(readFileSync(join(root,f)))).length;
+assert(alternateFiles>=files.length*.9,"Not enough source files changed style");
 for(let i=0;i<samples;i++)for(const kind of rotate(Object.keys(formatters),i)){
  const [exe]=formatters[kind],copy=join(out,"format-copy");rmSync(copy,{recursive:true,force:true});mkdirSync(copy,{recursive:true});
  // Both formatters see the same intentionally unformatted input bytes.
+ const dirty=new Map();let dirtyFiles=0;
  for(const f of files){
-  const dest=join(copy,f),source=readFileSync(join(root,f));
-  mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,source[0]===35&&source[1]===33?source:Buffer.concat([Buffer.from("\n\n"),source]));
+  const dest=join(copy,f),source=readFileSync(join(seedDir,f));
+  const content=source[0]===35&&source[1]===33?source:Buffer.concat([Buffer.from("\n\n"),source]);
+  if(content!==source)dirtyFiles++;
+  mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,content);dirty.set(f,sha(content));
  }
  const p=command(exe,[...formatArgs(kind,false),...files],copy);
- record("format-write",kind,"same dirty source",i,p,{inputFiles:files.length});
+ const changedFiles=files.filter(f=>sha(readFileSync(join(copy,f)))!==dirty.get(f)).length;
+ record("format-write",kind,"same dirty source",i,p,{inputFiles:files.length,dirtyFiles,changedFiles,alternateFiles});
  assert.equal(p.status,0,"format write failed");
+ assert(changedFiles>=dirtyFiles,"formatter skipped deliberately dirty files: "+changedFiles+"/"+dirtyFiles);
+ // A clean check must reject a deliberately dirty file, including in an ignored parent.
+ const probe=join(copy,leaf),formatted=readFileSync(probe);
+ writeFileSync(probe,Buffer.concat([Buffer.from("\n\n"),formatted]));
+ try{const invalid=command(exe,[...formatArgs(kind,true),probe],copy);assert.equal(invalid.status,1,"formatter check did not detect dirty file");}finally{writeFileSync(probe,formatted)}
  const q=command(exe,[...formatArgs(kind,true),...files],copy);
- record("format-clean-check",kind,"own formatted source",i,q,{inputFiles:files.length});
+ record("format-clean-check",kind,"own formatted source",i,q,{inputFiles:files.length,dirtyControlDetected:true});
  assert.equal(q.status,0,"formatter output is not clean");
  rmSync(copy,{recursive:true,force:true});
 }
+rmSync(seedDir,{recursive:true,force:true});
 assert.equal(sourceSha(),initialHash);
 result.complete=true;save();

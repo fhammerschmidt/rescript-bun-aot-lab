@@ -4,7 +4,7 @@ import {resolve} from "node:path";
 const pins=JSON.parse(readFileSync(new URL("../benchmarks/tooling/pins.json",import.meta.url)));
 const [file,runURL]=process.argv.slice(2);
 const r=JSON.parse(readFileSync(resolve(file)));
-assert.equal(r.schema,1);assert.equal(r.complete,true);
+assert.equal(r.schema,2);assert.equal(r.complete,true);
 assert.deepEqual(r.upstream,pins.upstream);assert.deepEqual(r.port,pins.port);
 assert.equal(r.source.files,pins.upstream.files);assert.equal(r.source.implementations,pins.upstream.implementations);
 assert.equal(r.source.sha256,pins.upstream.sourceSha256);assert.equal(r.source.lockSha256,pins.upstream.lockSha256);assert.equal(r.source.localArchive,false);
@@ -22,6 +22,8 @@ function summarize(metric,tool,scope){
  assert(rows.every(x=>x.valid&&x.status===0&&Number.isFinite(x.ms)&&x.ms>0));
  if(metric==="transpile")assert(rows.every(x=>x.inputFiles===pins.upstream.implementations&&x.emittedFiles>=x.inputFiles*.99));
  if(metric.startsWith("format"))assert(rows.every(x=>x.inputFiles===pins.upstream.files));
+ if(metric==="format-write")assert(rows.every(x=>x.alternateFiles>=x.inputFiles*.9&&x.dirtyFiles>=x.inputFiles*.99&&x.changedFiles>=x.dirtyFiles&&x.changedFiles<=x.inputFiles));
+ if(metric==="format-clean-check")assert(rows.every(x=>x.dirtyControlDetected===true));
  const ms=rows.map(x=>x.ms).sort((a,b)=>a-b);
  series.push({metric,tool,scope,median:ms.length%2?ms[(ms.length-1)/2]:(ms[ms.length/2-1]+ms[ms.length/2])/2,p95:ms[Math.ceil(ms.length*.95)-1]});
 }
