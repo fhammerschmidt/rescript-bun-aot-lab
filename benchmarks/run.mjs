@@ -27,6 +27,14 @@ prepare("rescript-js-jit",js,"jit");
 prepare("handwritten-ts-jit",ts,"jit");
 prepare("rescript-ts-erased-aot",erased,"aot");
 prepare("rescript-ts-internal-erased-aot",emitted,"aot",["--aot-erase-types"]);
+if(process.env.JS_BASELINES==="1"){
+ const handwrittenErased=process.env.HANDWRITTEN_ERASED||join(here,".handwritten","handwritten-erased.ts");
+ const handwrittenJS=join(here,"handwritten-js.mjs");
+ prepare("handwritten-ts-erased-aot",handwrittenErased,"aot");
+ prepare("handwritten-ts-erased-jit",handwrittenErased,"jit");
+ prepare("handwritten-js-aot",handwrittenJS,"aot");
+ prepare("handwritten-js-jit",handwrittenJS,"jit");
+}
 const reference=stages.find(x=>x.name==="handwritten-ts-jit");
 function invoke(s,args){return cmd(s.command,[...s.args,...args])}
 const checks=[["1","0"],["100","13"],["1000","42"],["20000","1023"]];
