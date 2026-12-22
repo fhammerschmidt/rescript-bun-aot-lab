@@ -9,7 +9,7 @@ const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
 const n = (v,metric) => v == null ? "—" : metric==="throughput" ? (v>=1e6?fmt.format(v/1e6)+" M":v>=1e3?fmt.format(v/1e3)+" k":fmt.format(v)) : metric==="maxRSSKiB" ? fmt.format(v/1024)+" MiB" : metric==="executableBytes" ? (v>=1048576?fmt.format(v/1048576)+" MiB":fmt.format(v/1024)+" KiB") : fmt.format(v)+" ms";
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!=null)a.textContent=txt;return a;};
 const metrics={throughput:"Execution throughput",startupMs:"Cold startup",readyMs:"Ready sentinel",processWallMs:"Process wall time",maxRSSKiB:"Peak RSS",compileMs:"Compilation time",executableBytes:"Executable file size"};
-const colorsFor=id=>id.includes("jit")?"jit":id.includes("erased")?"erased":id.includes("rescript-ts")?"typed":id.includes("rescript-js")?"js":"";
+const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform"))?"erased":id.includes("rescript-ts")?"typed":id.includes("rescript-js")?"js":"";
 let active=0;
 function ratio(run,key){const pair=run.erasure;if(!pair)return null;return run.pipelines[pair[0]].summary.throughput[key].median/run.pipelines[pair[1]].summary.throughput[key].median}
 function findings(){
@@ -47,9 +47,9 @@ function render(){
 function erasure(){
  const tested=runs.filter(r=>r.erasure),legend=$("erasure-key");legend.replaceChildren();
  tested.forEach((r,i)=>{let item=el("span"),sw=el("i","swatch");sw.style.background=colors[i];item.append(sw,document.createTextNode(r.short));legend.append(item)});
- const ratios=tested.flatMap(r=>Object.keys(labels).map(k=>ratio(r,k))),range=Math.max(.35,...ratios.map(r=>Math.abs(r-1)+.07));const cap=Math.ceil(range*10)/10;
+ const ratios=tested.flatMap(r=>Object.keys(labels).map(k=>ratio(r,k))),range=Math.max(.45,...ratios.map(r=>Math.abs(r-1)+.13));const cap=Math.ceil(range*10)/10;
  const box=$("erasure-chart");box.replaceChildren();
- for(const [key,name] of Object.entries(labels)){const row=el("div","ratio-row"),lanes=el("div","ratio-lanes");row.append(el("div","ratio-name",name),lanes);for(const [i,r] of tested.entries()){const v=ratio(r,key),end=50+(v-1)/cap*50,lane=el("div","ratio-lane"),seg=el("span","ratio-segment"),label=el("span","ratio-label",v.toFixed(2)+"×");seg.style.left=Math.min(50,end)+"%";seg.style.width=Math.abs(end-50)+"%";seg.style.background=colors[i];label.style.left=v>=1?Math.min(end+1,88)+"%":Math.max(end-1,12)+"%";if(v<1)label.style.transform="translateX(-100%)";lane.setAttribute("aria-label",name+" "+r.short+": "+v.toFixed(3)+" times erased throughput");lane.append(seg,label);lanes.append(lane)}box.append(row)}
+ for(const [key,name] of Object.entries(labels)){const row=el("div","ratio-row"),lanes=el("div","ratio-lanes");row.append(el("div","ratio-name",name),lanes);for(const [i,r] of tested.entries()){const v=ratio(r,key),end=50+(v-1)/cap*50,lane=el("div","ratio-lane"),seg=el("span","ratio-segment"),label=el("span","ratio-label",v.toFixed(2)+"×");seg.style.left=Math.min(50,end)+"%";seg.style.width=Math.abs(end-50)+"%";seg.style.background=colors[i];label.style.left=v>=1?end+1+"%":end-1+"%";if(v<1)label.style.transform="translateX(-100%)";lane.setAttribute("aria-label",name+" "+r.short+": "+v.toFixed(3)+" times erased throughput");lane.append(seg,label);lanes.append(lane)}box.append(row)}
  const axis=el("div","ratio-axis");axis.append(el("span","",(1-cap).toFixed(2)+"×"),el("span","","1.00× · parity"),el("span","",(1+cap).toFixed(2)+"×"));box.append(axis);
 }
 options($("workload"),Object.entries(labels),"numeric");
