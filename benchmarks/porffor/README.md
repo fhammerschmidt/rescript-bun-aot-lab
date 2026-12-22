@@ -1,6 +1,6 @@
 # Porffor native AOT companion
 
-Pinned release [alpha-28 (728a70c, 2026-12-16)](https://github.com/CanadaHonk/porffor/releases/tag/alpha-28). The official [CLI](https://porffor.dev/docs) supports `porf native entry.mjs -o program` (native executable via C), `porf c` (C source, not a standalone executable), and TypeScript parsing/annotation hints without a full type checker. This is separate from Bun AOT and from WebAssembly targets.
+Pinned release [alpha-28 (728a70c372c220cd3ec22f6e274879825e5198c5, 2026-12-16)](https://github.com/CanadaHonk/porffor/releases/tag/alpha-28). The official [CLI](https://porffor.dev/docs) supports `porf native entry.mjs -o program` (native executable via C), `porf c` (C source, not a standalone executable), and TypeScript parsing/annotation hints without a full type checker. This is separate from Bun AOT and from WebAssembly targets. Official Linux-x64 archive [release digest](https://github.com/CanadaHonk/porffor/releases/expanded_assets/alpha-28): 4b429fc89d37c2b084abde58296c180d8b9fbe9c3959adaa37c4b97d53934dad; setup enforces it. The initial local download was interrupted by an executor disconnect; real execution still needs CI evidence.
 
 Run from repository root after the exact ReScript PR compiler's benchmark emission step. `benchmarks/generated/` must contain the same exact JS, emitted TS and strip-only .mts artifacts used for Bun. Alternatively set RES_JS, RES_TS and RES_ERASED to exact generated files from the full run. Use Node 24, GNU time, readelf/objdump on Linux and a host C/C++ toolchain.
 
