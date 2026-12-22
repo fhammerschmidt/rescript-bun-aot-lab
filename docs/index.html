@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An experimental comparison of typed ReScript output and ahead-of-time JavaScript compilers."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#11131e"><title>ReScript AOT Lab — Benchmark Atlas</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./atlas.css"><script defer src="./data.js"></script><script defer src="./atlas.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An experimental comparison of typed ReScript output and ahead-of-time JavaScript compilers."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#11131e"><title>ReScript AOT Lab — Benchmark Atlas</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./atlas.css"><script type="module">
+// Refresh results even if the browser cached the HTML from a previous deployment.
+const revision = Date.now().toString(36);
+try {
+  await import(`./data.js?v=${revision}`);
+  await import(`./atlas.js?v=${revision}`);
+} catch (error) {
+  document.getElementById('chart-help').textContent = 'Could not load the current results. Reload to retry.';
+  console.error(error);
+}
+</script></head>
 <body><a class="skip" href="#explorer">Skip to benchmark explorer</a>
 <header class="hero"><nav class="wrap"><a href="./" class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#ee5155"/><rect x="9" y="9" width="7" height="19" rx="2" fill="#fff"/><circle cx="23" cy="13" r="4.3" fill="#fff"/></svg><span>ReScript<span class="brand-muted"> / AOT lab</span></span></a><a class="repo" href="https://github.com/fhammerschmidt/rescript-bun-aot-lab">Source repository ↗</a></nav>
 <div class="wrap lead"><div class="eyebrow"><span class="live-dot"></span> EXPERIMENTAL RESEARCH · DECEMBER 2026</div><h1>Do types make<br>native code <em>faster?</em></h1><p class="lede">One codebase, multiple compiler pipelines. An empirical look at what survives when ReScript's type information meets ahead-of-time JavaScript compilation.</p><div class="hero-meta"><span><strong>10</strong> workloads</span><span><strong>15</strong> trials per pipeline</span><span><strong>5</strong> AOT engines</span></div></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="chip"><span>RES</span><b>→</b><span>TS</span><b>→</b><span>01</span></div><span class="art-caption">SOURCE → TYPES → MACHINE CODE</span></div></header>
