@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": false
+  },
+  "notes": "Only exact numeric/mix source slices; added export for ReScript JS. All six use identical checker setting. Native LLVM IR generated with release optimization."
+}
