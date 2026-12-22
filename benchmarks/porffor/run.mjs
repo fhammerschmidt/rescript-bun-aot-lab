@@ -47,6 +47,7 @@ try{result.version=cmd(porf,["--version"]).stdout.trim(); if(!/alpha[ -]?28|728a
 const refDir=join(out,"reference");mkdirSync(refDir,{recursive:true});createDriver(refDir,sources[0][1]);
 const reference=(args)=>parse(cmd(process.execPath,[join(refDir,"entry.mjs"),...args],refDir));
 let expected;try{expected=checks.map(([len,seed])=>reference(["check",len,seed]).rows)}catch(e){failure("node-reference","correctness",e);process.exit(1)}
+if(process.env.BENCHMARK_CURRENT==="1")sources=sources.filter(([name])=>name!=="handwritten-ts-erased");
 const valid=[];
 for(const [name,path,flags=[]] of sources){try{
  const source=resolve(path),dir=join(out,name);mkdirSync(dir,{recursive:true});const row=result.pipelines[name]={source,sourceSha256:createDriver(dir,source),mode:"native-aot",flags,compileTrialsMs:[]};

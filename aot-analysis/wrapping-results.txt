@@ -1,7 +1,0 @@
-2147483647 1 -> -2147483648; no coercion: 2147483648
--2147483648 -1 -> 2147483647; no coercion: -2147483649
--3 1 -> -2; no coercion: -2
-1234 -112 -> 1122; no coercion: 1122
-2147483648 0 -> -2147483648; no coercion: -2147483648
--2147483649 0 -> 2147483647; no coercion: 2147483647
-error: TS100031: The return value of 'wrap' is declared 'int32', but 'x + y' might not be an int32: it can be anything from -4294967296 to 4294967294. Write '(x + y) | 0'.

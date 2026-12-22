@@ -1,3 +1,0 @@
-benchmarks/static-hermes/.typed-probe/numeric/typed-wrapped/entry.ts:17:14: warning: ft: empty array with no context, assuming 'any' array
-  var seen = [];
-             ^~

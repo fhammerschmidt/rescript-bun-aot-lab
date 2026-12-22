@@ -20,8 +20,8 @@ result.version=cmd(perry,["--version"]).stdout.trim();result.compilerSha256=sha(
 if(!result.version.includes("0.5.1665"))throw Error("wrong compiler version");
 writeFileSync(join(out,"compile-help.txt"),cmd(perry,["compile","--help"]).stdout);
 const handwritten=join(bench,"handwritten.ts"),ref=await import(pathToFileURL(handwritten));
-const exact=join(root,"results/exact-51034359004/generated");
-const stages=[["rescript-ts",join(exact,"ts.mts")],["rescript-ts-erased",join(exact,"ts-erased.mts")],["rescript-js",join(exact,"js.mjs")],["handwritten-ts",handwritten],["handwritten-ts-erased",join(bench,".handwritten/handwritten-erased.ts")],["handwritten-js",join(bench,"handwritten-js.mjs")]];
+const exact=join(bench,"generated");
+const stages=[["rescript-ts",process.env.RES_TS||join(exact,"ts/Kernel.mts")],["rescript-ts-erased",process.env.RES_ERASED||join(exact,"ts-erased/Kernel.mts")],["rescript-js",process.env.RES_JS||join(exact,"js/Kernel.mjs")],["handwritten-ts",handwritten],["handwritten-ts-erased",join(bench,".handwritten/handwritten-erased.ts")],["handwritten-js",join(bench,"handwritten-js.mjs")]];
 function makeDriver(source,selected){
  // Adapt the driver only: preserve the entire source module byte-for-byte; direct named calls expose native type information.
  const original=readFileSync(join(bench,"driver.mjs"),"utf8");
@@ -67,7 +67,7 @@ function prepare(name,source,selected){
   valid.push({name,dir,exe,row,build,selected});save();return true
  }catch(e){fail(name,"compile-or-correctness",e);return false}
 }
-for(const [name,path] of stages)prepare(name,path,names);
+for(const [name,path] of stages)if(process.env.BENCHMARK_CURRENT!=="1"||name!=="handwritten-ts-erased")prepare(name,path,names);
 if(!valid.length&&process.env.PERRY_ISOLATE==="1")for(const [name,path] of stages)for(const kernel of names)prepare(name+"-"+kernel,path,[kernel]);
 for(let i=0;i<runs;i++){
  const seed=42+i%11;for(const stage of valid.map((_,j)=>valid[(i+j)%valid.length]))try{

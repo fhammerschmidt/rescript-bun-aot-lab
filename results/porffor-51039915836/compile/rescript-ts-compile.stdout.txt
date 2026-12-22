@@ -1,6 +1,0 @@
-        56ms  parsed
-       293ms  generated IR
-       131ms  rendered C
-      6670ms  compiled 16/16 units (using clang)
-        51ms  linked native (using clang)
-[7.2s] compiled entry.mjs -> <temp>/porffor-results/rescript-ts/program (1.1MB)

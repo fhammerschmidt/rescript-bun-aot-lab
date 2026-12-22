@@ -1,1 +1,0 @@
-<repo>/benchmarks/static-hermes/.work/handwritten-ts-erased-js-aot/program: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=5c76ff099da1da5de52c3180bf3ed41b2f75bedd, for GNU/Linux 3.2.0, not stripped

@@ -11,6 +11,7 @@ function cmd(command,args){const t=performance.now(),r=spawnSync(command,args,{e
 results.bun=cmd(bun,["--revision"]).stdout.trim();
 const stages=[];
 function prepare(name,source,mode,extraFlags=[]){
+ if(process.env.BENCHMARK_CURRENT==="1" && !["handwritten-ts-aot","rescript-js-aot","rescript-ts-aot","rescript-js-jit","handwritten-ts-jit","rescript-ts-erased-aot","handwritten-js-aot"].includes(name))return;
  if(!existsSync(source)){results.errors.push({name,error:"missing input "+source});return}
  const dir=join(output,name);mkdirSync(dir,{recursive:true});const kernel=resolve(source),entry=join(dir,"entry.mjs");
  writeFileSync(entry,readFileSync(join(here,"driver.mjs"),"utf8").replace('"./kernel.mjs"',JSON.stringify(kernel)));

@@ -1,1 +1,0 @@
-nm: /home/runner/work/_temp/perry-results/handwritten-ts-erased/program: no symbols

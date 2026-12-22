@@ -1,4 +1,0 @@
-0000000009c3fc80 <wrap int32.ts:2>:
- 9c3fc80:	lea    (%rdi,%rsi,1),%eax
- 9c3fc83:	ret
-

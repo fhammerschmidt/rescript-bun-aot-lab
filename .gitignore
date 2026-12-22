@@ -11,3 +11,5 @@ node_modules/
 *.tgz
 *.tar.gz
 *.exe
+benchmarks/generated/
+benchmarks/.handwritten/

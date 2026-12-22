@@ -1,4 +1,0 @@
-.toolchain/static-hermes/receipt/typed-negative.ts:1:65: error: ft: function parameter 'x' type mismatch: cannot assign "bad" to number
-function twice(x: number): number { return x * 2; } print(twice("bad"));
-                                                                ^~~~~
-Emitted 1 errors. exiting.

@@ -1,27 +1,0 @@
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  176M  100  176M    0     0   236M      0 --:--:-- --:--:-- --:--:--  236M
-
-added 8 packages, and audited 9 packages in 3s
-
-found 0 vulnerabilities
-Cleaned 0/0
-Parsed 12 source files
-Compiled 12 modules
-one check: 0 errors, 0 warnings
-Built web · dist · 352 ms
-SSR checks passed
-ts <repo>/one/.one/graph-ts/entry.ts ts export function square(x: number): number { return x * x } console.log(square(Number(process.argv[2])))
-js <repo>/one/.one/graph-js/entry.ts js export function square(x) { return x * x } console.log(square(Number(process.argv[2])))
-   [58ms]  bundle  2 modules
-  [141ms]   check  17 lines
-  [605ms] compile  output.aot  4.8 MB
-         build id  4398c2aac156492d9ee0e499a99b395e
-         run with  BUN_BE_BUN=1 <repo>/one/.bin/one --aot-program-file <repo>/one/.one/graph-ts/output.aot
-   [64ms]  bundle  2 modules
-  [147ms]   check  17 lines
-  [579ms] compile  output.aot  4.8 MB
-         build id  962f40e3c576bec71de8cd7336b96deb
-         run with  BUN_BE_BUN=1 <repo>/one/.bin/one --aot-program-file <repo>/one/.one/graph-js/output.aot
-one check: 0 errors, 0 warnings
-Built web · dist · 313 ms

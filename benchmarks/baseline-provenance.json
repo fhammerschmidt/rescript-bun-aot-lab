@@ -1,0 +1,13 @@
+{
+  "typescript": {
+    "author": "AI coding agent",
+    "model": null,
+    "reasoningEffort": null,
+    "note": "The original generation did not record its model or reasoning effort. Keep the same source unless intentionally replacing the baseline."
+  },
+  "javascript": {
+    "author": "AI coding agent",
+    "model": null,
+    "reasoningEffort": null
+  }
+}

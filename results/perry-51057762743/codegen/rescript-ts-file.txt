@@ -1,1 +1,0 @@
-/home/runner/work/_temp/perry-results/rescript-ts/program: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d07741c682e2fb233e45ab1ee34f6a5782995284, for GNU/Linux 3.2.0, stripped

@@ -8,7 +8,7 @@ import {arch,platform,release,cpus,totalmem} from "node:os";
 
 const here=dirname(fileURLToPath(import.meta.url));
 const root=resolve(here,"../..");
-const exact=join(root,"results/exact-51034359004/generated");
+const exact=join(root,"benchmarks/generated");
 const work=resolve(process.env.SHERMES_OUT||join(here,".work"));
 mkdirSync(work,{recursive:true});
 const shermes=resolve(process.env.SHERMES||join(root,".toolchain/static-hermes/build/bin/shermes"));
@@ -19,7 +19,7 @@ const checks=[[1,0],[100,13],[1000,42],[20000,1023]];
 const handwritten=join(root,"benchmarks/handwritten.ts");
 const reference=await import(pathToFileURL(handwritten));
 const expected=checks.map(([len,seed])=>names.map(name=>({name,checksum:reference[name](len,seed)})));
-const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",pipelines:{},errors:[],raw:[]};
+const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:JSON.parse(readFileSync(join(root,"benchmarks/current-compiler.json"),"utf8")).commit,localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",pipelines:{},errors:[],raw:[]};
 function save(){writeFileSync(join(work,"results.json"),JSON.stringify(results,null,2)+"\n")}
 function cmd(command,args){const t=performance.now(),r=spawnSync(command,args,{encoding:"utf8",timeout:180000,maxBuffer:40*1024*1024});const result={wallMs:performance.now()-t,status:r.status,error:r.error?.message,stderr:r.stderr||"",stdout:r.stdout||""};if(r.error||r.status!==0)throw Object.assign(Error(command+" "+args.join(" ")+" failed"),{result});return result}
 results.compilerVersion=cmd(shermes,["-version"]).stdout.trim();
@@ -60,10 +60,10 @@ for(const name of hermesBenchNames){
 print(JSON.stringify({n:hermesBenchN,seed:hermesBenchSeed,warmups:hermesBenchWarmups,repetitions:hermesBenchRepetitions,clock:hermesBenchClockKind,correctness:hermesBenchCorrectness,rows:hermesBenchRows}));
 `;
 const stages=[
- {name:"rescript-js-aot",file:process.env.RES_JS||join(exact,"js.mjs"),flags:[],strip:false,label:"ordinary emitted JS"},
+ {name:"rescript-js-aot",file:process.env.RES_JS||join(exact,"js/Kernel.mjs"),flags:[],strip:false,label:"ordinary emitted JS"},
  {name:"handwritten-ts-erased-js-aot",file:handwritten,flags:[],strip:true,label:"handwritten TypeScript, erased by Node"},
- {name:"rescript-ts-erased-js-aot",file:join(exact,"ts-erased.mts"),flags:[],strip:false,label:"same-body annotation-erased ReScript output"},
- {name:"rescript-ts-hermes-transform-aot",file:join(exact,"ts.mts"),flags:["-transform-ts"],strip:false,label:"actual TS source, Hermes strips types (not typed AOT)"}
+ {name:"rescript-ts-erased-js-aot",file:process.env.RES_ERASED||join(exact,"ts-erased/Kernel.mts"),flags:[],strip:false,label:"same-body annotation-erased ReScript output"},
+ {name:"rescript-ts-hermes-transform-aot",file:process.env.RES_TS||join(exact,"ts/Kernel.mts"),flags:["-transform-ts"],strip:false,label:"actual TS source, Hermes strips types (not typed AOT)"}
 ];
 if(process.env.JS_BASELINES==="1"){
  const prepared=process.env.HANDWRITTEN_ERASED||join(root,"benchmarks/.handwritten/handwritten-erased.ts");
@@ -73,13 +73,14 @@ if(process.env.JS_BASELINES==="1"){
 }
 if(process.env.SHERMES_TYPED==="1"){
  stages.push(
-  {name:"rescript-ts-typed-aot",file:join(exact,"ts.mts"),flags:["-typed","-parse-ts"],strip:false,label:"actual emitted TypeScript in sound typed mode"},
-  {name:"rescript-ts-erased-static-builtins-aot",file:join(exact,"ts-erased.mts"),flags:["-fstatic-builtins"],strip:false,label:"same-body erased with typed default static builtins"},
+  {name:"rescript-ts-typed-aot",file:process.env.RES_TS||join(exact,"ts/Kernel.mts"),flags:["-typed","-parse-ts"],strip:false,label:"actual emitted TypeScript in sound typed mode"},
+  {name:"rescript-ts-erased-static-builtins-aot",file:process.env.RES_ERASED||join(exact,"ts-erased/Kernel.mts"),flags:["-fstatic-builtins"],strip:false,label:"same-body erased with typed default static builtins"},
   {name:"handwritten-ts-typed-aot",file:handwritten,flags:["-typed","-parse-ts"],strip:false,label:"handwritten TypeScript in sound typed mode"}
  );
 }
 const ready=[];
 for(const stage of stages){
+ if(process.env.BENCHMARK_CURRENT==="1" && ["rescript-ts-erased-static-builtins-aot","rescript-ts-hermes-transform-aot","handwritten-ts-erased-js-aot"].includes(stage.name))continue;
  const dir=join(work,stage.name);mkdirSync(dir,{recursive:true});
  try{
   const source=readFileSync(stage.file,"utf8");

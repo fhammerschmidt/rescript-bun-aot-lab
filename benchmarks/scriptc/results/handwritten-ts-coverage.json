@@ -1,1 +1,0 @@
-{"schema":"scriptc-diagnostics","schemaVersion":1,"compilerVersion":"0.6.0","command":"coverage","entry":"<experiment>/full/handwritten-ts/entry.mjs","success":true,"phase":"complete","stats":{"statementsTotal":116,"statementsStatic":116,"statementsDynamic":10,"statementsFailed":0,"functionsSkipped":0,"percentStatic":100},"groups":[],"diagnostics":[]}

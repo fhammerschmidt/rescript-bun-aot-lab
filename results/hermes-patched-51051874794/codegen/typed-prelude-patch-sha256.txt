@@ -1,1 +1,0 @@
-8f98cf2a89992e143e9a49a7548f7517d8f256b6740fe258082681c5957e60aa  benchmarks/static-hermes/typed-prelude-flow.patch

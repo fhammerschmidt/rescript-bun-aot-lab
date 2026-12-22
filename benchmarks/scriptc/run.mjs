@@ -27,7 +27,7 @@ const refDir=join(out,"reference");mkdirSync(refDir,{recursive:true});createDriv
 const reference=(args)=>parse(cmd(process.execPath,[join(refDir,"entry.mjs"),...args],refDir));
 let expected;try{expected=checks.map(([len,seed])=>reference(["check",len,seed]).rows)}catch(e){failure("node-reference","correctness",e);process.exit(1)}
 const valid=[];
-for(const [name,path] of sources){try{
+for(const [name,path] of sources){if(process.env.BENCHMARK_CURRENT==="1"&&name==="handwritten-ts-erased")continue;try{
  const source=resolve(path),dir=join(out,name);mkdirSync(dir,{recursive:true});const row=result.pipelines[name]={source,sourceSha256:createDriver(dir,source),mode:"native-aot",compileTrialsMs:[]};
  let report;try{report=cmd(scriptc,["coverage","entry.mjs","--print=diagnostics","--fail-on=node-islands"],dir)}catch(e){if(e.result)writeFileSync(join(dir,"coverage.json"),e.result.stdout);throw e}
  writeFileSync(join(dir,"coverage.json"),report.stdout);row.coverage=JSON.parse(report.stdout);

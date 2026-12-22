@@ -1,3 +1,0 @@
-sample=failure
-emission=success
-benchmark=success
