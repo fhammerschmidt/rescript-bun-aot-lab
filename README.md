@@ -15,3 +15,22 @@ The scratch reset also lost transient raw outputs. The recovery records distingu
 Compare handwritten TS AOT and JIT, ReScript JS AOT and JIT, and actual ReScript TS AOT. Include a same-extension annotation-only erased control and Bun's version-specific erase-types option where supported. Test deterministic runtime-input checksums before timing. Compare function-specific compiler reports and x64 disassembly, not superficial executable sizes or type declarations.
 
 See [experimental design](notes/experimental-design.md), [Bun documentation on type-informed optimization](https://bun.com/docs/compiler/types), and [AOT compiler internals](https://bun.com/bun-aot-how).
+
+## Reproduce the experiment
+
+Use Linux x86-64, Node 24.24.0, GNU make, curl, a C toolchain, and the pinned setup scripts. Keep the compiler build in a disposable directory.
+
+```sh
+bash toolchain/install-opam-linux-x64.sh
+export PATH="$PWD/.toolchain/bin:$PATH"
+bash toolchain/setup-compiler.sh
+bash aot-analysis/install-bun.sh "$PWD/.toolchain/bun"
+export BUN="$PWD/.toolchain/bun/package/bin/bun"
+export BSC="$PWD/.toolchain/rescript/_build/default/compiler/bsc/rescript_compiler_main.exe"
+bash toolchain/compile-sample.sh
+"$BUN" toolchain/sample/verify.mjs
+node benchmarks/generate.mjs
+node benchmarks/run.mjs
+```
+
+[Compiler setup and findings](toolchain/observations.md) · [Benchmark methodology](benchmarks/README.md) · [Bun codegen analysis](aot-analysis/FINDINGS.md) · [One feasibility](one/README.md)

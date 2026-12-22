@@ -1,3 +1,13 @@
 /node_modules/
 /lib/
 .bsb.lock
+.toolchain/
+.bun-aot-toolchain/
+.work/
+node_modules/
+*.cmj
+*.cmi
+*.cmt
+*.tgz
+*.tar.gz
+*.exe

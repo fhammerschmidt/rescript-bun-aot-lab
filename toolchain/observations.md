@@ -1,0 +1,20 @@
+# Compiler-side experiment (PR #9211)
+
+Pinned source: [d5158ff0ac33987b4d141c6ce06372b7b5807de8](https://github.com/rescript-lang/rescript/tree/d5158ff0ac33987b4d141c6ce06372b7b5807de8), open PR #9211 head as retrieved 2026-12-22, manifest version 13.0.0-alpha.8 (not a published alpha). Source obtained from GitHub codeload. Exact pkg.pr.new URL for that head returned 404. [CI run 45330497166](https://github.com/rescript-lang/rescript/actions/runs/45330497166) built the compiler but Linux test steps failed, skipping package preview; only macOS and Windows binaries were uploaded. No published compiler or CI snapshot is being substituted for the source build.
+
+## Source-level findings
+
+- compiler/driver/rescript_compiler_driver.ml registers -bs-emit-ts. It modifies generated implementations, not separate genType interop wrappers. compiler/backend/js_ts_annot.ml converts .res.js to .res.ts, .mjs to .mts and .cjs to .cts.
+- compiler/driver/js_ts_collect.ml translates the typed tree with genType's type translation and stores top-level function parameter/result types, type declarations, etc. The backend annotation table keys on identifier names/stamps. It propagates some local and SROA field types through optimizer renaming, but not every expression is annotated.
+- Options are represented by undefined, ordinary payload values, or nested Some markers (BS_PRIVATE_NESTED_SOME_NONE); the TS union translation tracks marker depth when possible. This is not a new unboxing/representation pass.
+- Integer and float values both translate to TypeScript number; the emitted TS annotation alone does not distinguish an int32 from a double. Integer expressions can still carry JS integer coercion (for example, | 0), a structural clue that the JS pipeline can also exploit.
+- compiler/backend/js_dump.ml and js_dump_import_export.ml also vary syntax under the emit mode (inline export function/const, explicit returns). Therefore comparing TS emission to ordinary JS emission alone confounds type preservation and emitted program structure. Use type-erasure of the emitted TS itself as a separate matched control. Compare ASTs/disassembly only for executable matching cases.
+- Upstream fixture tests/build_tests/emit_ts stores generated .res.ts implementation snapshots and runs strict tsc with local runtime declaration mappings. This is evidence of intended behavior, not an independent run in the current environment.
+
+## Source-build reproducibility and actual outcome
+
+Bootstrap opam 2.6.1 (official x86_64-linux binary SHA256 b533d393a6967150d6ef41cb3d71e147e93ecbabeb59e921aa412c0ae79ebe3d); OCaml 5.5.2 as upstream CI. HTTP opam repo snapshot tar SHA256 35a2952af3e4f3cc9dc4a5d870590323c6cedc0c08034e68f87114d258c46ef4. Build only bsc executable using Dune release profile; full rewatch/LSP/CI test suite is not required for direct compiler experiment.
+
+The Debian 13 x86-64 cloud attempt successfully built and installed OCaml 5.5.2 from source. The solver listed all eleven package versions pinned in setup-compiler.sh and their archives were downloaded. During Dune 3.25.0 bootstrap the execution environment disconnected. The replacement machine had an empty scratch workspace and read-only access. The exact bsc source build never completed and the local sample was **not run**. The build was interrupted by infrastructure; no compiler failure can be inferred from this interruption.
+
+Run `bash toolchain/setup-compiler.sh`. On an isolated environment that cannot run opam's own sandbox (but has approved outer isolation), use OPAM_INIT_FLAGS=--disable-sandboxing. Run `BSC=/absolute/path/to/rescript_compiler_main.exe bash toolchain/compile-sample.sh` (or omit BSC with default setup directory), then `bun toolchain/sample/verify.mjs`. Outputs are isolated by mode so that JS is never overwritten by TS. The compiler flag and sample execution must both succeed to count as a validated typed implementation. The sample scripts were reconstructed after the reset and remain untested against the pinned source.

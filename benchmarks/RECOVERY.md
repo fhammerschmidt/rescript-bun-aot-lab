@@ -1,0 +1,5 @@
+## December 22 experimental run status
+
+Before the cloud executor reset, the direct, published ReScript 13.0.0-alpha.7 JS compiler (not the experimental PR) compiled the ten-workload source, and actual Bun 1.5.0+9749a871a completed the handwritten TS/JIT, handwritten TS/AOT, ReScript JS/JIT and ReScript JS/AOT correctness controls. Each pipeline agreed on all forty workload/input combinations (input pairs 1/0, 100/13, 1000/42, 20000/1023). A one-run measurement was a smoke only; it is not an adequate throughput or p95 estimate. The fifteen-run attempt was deliberately stopped because the PR compiler bootstrap competed for CPU. Then the executor reset and erased scratch files, logs, built executables and dependency installs. No raw measurements reconstructed from memory; no claim of typed ReScript output or five-pipeline benchmark success yet.
+
+The source and harness in this directory were reconstructed following that reset. They need a fresh rerun, against the exact PR-built compiler when available, and a quiet CPU environment before treating any performance measurements as evidence.

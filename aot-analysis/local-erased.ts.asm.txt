@@ -1,0 +1,66 @@
+0000000009c409a2 <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2>:
+ 9c409a2:	mov    0x8(%rdi),%rax
+ 9c409a6:	mov    -0x8(%rax),%ecx
+ 9c409a9:	testb  $0x40,0x6(%rdi)
+ 9c409ad:	je     9c40c1b <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x279>
+ 9c409b3:	testb  $0x6,0x4(%rdi)
+ 9c409b7:	jne    9c40c1b <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x279>
+ 9c409bd:	xorps  %xmm0,%xmm0
+ 9c409c0:	test   %ecx,%ecx
+ 9c409c2:	je     9c40f54 <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x5b2>
+ 9c409c8:	lea    -0x7(%rcx),%rdx
+ 9c409cc:	test   %rdx,%rdx
+ 9c409cf:	jle    9c40bc7 <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x225>
+ 9c409d5:	mov    $0x100000,%esi
+ 9c409da:	cmp    $0x100000,%rdx
+ 9c409e1:	mov    %rdx,%r8
+ 9c409e4:	cmovg  %rsi,%r8
+ 9c409e8:	xor    %esi,%esi
+ 9c409ea:	jmp    9c40b88 <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x1e6>
+ 9c409ef:	lea    0x1(%rsi),%rdx
+ 9c409f3:	mov    %rdx,%rsi
+ 9c409f6:	jmp    9c40c0a <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x268>
+ 9c409fb:	lea    0x2(%rsi),%rdx
+ 9c409ff:	mov    %rdx,%rsi
+ 9c40a02:	jmp    9c40c0a <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x268>
+ 9c40a07:	mov    0x10(%r9),%r10
+ 9c40a0b:	add    %r10,%r10
+ 9c40a0e:	xorps  %xmm1,%xmm1
+ 9c40a11:	cvtsi2sd %r10,%xmm1
+ 9c40a16:	mov    0x18(%r9),%r9
+ 9c40a1a:	xorps  %xmm2,%xmm2
+ 9c40a1d:	cvtsi2sd %r9d,%xmm2
+ 9c40a22:	addsd  %xmm2,%xmm1
+ 9c40a26:	addsd  %xmm1,%xmm0
+ 9c40a2a:	mov    0x8(%rax,%rsi,8),%r9
+ 9c40a2f:	cmpl   $0xffffffff,0xc(%r9)
+ 9c40a34:	jne    9c409ef <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x4d>
+ 9c40a36:	mov    0x10(%r9),%r10
+ 9c40a3a:	add    %r10,%r10
+ 9c40a3d:	xorps  %xmm1,%xmm1
+ 9c40a40:	cvtsi2sd %r10,%xmm1
+ 9c40a45:	mov    0x18(%r9),%r9
+ 9c40a49:	xorps  %xmm2,%xmm2
+ 9c40a4c:	cvtsi2sd %r9d,%xmm2
+ 9c40a51:	addsd  %xmm2,%xmm1
+ 9c40a55:	addsd  %xmm1,%xmm0
+ 9c40a59:	mov    0x10(%rax,%rsi,8),%r9
+ 9c40a5e:	cmpl   $0xffffffff,0xc(%r9)
+ 9c40a63:	jne    9c409fb <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x59>
+ 9c40a65:	mov    0x10(%r9),%r10
+ 9c40a69:	add    %r10,%r10
+ 9c40a6c:	xorps  %xmm1,%xmm1
+ 9c40a6f:	cvtsi2sd %r10,%xmm1
+ 9c40a74:	mov    0x18(%r9),%r9
+ 9c40a78:	xorps  %xmm2,%xmm2
+ 9c40a7b:	cvtsi2sd %r9d,%xmm2
+ 9c40a80:	addsd  %xmm2,%xmm1
+ 9c40a84:	addsd  %xmm1,%xmm0
+ 9c40a88:	mov    0x18(%rax,%rsi,8),%r9
+ 9c40a8d:	cmpl   $0xffffffff,0xc(%r9)
+ 9c40a92:	jne    9c40f6a <sumLocal ../../bun-aot-tools/outputs/local.erased.ts:2+0x5c8>
+ 9c40a98:	mov    0x10(%r9),%r10
+ 9c40a9c:	add    %r10,%r10
+ 9c40a9f:	xorps  %xmm1,%xmm1
+ 9c40aa2:	cvtsi2sd %r10,%xmm1
+ 9c40aa7:	mov    0x18(%r9),%r9
