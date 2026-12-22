@@ -6,3 +6,5 @@ Node 24, pinned Bun/PR-built ReScript compiler. Four independent input pairs gat
     BUN=/absolute/path/to/bun node run.mjs
 
 If emission fails, generated/emission.json records diagnostics; missing/incorrect pipelines explicitly marked. Annotation-only control uses Node stripTypeScriptTypes mode strip with identical .mts extension; additional internal causal control uses --aot-erase-types on exact typed source, preserving typecheck. RES_JS, RES_TS and RES_ERASED may override emitted artifacts; RUNS, N, WARMUPS and REPS tune sample count/size.
+
+For iterative emitter experiments, `bash check-ts.sh` validates the generated implementation using native TypeScript 7.1.2. Pass an explicit source path to check a saved artifact instead. It is an independent strict check, not a substitute for each engine's own compilation or the correctness oracle. The original pinned emitter output fails TS7006 (implicit `any`); the script deliberately returns a nonzero status rather than suppressing it.
