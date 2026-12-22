@@ -1,0 +1,1 @@
+{"name":"rescript-one-aot-probe","sources":["src"],"dependencies":["@rescript/react"],"jsx":{"version":4,"mode":"automatic"},"package-specs":{"module":"esmodule","in-source":true},"suffix":".res.mjs"}
