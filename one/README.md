@@ -22,3 +22,7 @@ Actual untouched One CLI-created native Linux build says "This One release has n
 
 ## Exact PR follow-on
 `scripts/experimental-compiler.sh /absolute/path/to/pr-bsc` attempts -bs-emit-ts on CMI-independent OneTypedProbe.res, demands implementation TS, direct imports into isolated One app and runs check/build. Conventional baseline compiler compiled this fixture. #9211 binary wasn't built by this agent prior to reset; typed path is a proposed reproducible experiment, not completed. No fallback or assumption of full @rescript/react support.
+
+## Exact PR follow-up (source-built, 22 December)
+
+[First exact CI run](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51034359004) emitted opaque abstract host types: TS2339 setSource missing, TS2741 opaque ReactElement mismatch. [Follow-up run](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51038193736) uses `@genType.import` on the three abstract types rather than a cast or loose type. Actual emitted [OneTypedProbe.ts](../results/exact-51038193736/one/OneTypedProbe.ts) imports ReactElement, Value and MotionSource; One strict check passed 0 errors/0 warnings and production web build completed. The old opaque source is preserved as a negative control. This is a typed web component and compile-time interop proof, not a fully typed native app or proof of annotation use in the native graph. Worker and native feasibility still require supported-target validation.

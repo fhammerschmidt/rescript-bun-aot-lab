@@ -1,0 +1,1367 @@
+[
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 0,
+    "startupMs": 6.490002000000004,
+    "processWallMs": 54.14790199999993,
+    "n": 20000,
+    "seed": 42,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10231920,
+        "expected": 1278176,
+        "elapsedMs": 0.22371799999999986,
+        "throughputUnitsPerSec": 715186082.4788355
+      },
+      {
+        "name": "records",
+        "checksum": 2816,
+        "expected": 512,
+        "elapsedMs": 5.120944000000001,
+        "throughputUnitsPerSec": 31244239.343371063
+      },
+      {
+        "name": "variants",
+        "checksum": 4536,
+        "expected": 543,
+        "elapsedMs": 0.8994180000000007,
+        "throughputUnitsPerSec": 177892815.1315627
+      },
+      {
+        "name": "ast",
+        "checksum": 4352,
+        "expected": 176,
+        "elapsedMs": 11.789516000000003,
+        "throughputUnitsPerSec": 13571379.859868715
+      },
+      {
+        "name": "tail",
+        "checksum": 6124,
+        "expected": 762,
+        "elapsedMs": 0.1921999999999997,
+        "throughputUnitsPerSec": 832466181.0613956
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 16,
+        "elapsedMs": 1.432783999999998,
+        "throughputUnitsPerSec": 111670705.42384632
+      },
+      {
+        "name": "states",
+        "checksum": 3971,
+        "expected": 650,
+        "elapsedMs": 1.0800119999999964,
+        "throughputUnitsPerSec": 148146502.07590336
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 896,
+        "elapsedMs": 0.6523350000000008,
+        "throughputUnitsPerSec": 245272750.96384498
+      },
+      {
+        "name": "collections",
+        "checksum": 4118,
+        "expected": 58,
+        "elapsedMs": 4.2083160000000035,
+        "throughputUnitsPerSec": 38019958.5772551
+      },
+      {
+        "name": "ui",
+        "checksum": 4664,
+        "expected": 135,
+        "elapsedMs": 2.2387510000000006,
+        "throughputUnitsPerSec": 71468421.45464143
+      }
+    ],
+    "memory": {
+      "rss": 40591360,
+      "heapTotal": 10638336,
+      "heapUsed": 4625081,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 39640,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 1,
+    "startupMs": 5.256582999999864,
+    "processWallMs": 50.51734800000031,
+    "n": 20000,
+    "seed": 43,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232976,
+        "expected": 1278948,
+        "elapsedMs": 0.2029869999999998,
+        "throughputUnitsPerSec": 788227817.5449667
+      },
+      {
+        "name": "records",
+        "checksum": 3072,
+        "expected": 0,
+        "elapsedMs": 3.7859480000000003,
+        "throughputUnitsPerSec": 42261541.89122513
+      },
+      {
+        "name": "variants",
+        "checksum": 4547,
+        "expected": 196,
+        "elapsedMs": 0.5694800000000004,
+        "throughputUnitsPerSec": 280958067.0084988
+      },
+      {
+        "name": "ast",
+        "checksum": 4608,
+        "expected": 720,
+        "elapsedMs": 12.514851,
+        "throughputUnitsPerSec": 12784810.622195981
+      },
+      {
+        "name": "tail",
+        "checksum": 6132,
+        "expected": 763,
+        "elapsedMs": 0.19254099999999852,
+        "throughputUnitsPerSec": 830991840.6988705
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 592,
+        "elapsedMs": 1.7277899999999988,
+        "throughputUnitsPerSec": 92603846.5322754
+      },
+      {
+        "name": "states",
+        "checksum": 4298,
+        "expected": 38,
+        "elapsedMs": 1.0678529999999995,
+        "throughputUnitsPerSec": 149833357.2130247
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6347290000000001,
+        "throughputUnitsPerSec": 252076082.8637103
+      },
+      {
+        "name": "collections",
+        "checksum": 4213,
+        "expected": 9,
+        "elapsedMs": 4.117248000000004,
+        "throughputUnitsPerSec": 38860909.0343841
+      },
+      {
+        "name": "ui",
+        "checksum": 4600,
+        "expected": 711,
+        "elapsedMs": 2.180123000000002,
+        "throughputUnitsPerSec": 73390354.5809112
+      }
+    ],
+    "memory": {
+      "rss": 39325696,
+      "heapTotal": 9982976,
+      "heapUsed": 4229993,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38404,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 2,
+    "startupMs": 4.335060999999769,
+    "processWallMs": 48.8811639999999,
+    "n": 20000,
+    "seed": 44,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232240,
+        "expected": 1278184,
+        "elapsedMs": 0.199762,
+        "throughputUnitsPerSec": 800953134.2297333
+      },
+      {
+        "name": "records",
+        "checksum": 3328,
+        "expected": 576,
+        "elapsedMs": 5.126212000000001,
+        "throughputUnitsPerSec": 31212130.906798232
+      },
+      {
+        "name": "variants",
+        "checksum": 4741,
+        "expected": 656,
+        "elapsedMs": 0.5534159999999986,
+        "throughputUnitsPerSec": 289113433.65569556
+      },
+      {
+        "name": "ast",
+        "checksum": 4864,
+        "expected": 240,
+        "elapsedMs": 11.721203,
+        "throughputUnitsPerSec": 13650475.979300078
+      },
+      {
+        "name": "tail",
+        "checksum": 6140,
+        "expected": 764,
+        "elapsedMs": 0.21221000000000245,
+        "throughputUnitsPerSec": 753970123.9338304
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 144,
+        "elapsedMs": 1.3531040000000019,
+        "throughputUnitsPerSec": 118246638.83929083
+      },
+      {
+        "name": "states",
+        "checksum": 5109,
+        "expected": 232,
+        "elapsedMs": 1.049385000000001,
+        "throughputUnitsPerSec": 152470256.38826537
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6275380000000013,
+        "throughputUnitsPerSec": 254964639.59154615
+      },
+      {
+        "name": "collections",
+        "checksum": 4665,
+        "expected": 1014,
+        "elapsedMs": 4.300725,
+        "throughputUnitsPerSec": 37203029.72173297
+      },
+      {
+        "name": "ui",
+        "checksum": 3960,
+        "expected": 263,
+        "elapsedMs": 2.0861209999999986,
+        "throughputUnitsPerSec": 76697372.77943136
+      }
+    ],
+    "memory": {
+      "rss": 39542784,
+      "heapTotal": 9982976,
+      "heapUsed": 3963609,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38616,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 3,
+    "startupMs": 5.342181999999866,
+    "processWallMs": 49.30041099999971,
+    "n": 20000,
+    "seed": 45,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232528,
+        "expected": 1278828,
+        "elapsedMs": 0.24499000000000004,
+        "throughputUnitsPerSec": 653087881.1380055
+      },
+      {
+        "name": "records",
+        "checksum": 3584,
+        "expected": 64,
+        "elapsedMs": 3.59528,
+        "throughputUnitsPerSec": 44502792.55023253
+      },
+      {
+        "name": "variants",
+        "checksum": 4086,
+        "expected": 812,
+        "elapsedMs": 0.5543870000000002,
+        "throughputUnitsPerSec": 288607056.08176225
+      },
+      {
+        "name": "ast",
+        "checksum": 5120,
+        "expected": 784,
+        "elapsedMs": 11.724136999999999,
+        "throughputUnitsPerSec": 13647059.907266524
+      },
+      {
+        "name": "tail",
+        "checksum": 6148,
+        "expected": 765,
+        "elapsedMs": 0.19284100000000137,
+        "throughputUnitsPerSec": 829699078.515455
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 720,
+        "elapsedMs": 1.5061849999999986,
+        "throughputUnitsPerSec": 106228650.53097737
+      },
+      {
+        "name": "states",
+        "checksum": 5513,
+        "expected": 775,
+        "elapsedMs": 1.068173999999999,
+        "throughputUnitsPerSec": 149788330.36565217
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6576129999999978,
+        "throughputUnitsPerSec": 243304192.58743447
+      },
+      {
+        "name": "collections",
+        "checksum": 4230,
+        "expected": 908,
+        "elapsedMs": 4.163167999999999,
+        "throughputUnitsPerSec": 38432270.80915304
+      },
+      {
+        "name": "ui",
+        "checksum": 4344,
+        "expected": 839,
+        "elapsedMs": 2.4849629999999934,
+        "throughputUnitsPerSec": 64387276.591241166
+      }
+    ],
+    "memory": {
+      "rss": 39235584,
+      "heapTotal": 9982976,
+      "heapUsed": 4849641,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38316,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 4,
+    "startupMs": 4.773570000000291,
+    "processWallMs": 53.75514599999997,
+    "n": 20000,
+    "seed": 46,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232432,
+        "expected": 1278704,
+        "elapsedMs": 0.19887999999999995,
+        "throughputUnitsPerSec": 804505229.2839906
+      },
+      {
+        "name": "records",
+        "checksum": 3840,
+        "expected": 640,
+        "elapsedMs": 4.350029999999999,
+        "throughputUnitsPerSec": 36781355.530881405
+      },
+      {
+        "name": "variants",
+        "checksum": 3535,
+        "expected": 67,
+        "elapsedMs": 0.6068660000000001,
+        "throughputUnitsPerSec": 263649635.99872124
+      },
+      {
+        "name": "ast",
+        "checksum": 4352,
+        "expected": 304,
+        "elapsedMs": 13.75856,
+        "throughputUnitsPerSec": 11629123.978090731
+      },
+      {
+        "name": "tail",
+        "checksum": 6156,
+        "expected": 766,
+        "elapsedMs": 0.1958760000000055,
+        "throughputUnitsPerSec": 816843309.032222
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 272,
+        "elapsedMs": 1.7584860000000049,
+        "throughputUnitsPerSec": 90987360.71825397
+      },
+      {
+        "name": "states",
+        "checksum": 4887,
+        "expected": 949,
+        "elapsedMs": 1.0404920000000004,
+        "throughputUnitsPerSec": 153773407.19582653
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 896,
+        "elapsedMs": 0.6721349999999973,
+        "throughputUnitsPerSec": 238047416.06968936
+      },
+      {
+        "name": "collections",
+        "checksum": 4127,
+        "expected": 90,
+        "elapsedMs": 4.219233000000003,
+        "throughputUnitsPerSec": 37921584.32587153
+      },
+      {
+        "name": "ui",
+        "checksum": 3704,
+        "expected": 839,
+        "elapsedMs": 1.8996589999999998,
+        "throughputUnitsPerSec": 84225642.6021723
+      }
+    ],
+    "memory": {
+      "rss": 39448576,
+      "heapTotal": 9966592,
+      "heapUsed": 3313897,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38524,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 5,
+    "startupMs": 6.846971999999823,
+    "processWallMs": 54.345410000000356,
+    "n": 20000,
+    "seed": 47,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232464,
+        "expected": 1279476,
+        "elapsedMs": 0.20753299999999975,
+        "throughputUnitsPerSec": 770961726.5687876
+      },
+      {
+        "name": "records",
+        "checksum": 4096,
+        "expected": 128,
+        "elapsedMs": 4.161865999999999,
+        "throughputUnitsPerSec": 38444293.977749415
+      },
+      {
+        "name": "variants",
+        "checksum": 4407,
+        "expected": 891,
+        "elapsedMs": 0.9146210000000004,
+        "throughputUnitsPerSec": 174935847.74458486
+      },
+      {
+        "name": "ast",
+        "checksum": 4608,
+        "expected": 848,
+        "elapsedMs": 11.972202000000003,
+        "throughputUnitsPerSec": 13364291.715091338
+      },
+      {
+        "name": "tail",
+        "checksum": 6164,
+        "expected": 767,
+        "elapsedMs": 0.19270099999999957,
+        "throughputUnitsPerSec": 830301866.6223857
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 848,
+        "elapsedMs": 1.586706999999997,
+        "throughputUnitsPerSec": 100837772.82132132
+      },
+      {
+        "name": "states",
+        "checksum": 4832,
+        "expected": 738,
+        "elapsedMs": 1.0703170000000028,
+        "throughputUnitsPerSec": 149488422.5888214
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.7077189999999973,
+        "throughputUnitsPerSec": 226078429.43315157
+      },
+      {
+        "name": "collections",
+        "checksum": 4651,
+        "expected": 380,
+        "elapsedMs": 4.155036000000003,
+        "throughputUnitsPerSec": 38507488.26243621
+      },
+      {
+        "name": "ui",
+        "checksum": 3640,
+        "expected": 391,
+        "elapsedMs": 2.324922000000001,
+        "throughputUnitsPerSec": 68819513.08474003
+      }
+    ],
+    "memory": {
+      "rss": 39510016,
+      "heapTotal": 9982976,
+      "heapUsed": 4817529,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38584,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 6,
+    "startupMs": 4.405523999999787,
+    "processWallMs": 51.33317100000022,
+    "n": 20000,
+    "seed": 48,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10231472,
+        "expected": 1280248,
+        "elapsedMs": 0.21204099999999992,
+        "throughputUnitsPerSec": 754571049.9384556
+      },
+      {
+        "name": "records",
+        "checksum": 4352,
+        "expected": 704,
+        "elapsedMs": 4.1586110000000005,
+        "throughputUnitsPerSec": 38474384.83666781
+      },
+      {
+        "name": "variants",
+        "checksum": 4188,
+        "expected": 825,
+        "elapsedMs": 1.0522589999999994,
+        "throughputUnitsPerSec": 152053819.4493942
+      },
+      {
+        "name": "ast",
+        "checksum": 3840,
+        "expected": 368,
+        "elapsedMs": 13.143461000000002,
+        "throughputUnitsPerSec": 12173353.730801953
+      },
+      {
+        "name": "tail",
+        "checksum": 6172,
+        "expected": 768,
+        "elapsedMs": 0.19661699999999982,
+        "throughputUnitsPerSec": 813764832.135574
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 400,
+        "elapsedMs": 1.4873460000000023,
+        "throughputUnitsPerSec": 107574162.29982784
+      },
+      {
+        "name": "states",
+        "checksum": 4715,
+        "expected": 489,
+        "elapsedMs": 1.0342920000000007,
+        "throughputUnitsPerSec": 154695192.46015623
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6375130000000055,
+        "throughputUnitsPerSec": 250975274.2296998
+      },
+      {
+        "name": "collections",
+        "checksum": 4362,
+        "expected": 963,
+        "elapsedMs": 4.177809999999994,
+        "throughputUnitsPerSec": 38297576.96017776
+      },
+      {
+        "name": "ui",
+        "checksum": 3576,
+        "expected": 967,
+        "elapsedMs": 2.1116889999999984,
+        "throughputUnitsPerSec": 75768732.99051145
+      }
+    ],
+    "memory": {
+      "rss": 39481344,
+      "heapTotal": 9966592,
+      "heapUsed": 3304905,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38556,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 7,
+    "startupMs": 4.275211999999556,
+    "processWallMs": 48.99014100000022,
+    "n": 20000,
+    "seed": 49,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10229584,
+        "expected": 1279356,
+        "elapsedMs": 0.19273200000000013,
+        "throughputUnitsPerSec": 830168316.6261954
+      },
+      {
+        "name": "records",
+        "checksum": 4608,
+        "expected": 192,
+        "elapsedMs": 4.13795,
+        "throughputUnitsPerSec": 38666489.44525671
+      },
+      {
+        "name": "variants",
+        "checksum": 4155,
+        "expected": 546,
+        "elapsedMs": 0.8032140000000005,
+        "throughputUnitsPerSec": 199199715.1444072
+      },
+      {
+        "name": "ast",
+        "checksum": 4096,
+        "expected": 912,
+        "elapsedMs": 12.231614,
+        "throughputUnitsPerSec": 13080857.522155292
+      },
+      {
+        "name": "tail",
+        "checksum": 6180,
+        "expected": 769,
+        "elapsedMs": 0.19028700000000143,
+        "throughputUnitsPerSec": 840835159.5221891
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 976,
+        "elapsedMs": 1.744023999999996,
+        "throughputUnitsPerSec": 91741856.76343924
+      },
+      {
+        "name": "states",
+        "checksum": 4765,
+        "expected": 100,
+        "elapsedMs": 1.0738519999999951,
+        "throughputUnitsPerSec": 148996323.51571792
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6365619999999979,
+        "throughputUnitsPerSec": 251350221.97366562
+      },
+      {
+        "name": "collections",
+        "checksum": 4219,
+        "expected": 696,
+        "elapsedMs": 4.050148,
+        "throughputUnitsPerSec": 39504729.20989554
+      },
+      {
+        "name": "ui",
+        "checksum": 2936,
+        "expected": 519,
+        "elapsedMs": 2.276538000000002,
+        "throughputUnitsPerSec": 70282156.50254898
+      }
+    ],
+    "memory": {
+      "rss": 39505920,
+      "heapTotal": 9982976,
+      "heapUsed": 4817529,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38580,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 8,
+    "startupMs": 4.312441000000035,
+    "processWallMs": 51.013688,
+    "n": 20000,
+    "seed": 50,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10228848,
+        "expected": 1279232,
+        "elapsedMs": 0.21542499999999998,
+        "throughputUnitsPerSec": 742717883.2540329
+      },
+      {
+        "name": "records",
+        "checksum": 4864,
+        "expected": 768,
+        "elapsedMs": 4.218672,
+        "throughputUnitsPerSec": 37926627.14712118
+      },
+      {
+        "name": "variants",
+        "checksum": 3945,
+        "expected": 554,
+        "elapsedMs": 0.8832839999999997,
+        "throughputUnitsPerSec": 181142192.09223765
+      },
+      {
+        "name": "ast",
+        "checksum": 3328,
+        "expected": 432,
+        "elapsedMs": 11.451446,
+        "throughputUnitsPerSec": 13972034.623400398
+      },
+      {
+        "name": "tail",
+        "checksum": 6188,
+        "expected": 770,
+        "elapsedMs": 0.19777899999999704,
+        "throughputUnitsPerSec": 808983764.7070842
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 528,
+        "elapsedMs": 1.5689800000000034,
+        "throughputUnitsPerSec": 101977080.65112343
+      },
+      {
+        "name": "states",
+        "checksum": 4721,
+        "expected": 977,
+        "elapsedMs": 1.0598710000000011,
+        "throughputUnitsPerSec": 150961767.98874563
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 896,
+        "elapsedMs": 0.6332469999999972,
+        "throughputUnitsPerSec": 252666021.31553832
+      },
+      {
+        "name": "collections",
+        "checksum": 3673,
+        "expected": 153,
+        "elapsedMs": 4.014533,
+        "throughputUnitsPerSec": 39855196.10873792
+      },
+      {
+        "name": "ui",
+        "checksum": 3320,
+        "expected": 71,
+        "elapsedMs": 2.1789210000000026,
+        "throughputUnitsPerSec": 73430840.31041044
+      }
+    ],
+    "memory": {
+      "rss": 39395328,
+      "heapTotal": 9982976,
+      "heapUsed": 4833593,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38472,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 9,
+    "startupMs": 4.709212000000662,
+    "processWallMs": 47.77664199999981,
+    "n": 20000,
+    "seed": 51,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10228112,
+        "expected": 1278212,
+        "elapsedMs": 0.2005730000000001,
+        "throughputUnitsPerSec": 797714547.8204938
+      },
+      {
+        "name": "records",
+        "checksum": 4096,
+        "expected": 256,
+        "elapsedMs": 4.113673,
+        "throughputUnitsPerSec": 38894681.225269966
+      },
+      {
+        "name": "variants",
+        "checksum": 3962,
+        "expected": 390,
+        "elapsedMs": 0.6008080000000007,
+        "throughputUnitsPerSec": 266308038.50814208
+      },
+      {
+        "name": "ast",
+        "checksum": 3584,
+        "expected": 976,
+        "elapsedMs": 11.896168,
+        "throughputUnitsPerSec": 13449709.183663176
+      },
+      {
+        "name": "tail",
+        "checksum": 6196,
+        "expected": 771,
+        "elapsedMs": 0.18857500000000016,
+        "throughputUnitsPerSec": 848468779.000397
+      },
+      {
+        "name": "closures",
+        "checksum": 3456,
+        "expected": 80,
+        "elapsedMs": 1.4115719999999996,
+        "throughputUnitsPerSec": 113348805.44527665
+      },
+      {
+        "name": "states",
+        "checksum": 4698,
+        "expected": 849,
+        "elapsedMs": 1.0213029999999996,
+        "throughputUnitsPerSec": 156662616.28527483
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6316439999999943,
+        "throughputUnitsPerSec": 253307242.68733883
+      },
+      {
+        "name": "collections",
+        "checksum": 4192,
+        "expected": 461,
+        "elapsedMs": 4.047944000000001,
+        "throughputUnitsPerSec": 39526238.505275756
+      },
+      {
+        "name": "ui",
+        "checksum": 3704,
+        "expected": 71,
+        "elapsedMs": 2.227423999999999,
+        "throughputUnitsPerSec": 71831855.99149513
+      }
+    ],
+    "memory": {
+      "rss": 39559168,
+      "heapTotal": 9966592,
+      "heapUsed": 4418601,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38632,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 10,
+    "startupMs": 5.293620000000374,
+    "processWallMs": 48.109558000000106,
+    "n": 20000,
+    "seed": 52,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10227760,
+        "expected": 1278472,
+        "elapsedMs": 0.24479000000000006,
+        "throughputUnitsPerSec": 653621471.4653375
+      },
+      {
+        "name": "records",
+        "checksum": 4352,
+        "expected": 832,
+        "elapsedMs": 3.5028699999999997,
+        "throughputUnitsPerSec": 45676830.71310098
+      },
+      {
+        "name": "variants",
+        "checksum": 4503,
+        "expected": 1,
+        "elapsedMs": 0.5967010000000013,
+        "throughputUnitsPerSec": 268140995.23882088
+      },
+      {
+        "name": "ast",
+        "checksum": 2816,
+        "expected": 496,
+        "elapsedMs": 11.730678000000001,
+        "throughputUnitsPerSec": 13639450.336971143
+      },
+      {
+        "name": "tail",
+        "checksum": 6204,
+        "expected": 772,
+        "elapsedMs": 0.1982890000000026,
+        "throughputUnitsPerSec": 806903055.6409982
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 656,
+        "elapsedMs": 1.487006000000001,
+        "throughputUnitsPerSec": 107598758.84831661
+      },
+      {
+        "name": "states",
+        "checksum": 4607,
+        "expected": 636,
+        "elapsedMs": 1.0410429999999984,
+        "throughputUnitsPerSec": 153692018.48530775
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6321039999999982,
+        "throughputUnitsPerSec": 253122903.8259534
+      },
+      {
+        "name": "collections",
+        "checksum": 4283,
+        "expected": 579,
+        "elapsedMs": 4.200374000000004,
+        "throughputUnitsPerSec": 38091846.107037105
+      },
+      {
+        "name": "ui",
+        "checksum": 3640,
+        "expected": 647,
+        "elapsedMs": 2.089186000000005,
+        "throughputUnitsPerSec": 76584851.70779414
+      }
+    ],
+    "memory": {
+      "rss": 39493632,
+      "heapTotal": 9982976,
+      "heapUsed": 4229881,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38568,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 11,
+    "startupMs": 5.6769640000002255,
+    "processWallMs": 50.91484600000058,
+    "n": 20000,
+    "seed": 42,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10231920,
+        "expected": 1278176,
+        "elapsedMs": 0.23154900000000023,
+        "throughputUnitsPerSec": 690998449.5722281
+      },
+      {
+        "name": "records",
+        "checksum": 2816,
+        "expected": 512,
+        "elapsedMs": 4.018027999999999,
+        "throughputUnitsPerSec": 39820528.87635428
+      },
+      {
+        "name": "variants",
+        "checksum": 4536,
+        "expected": 543,
+        "elapsedMs": 0.5555489999999992,
+        "throughputUnitsPerSec": 288003398.44010204
+      },
+      {
+        "name": "ast",
+        "checksum": 4352,
+        "expected": 176,
+        "elapsedMs": 12.435272000000001,
+        "throughputUnitsPerSec": 12866626.479903294
+      },
+      {
+        "name": "tail",
+        "checksum": 6124,
+        "expected": 762,
+        "elapsedMs": 0.19097900000000223,
+        "throughputUnitsPerSec": 837788447.9445286
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 16,
+        "elapsedMs": 1.6170619999999971,
+        "throughputUnitsPerSec": 98944876.57245071
+      },
+      {
+        "name": "states",
+        "checksum": 3971,
+        "expected": 650,
+        "elapsedMs": 1.4928939999999997,
+        "throughputUnitsPerSec": 107174387.46488366
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 896,
+        "elapsedMs": 0.8757620000000017,
+        "throughputUnitsPerSec": 182698038.96492392
+      },
+      {
+        "name": "collections",
+        "checksum": 4118,
+        "expected": 58,
+        "elapsedMs": 4.173152999999999,
+        "throughputUnitsPerSec": 38340314.8650433
+      },
+      {
+        "name": "ui",
+        "checksum": 4664,
+        "expected": 135,
+        "elapsedMs": 2.4615679999999998,
+        "throughputUnitsPerSec": 64999220.009359896
+      }
+    ],
+    "memory": {
+      "rss": 39378944,
+      "heapTotal": 9982976,
+      "heapUsed": 4849641,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38456,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 12,
+    "startupMs": 5.571820999999545,
+    "processWallMs": 48.094569000000774,
+    "n": 20000,
+    "seed": 43,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232976,
+        "expected": 1278948,
+        "elapsedMs": 0.2564670000000002,
+        "throughputUnitsPerSec": 623861939.3528206
+      },
+      {
+        "name": "records",
+        "checksum": 3072,
+        "expected": 0,
+        "elapsedMs": 3.7351409999999996,
+        "throughputUnitsPerSec": 42836401.62446345
+      },
+      {
+        "name": "variants",
+        "checksum": 4547,
+        "expected": 196,
+        "elapsedMs": 0.5929460000000013,
+        "throughputUnitsPerSec": 269839074.7218122
+      },
+      {
+        "name": "ast",
+        "checksum": 4608,
+        "expected": 720,
+        "elapsedMs": 11.705769,
+        "throughputUnitsPerSec": 13668474.066078017
+      },
+      {
+        "name": "tail",
+        "checksum": 6132,
+        "expected": 763,
+        "elapsedMs": 0.18904600000000116,
+        "throughputUnitsPerSec": 846354855.4320061
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 592,
+        "elapsedMs": 1.4480569999999986,
+        "throughputUnitsPerSec": 110492888.0562023
+      },
+      {
+        "name": "states",
+        "checksum": 4298,
+        "expected": 38,
+        "elapsedMs": 1.0066409999999983,
+        "throughputUnitsPerSec": 158944449.90816018
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.621617999999998,
+        "throughputUnitsPerSec": 257392803.94068465
+      },
+      {
+        "name": "collections",
+        "checksum": 4213,
+        "expected": 9,
+        "elapsedMs": 4.228856999999998,
+        "throughputUnitsPerSec": 37835282.67803808
+      },
+      {
+        "name": "ui",
+        "checksum": 4600,
+        "expected": 711,
+        "elapsedMs": 2.2850019999999986,
+        "throughputUnitsPerSec": 70021820.54982889
+      }
+    ],
+    "memory": {
+      "rss": 39411712,
+      "heapTotal": 9982976,
+      "heapUsed": 4849721,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38488,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 13,
+    "startupMs": 5.119085000000268,
+    "processWallMs": 47.911455999999816,
+    "n": 20000,
+    "seed": 44,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232240,
+        "expected": 1278184,
+        "elapsedMs": 0.23880999999999997,
+        "throughputUnitsPerSec": 669988693.9407898
+      },
+      {
+        "name": "records",
+        "checksum": 3328,
+        "expected": 576,
+        "elapsedMs": 4.006105000000001,
+        "throughputUnitsPerSec": 39939043.035566956
+      },
+      {
+        "name": "variants",
+        "checksum": 4741,
+        "expected": 656,
+        "elapsedMs": 0.5743980000000004,
+        "throughputUnitsPerSec": 278552501.923753
+      },
+      {
+        "name": "ast",
+        "checksum": 4864,
+        "expected": 240,
+        "elapsedMs": 11.766885000000002,
+        "throughputUnitsPerSec": 13597481.406506477
+      },
+      {
+        "name": "tail",
+        "checksum": 6140,
+        "expected": 764,
+        "elapsedMs": 0.19122899999999987,
+        "throughputUnitsPerSec": 836693179.3817888
+      },
+      {
+        "name": "closures",
+        "checksum": 3968,
+        "expected": 144,
+        "elapsedMs": 1.451553999999998,
+        "throughputUnitsPerSec": 110226694.97655632
+      },
+      {
+        "name": "states",
+        "checksum": 5109,
+        "expected": 232,
+        "elapsedMs": 1.0525910000000032,
+        "throughputUnitsPerSec": 152005859.82589585
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6501829999999984,
+        "throughputUnitsPerSec": 246084563.8843224
+      },
+      {
+        "name": "collections",
+        "checksum": 4665,
+        "expected": 1014,
+        "elapsedMs": 4.099556999999997,
+        "throughputUnitsPerSec": 39028607.2373186
+      },
+      {
+        "name": "ui",
+        "checksum": 3960,
+        "expected": 263,
+        "elapsedMs": 2.420408000000002,
+        "throughputUnitsPerSec": 66104557.578722216
+      }
+    ],
+    "memory": {
+      "rss": 39362560,
+      "heapTotal": 9982976,
+      "heapUsed": 4849609,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38440,
+    "measuredChecksumsMatch": true
+  },
+  {
+    "pipeline": "rescript-ts-erased-aot",
+    "run": 14,
+    "startupMs": 5.442114999999831,
+    "processWallMs": 51.44396700000107,
+    "n": 20000,
+    "seed": 45,
+    "warmups": 3,
+    "repetitions": 8,
+    "rows": [
+      {
+        "name": "numeric",
+        "checksum": 10232528,
+        "expected": 1278828,
+        "elapsedMs": 0.2479650000000002,
+        "throughputUnitsPerSec": 645252354.1628853
+      },
+      {
+        "name": "records",
+        "checksum": 3584,
+        "expected": 64,
+        "elapsedMs": 4.0426779999999995,
+        "throughputUnitsPerSec": 39577725.45822349
+      },
+      {
+        "name": "variants",
+        "checksum": 4086,
+        "expected": 812,
+        "elapsedMs": 0.9114570000000004,
+        "throughputUnitsPerSec": 175543113.93735516
+      },
+      {
+        "name": "ast",
+        "checksum": 5120,
+        "expected": 784,
+        "elapsedMs": 11.686163,
+        "throughputUnitsPerSec": 13691405.810444368
+      },
+      {
+        "name": "tail",
+        "checksum": 6148,
+        "expected": 765,
+        "elapsedMs": 0.1897170000000017,
+        "throughputUnitsPerSec": 843361427.8108897
+      },
+      {
+        "name": "closures",
+        "checksum": 4480,
+        "expected": 720,
+        "elapsedMs": 1.4569930000000042,
+        "throughputUnitsPerSec": 109815215.30988793
+      },
+      {
+        "name": "states",
+        "checksum": 5513,
+        "expected": 775,
+        "elapsedMs": 1.0906680000000009,
+        "throughputUnitsPerSec": 146699087.16493
+      },
+      {
+        "name": "options",
+        "checksum": 3904,
+        "expected": 352,
+        "elapsedMs": 0.6745289999999997,
+        "throughputUnitsPerSec": 237202551.70645007
+      },
+      {
+        "name": "collections",
+        "checksum": 4230,
+        "expected": 908,
+        "elapsedMs": 4.088698999999998,
+        "throughputUnitsPerSec": 39132252.09290292
+      },
+      {
+        "name": "ui",
+        "checksum": 4344,
+        "expected": 839,
+        "elapsedMs": 2.4147800000000004,
+        "throughputUnitsPerSec": 66258623.97402661
+      }
+    ],
+    "memory": {
+      "rss": 39403520,
+      "heapTotal": 9982976,
+      "heapUsed": 4817513,
+      "external": 9897,
+      "arrayBuffers": 0
+    },
+    "maxRSS": 38480,
+    "measuredChecksumsMatch": true
+  }
+]
