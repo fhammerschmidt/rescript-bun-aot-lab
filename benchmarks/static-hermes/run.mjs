@@ -65,6 +65,12 @@ const stages=[
  {name:"rescript-ts-erased-js-aot",file:join(exact,"ts-erased.mts"),flags:[],strip:false,label:"same-body annotation-erased ReScript output"},
  {name:"rescript-ts-hermes-transform-aot",file:join(exact,"ts.mts"),flags:["-transform-ts"],strip:false,label:"actual TS source, Hermes strips types (not typed AOT)"}
 ];
+if(process.env.SHERMES_TYPED==="1"){
+ stages.push(
+  {name:"rescript-ts-typed-aot",file:join(exact,"ts.mts"),flags:["-typed","-parse-ts"],strip:false,label:"actual emitted TypeScript in sound typed mode"},
+  {name:"handwritten-ts-typed-aot",file:handwritten,flags:["-typed","-parse-ts"],strip:false,label:"handwritten TypeScript in sound typed mode"}
+ );
+}
 const ready=[];
 for(const stage of stages){
  const dir=join(work,stage.name);mkdirSync(dir,{recursive:true});
