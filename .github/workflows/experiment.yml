@@ -1,0 +1,119 @@
+name: Exact compiler and Bun AOT experiment
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/experiment.yml'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Record environment and install pinned tools
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p results
+          { uname -a; cat /etc/os-release; lscpu; free -h; node --version; git rev-parse HEAD; } > results/host.txt
+          bash toolchain/install-opam-linux-x64.sh
+          echo "$PWD/.toolchain/bin" >> "$GITHUB_PATH"
+          bash aot-analysis/install-bun.sh "$PWD/.toolchain/bun"
+          echo "BUN=$PWD/.toolchain/bun/package/bin/bun" >> "$GITHUB_ENV"
+          echo "BSC=$PWD/.toolchain/rescript/_build/default/compiler/bsc/rescript_compiler_main.exe" >> "$GITHUB_ENV"
+      - name: Build exact ReScript PR from source
+        shell: bash
+        run: |
+          set -o pipefail
+          bash toolchain/setup-compiler.sh 2>&1 | tee results/source-build.log
+          cp .toolchain/opam-packages.txt results/
+          "$BSC" -version | tee results/bsc-version.txt
+          sha256sum "$BSC" | sed 's| .*/| |' > results/bsc-sha256.txt
+          "$BUN" --revision > results/bun-revision.txt
+      - name: Emit and execute standalone typed and JS samples
+        id: sample
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          { bash toolchain/compile-sample.sh && "$BUN" toolchain/sample/verify.mjs; } 2>&1 | tee results/sample.log
+      - name: Generate the benchmark implementations
+        id: generate
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node benchmarks/generate.mjs 2>&1 | tee results/emission.log
+      - name: Benchmark serially and save results
+        id: benchmark
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node benchmarks/run.mjs 2>&1 | tee results/benchmark.log
+      - name: Preserve generated files and reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          for p in toolchain/sample/js/Sample.mjs toolchain/sample/ts/Sample.mts benchmarks/generated/emission.json benchmarks/generated/js/Kernel.mjs benchmarks/generated/ts/Kernel.mts benchmarks/generated/ts-erased/Kernel.mts benchmarks/.work/results.json; do
+            if [ -f "$p" ]; then mkdir -p "results/$(dirname "$p")"; cp "$p" "results/$p"; fi
+          done
+          if [ -d benchmarks/.work ]; then
+            find benchmarks/.work -type f \( -name compile.stdout -o -name compile.stderr \) -print0 | while IFS= read -r -d '' p; do mkdir -p "results/$(dirname "$p")"; cp "$p" "results/$p"; done
+          fi
+          printf 'sample=%s\nemission=%s\nbenchmark=%s\n' '${{ steps.sample.outcome }}' '${{ steps.generate.outcome }}' '${{ steps.benchmark.outcome }}' > results/status.txt
+      - name: Inspect emitted kernels with real Bun AOT symbols and reports
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results/codegen
+          for kind in js ts ts-erased; do
+            source="benchmarks/generated/$kind/Kernel.mjs"
+            if [ "$kind" != js ]; then source="benchmarks/generated/$kind/Kernel.mts"; fi
+            [ -f "$source" ] || continue
+            target="results/codegen/$kind"
+            mkdir -p "$target"
+            # Use the same entry point as the benchmark, which actually reaches all kernels.
+            case "$kind" in js) pipeline=rescript-js-aot;; ts) pipeline=rescript-ts-aot;; *) pipeline=rescript-ts-erased-aot;; esac
+            entry="benchmarks/.work/$pipeline/entry.mjs"
+            [ -f "$entry" ] || continue
+            if "$BUN" compile "$entry" "--aot-out=$RUNNER_TEMP/$kind.ir" --aot-symbols --explain=json --outfile "$RUNNER_TEMP/$kind.bin" > "$target/compile.log" 2>&1; then
+              nm -n "$RUNNER_TEMP/$kind.bin" | grep -F 'Kernel.' > "$target/symbols.txt" || true
+              while read -r address kind2 symbol; do
+                objdump -d --no-show-raw-insn --disassemble="$symbol" "$RUNNER_TEMP/$kind.bin"
+              done < "$target/symbols.txt" > "$target/assembly.txt"
+              wc -c "$RUNNER_TEMP/$kind.ir" > "$target/ir-size.txt"
+              rm -f "$RUNNER_TEMP/$kind.bin" "$RUNNER_TEMP/$kind.ir"
+            fi
+          done
+      - name: Test One direct emitted TypeScript integration
+        if: success()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          { cd one; bash scripts/setup.sh && bash scripts/verify.sh && bash scripts/experimental-compiler.sh "$BSC"; } 2>&1 | tee results/one.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: experiment-results
+          path: results/
+          include-hidden-files: true
+          if-no-files-found: warn
+      - name: Require actual implementation and five correct pipelines
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import fs from "node:fs";
+            const r=JSON.parse(fs.readFileSync("benchmarks/.work/results.json","utf8"));
+            for(const p of ["handwritten-ts-aot","rescript-js-aot","rescript-ts-aot","rescript-js-jit","handwritten-ts-jit"])
+              assert(r.pipelines[p]?.correctness?.same && r.pipelines[p]?.summary?.count===r.settings.runs, p);
+          '
