@@ -1,5 +1,6 @@
 (() => {
 const runs=[...window.LAB_RUNS];
+if(!runs.some(r=>r.engine==='TSN'))runs.push({engine:'TSN',short:'TSN',title:'TSN',commit:runs[0].commit,status:'pending',url:runs[0].url,pipelines:{},note:'TSN was not measured in this historical artifact. No measurements are inferred.'});
 if(!runs.some(r=>r.engine==='Node.js'))runs.push({engine:'Node.js',short:'Node.js',title:'Node.js',commit:runs[0].commit,status:'pending',url:runs[0].url,pipelines:{},note:'Node.js was not measured in this historical artifact. No Node.js values are inferred from Bun or other engines.'});
 const provenance=window.LAB_PROVENANCE;
 const $=id=>document.getElementById(id);
@@ -14,7 +15,7 @@ let active=0;
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el('option','',t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected;}
 function setRun(i){
  active=i;const r=runs[i];[...$('run-tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
- const info=el('div');info.append(el('h3','',r.title),el('p','',r.status==='pending'?(r.engine==='Node.js'?'No verified Node.js measurements · ReScript ':'Awaiting verified results · ReScript ')+r.commit.slice(0,7):r.version+' · ReScript '+r.commit.slice(0,7)+' · '+r.hardware.cpu+' · '+r.settings.runs+' trials'));
+ const info=el('div');info.append(el('h3','',r.title),el('p','',r.status==='pending'?(['Node.js','TSN'].includes(r.engine)?'No verified '+r.engine+' measurements · ReScript ':'Awaiting verified results · ReScript ')+r.commit.slice(0,7):r.version+' · ReScript '+r.commit.slice(0,7)+' · '+r.hardware.cpu+' · '+r.settings.runs+' trials'));
  const source=el('a','','Benchmark run ↗');source.href=r.url;$('run-meta').replaceChildren(info,source);
  const available=Object.keys(metrics).filter(k=>k==='executableBytes'?Object.values(r.pipelines).some(p=>p.executableBytes!=null):Object.values(r.pipelines).some(p=>p.summary[k]!=null));
  options($('metric'),(available.length?available:['throughput']).map(k=>[k,metrics[k]]),$('metric').value);
@@ -25,7 +26,7 @@ function render(){
  $('workload-control').hidden=metric!=='throughput';$('stat').disabled=metric==='executableBytes'||r.status==='pending';$('metric').disabled=r.status==='pending';$('workload').disabled=r.status==='pending';
  const graph=$('graph'),grid=el('div','bar-grid');
  $('run-footnote').textContent=r.note;
- if(r.status==='pending'){graph.setAttribute('aria-label','Benchmarks pending');graph.replaceChildren(el('p','footnote',r.engine==='Node.js'?'No verified Node.js measurements in the current dataset. New results will appear when the shared benchmark finishes.':'The current run has not finished yet. No older measurements are shown.'));$('data-table').replaceChildren();$('chart-help').textContent='Waiting for the current run';return}
+ if(r.status==='pending'){graph.setAttribute('aria-label','Benchmarks pending');graph.replaceChildren(el('p','footnote',['Node.js','TSN'].includes(r.engine)?'No verified '+r.engine+' measurements in the current dataset. New results will appear when the shared benchmark finishes.':'The current run has not finished yet. No older measurements are shown.'));$('data-table').replaceChildren();$('chart-help').textContent='Waiting for the current run';return}
  $('chart-help').textContent=metric==='throughput'?'Higher is faster · workload operations/second':metric==='executableBytes'?'File size only · excludes shared libraries':metric==='readyMs'?'Time until stdout ready marker':'Lower is better';
  const values=Object.entries(r.pipelines).map(([id,p])=>{const v=metric==='executableBytes'?p.executableBytes:metric==='throughput'?p.summary.throughput?.[key]?.[stat]:p.summary[metric]?.[stat];return {id,name:names[id]||id,v:Number.isFinite(v)?v:null,reason:p.reason||'Not measured'}});
  const max=Math.max(...values.map(x=>x.v||0),1);graph.setAttribute('aria-label',`${r.title}: ${metrics[metric]}, ${stat}, ${labels[key]}. `+values.map(x=>x.name+': '+format(x.v,metric)).join('; '));
@@ -37,8 +38,9 @@ $('baseline-provenance').textContent='Agent-written TS: model '+(provenance.type
 const complete=runs.filter(r=>r.status==='complete');
 $('trial-count').textContent=String(complete[0]?.settings?.runs??7);
 const matched=complete.length>1&&complete.every(r=>r.sameRunner===true);
-const calibrated=matched&&complete.every(r=>r.protocol==='same-runner-calibrated-v2');
-$('revision').textContent='ReScript emitter '+runs[0].commit.slice(0,7)+(calibrated?' · One runner, sequential calibrated workloads (v2)':matched?' · One runner, sequential measurements (v1)':complete.length?' · Separate runners; cross-engine comparisons are provisional':' · Waiting for a verified current benchmark');
+const calibrated=matched&&complete.every(r=>['same-runner-calibrated-v2','same-runner-calibrated-v3'].includes(r.protocol));
+const calibratedVersion=complete.every(r=>r.protocol==='same-runner-calibrated-v3')?'v3':'v2';
+$('revision').textContent='ReScript emitter '+runs[0].commit.slice(0,7)+(calibrated?' · One runner, sequential calibrated workloads ('+calibratedVersion+')':matched?' · One runner, sequential measurements (v1)':complete.length?' · Separate runners; cross-engine comparisons are provisional':' · Waiting for a verified current benchmark');
 runs.forEach((r,i)=>{const b=el('button',r.engine==='Node.js'?'node-tab':'',r.short);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setRun(i));$('run-tabs').append(b)});
 
 function compare(){
@@ -52,10 +54,11 @@ function compare(){
  }
  const source=$('compare-form').value,key=$('compare-workload').value,stat=$('compare-stat').value;
  const baseLanes={
-  'rescript-js':{'Bun':['rescript-js-aot','rescript-js-jit'],'Porffor':['rescript-js'],'Static Hermes':['rescript-js-aot'],'Perry':['rescript-js'],'scriptc':['rescript-js'],'Node.js':['rescript-js-jit']},
-  'rescript-ts':{'Bun':['rescript-ts-aot'],'Porffor':['rescript-ts'],'Static Hermes':['rescript-ts-typed-aot'],'Perry':['rescript-ts'],'scriptc':['rescript-ts'],'Node.js':['rescript-ts-jit']},
-  'handwritten-js':{'Bun':['handwritten-js-aot'],'Porffor':['handwritten-js'],'Static Hermes':['handwritten-js-aot'],'Perry':['handwritten-js'],'scriptc':['handwritten-js'],'Node.js':['handwritten-js-jit']},
-  'handwritten-ts':{'Bun':['handwritten-ts-aot','handwritten-ts-jit'],'Porffor':['handwritten-ts'],'Static Hermes':['handwritten-ts-typed-aot'],'Perry':['handwritten-ts'],'scriptc':['handwritten-ts'],'Node.js':['handwritten-ts-jit']}
+  'rescript-js':{'Bun':['rescript-js-aot','rescript-js-jit'],'Porffor':['rescript-js'],'Static Hermes':['rescript-js-aot'],'Perry':['rescript-js'],'scriptc':['rescript-js'],'TSN':['rescript-js'],'Node.js':['rescript-js-jit']},
+  'rescript-ts-erased':{'Bun':['rescript-ts-erased-aot'],'Porffor':['rescript-ts-erased'],'Static Hermes':['rescript-ts-erased-js-aot'],'Perry':['rescript-ts-erased'],'scriptc':['rescript-ts-erased'],'TSN':['rescript-ts-erased']},
+  'rescript-ts':{'Bun':['rescript-ts-aot'],'Porffor':['rescript-ts'],'Static Hermes':['rescript-ts-typed-aot'],'Perry':['rescript-ts'],'scriptc':['rescript-ts'],'TSN':['rescript-ts'],'Node.js':['rescript-ts-jit']},
+  'handwritten-js':{'Bun':['handwritten-js-aot'],'Porffor':['handwritten-js'],'Static Hermes':['handwritten-js-aot'],'Perry':['handwritten-js'],'scriptc':['handwritten-js'],'TSN':['handwritten-js'],'Node.js':['handwritten-js-jit']},
+  'handwritten-ts':{'Bun':['handwritten-ts-aot','handwritten-ts-jit'],'Porffor':['handwritten-ts'],'Static Hermes':['handwritten-ts-typed-aot'],'Perry':['handwritten-ts'],'scriptc':['handwritten-ts'],'TSN':['handwritten-ts'],'Node.js':['handwritten-ts-jit']}
  };
  const rows=runs.flatMap(r=>(baseLanes[source][r.engine]||[]).map(lane=>{
   const p=r.pipelines[lane],v=p?.summary?.throughput?.[key]?.[stat];
@@ -65,7 +68,7 @@ function compare(){
  }));
  const sampleMs=rows.map(x=>x.medianMs).filter(Number.isFinite);
  const p95Note=stat==='p95'&&complete[0]?.settings?.runs<20?' · p95 is the sample maximum':'';
- $('compare-status').textContent=(calibrated?'Calibrated protocol v2':'Original shared-runner protocol v1')+' · '+labels[key]+' · '+stat+' throughput, ops/s'+(calibrated&&sampleMs.length?' · Shortest median interval '+fmt.format(Math.min(...sampleMs))+ ' ms':'')+p95Note;
+ $('compare-status').textContent=(calibrated?'Calibrated protocol '+calibratedVersion:'Original shared-runner protocol v1')+' · '+labels[key]+' · '+stat+' throughput, ops/s'+(calibrated&&sampleMs.length?' · Shortest median interval '+fmt.format(Math.min(...sampleMs))+ ' ms':'')+p95Note;
  const max=Math.max(1,...rows.map(x=>x.v||0)),grid=el('div','bar-grid'),table=el('table'),head=el('thead'),hr=el('tr'),body=el('tbody');hr.append(el('th','','Execution route'),el('th','','Value'));head.append(hr);table.append(head);
  rows.forEach(x=>{
   const row=el('div','bar-row'),nm=el('span','bar-name'+(x.engine==='Node.js'?' compare-label':''),x.engine),track=el('div','track');

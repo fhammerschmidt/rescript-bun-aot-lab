@@ -1,4 +1,4 @@
-const labels={node:"Node.js",bun:"Bun",porffor:"Porffor",hermes:"Static Hermes",perry:"Perry",scriptc:"scriptc"};
+const labels={node:"Node.js",bun:"Bun",porffor:"Porffor",hermes:"Static Hermes",perry:"Perry",scriptc:"scriptc",tsn:"TSN"};
 const titles={crc32:"CRC32 · byte processing",pipeline:"Data-processing pipeline"};
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a;};
 const format=(v,metric)=>!Number.isFinite(v)?"—":new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(metric==="maxRSSKiB"?v/1024:metric==="executableBytes"?v/1048576:v)+(metric==="throughput"?" /s":metric==="maxRSSKiB"||metric==="executableBytes"?" MiB":" ms");
@@ -17,7 +17,8 @@ export function render(data){
   for(const w of data.workloads){
    const card=el("article","panel"),body=el("div","panel-body"),graph=el("div","bar-grid");
    body.append(el("h3","",titles[w.name]),el("p","chart-help",metric==="throughput"?"Higher is faster · "+w.unit+"/second":"Lower is better"+(metric==="invocationMs"?" · milliseconds per invocation":"")),el("p","footnote",w.hardware.cpu+" · n="+w.n+" · "+w.warmups+" warmups / "+w.repetitions+" repetitions"));
-   const rows=Object.entries(w.engines).flatMap(([engine,e])=>laneList(engine,form).map(lane=>{
+   const engines={...w.engines};if(!engines.tsn)engines.tsn={version:null,pipelines:{[form]:{correct:false,reason:"Not measured in this historical artifact"}}};
+   const rows=Object.entries(engines).flatMap(([engine,e])=>laneList(engine,form).map(lane=>{
     const p=e.pipelines[lane],value=metric==="executableBytes"?p?.executableBytes:p?.[metric]?.[stat];
     return {engine,lane,version:e.version,value:p?.correct&&Number.isFinite(value)?value:null,reason:p?.reason||"Not measured"};
    }));

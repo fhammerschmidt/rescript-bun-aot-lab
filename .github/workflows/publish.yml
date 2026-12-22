@@ -1,7 +1,7 @@
 name: Publish benchmark atlas
 on:
   workflow_run:
-    workflows: ['Current compiler benchmarks', 'Raylib app responsiveness', 'Independent AOT benchmarks']
+    workflows: ['Current compiler benchmarks', 'Independent AOT benchmarks']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -61,37 +61,6 @@ jobs:
           node docs/generate-data.mjs "$root" "https://github.com/$GITHUB_REPOSITORY/actions/runs/$BENCHMARK_RUN"
           node --check docs/data.js
           node docs/version-assets.mjs
-      - name: Select latest successful raylib run
-        id: render
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/render.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
-          if [ -n "$run_id" ]; then
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" | jq -e --arg repo "$GITHUB_REPOSITORY" '.head_branch == "main" and .head_repository.full_name == $repo and .conclusion == "success"'
-          fi
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-      - name: Download raylib benchmark artifact
-        id: render_archive
-        if: steps.render.outputs.run_id != ''
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ steps.render.outputs.run_id }}
-          name: raylib-benchmark
-          path: .work/render-publish
-          digest-mismatch: error
-      - name: Verify and build raylib responsiveness page
-        env:
-          RENDER_RUN: ${{ steps.render.outputs.run_id }}
-          RENDER_ARCHIVE_STATUS: ${{ steps.render_archive.outcome }}
-        run: |
-          if [ "$RENDER_ARCHIVE_STATUS" = success ] && [ -n "$RENDER_RUN" ] && [ -f .work/render-publish/render-benchmark/results/results.json ]; then
-            node docs/generate-render-data.mjs .work/render-publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN"
-          else
-            node docs/generate-render-data.mjs --pending "$RENDER_RUN"
-          fi
       - name: Select latest successful macro run
         id: macro
         env:

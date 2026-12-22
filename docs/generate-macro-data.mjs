@@ -3,6 +3,7 @@ import {resolve, join} from "node:path";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
+import {verifyTsnToolchain,tsnNativeLane} from "./verify-tsn.mjs";
 
 const repo=fileURLToPath(new URL("../",import.meta.url));
 const json=p=>JSON.parse(readFileSync(p,"utf8"));
@@ -15,7 +16,8 @@ const engines={
  porffor:["handwritten-ts","handwritten-js","rescript-js","rescript-ts","rescript-ts-erased"],
  hermes:["handwritten-ts-typed-aot","handwritten-js-aot","rescript-js-aot","rescript-ts-typed-aot","rescript-ts-erased-js-aot"],
  perry:["handwritten-ts","handwritten-js","rescript-js","rescript-ts","rescript-ts-erased"],
- scriptc:["handwritten-ts","handwritten-js","rescript-js","rescript-ts","rescript-ts-erased"]
+ scriptc:["handwritten-ts","handwritten-js","rescript-js","rescript-ts","rescript-ts-erased"],
+ tsn:["handwritten-ts","handwritten-js","rescript-js","rescript-ts","rescript-ts-erased"]
 };
 const stats=xs=>{const s=xs.slice().sort((a,b)=>a-b),mid=Math.floor(s.length/2);return s.length?{median:s.length%2?s[mid]:(s[mid-1]+s[mid])/2,p95:s[Math.ceil(s.length*.95)-1]}:null};
 const positive=n=>typeof n==="number"&&Number.isFinite(n)&&n>0;
@@ -24,7 +26,8 @@ function summarize(name,root,runURL){
  const expected=workloads[name],b=join(root,"benchmarks");
  const receipt=json(join(b,"generated/receipt.json")),config=json(join(b,"calibration.json"));
  assert.equal(receipt.commit,current.commit,"wrong compiler pin");
- assert.equal(receipt.protocol,"macro-fixed-v1");
+ assert(["macro-fixed-v1","macro-fixed-v2"].includes(receipt.protocol),"unsupported macro protocol");
+ const sevenEngine=receipt.protocol==="macro-fixed-v2";
  assert.equal(receipt.calibrationSha256,sha(join(b,"calibration.json")));
  assert.deepEqual(receipt.calibration,config);
  assert.deepEqual(config,{schemaVersion:1,...expected,sampleRuns:7,compileTrials:2,workloads:{[name]:{warmups:expected.warmups,repetitions:expected.repetitions}}});
@@ -41,9 +44,15 @@ function summarize(name,root,runURL){
  const ref=new Map(),output={};
  for(const [engine,lanes] of Object.entries(engines)){
   const dir=join(root,".work/current",engine);
+  if(engine==="tsn"&&!sevenEngine&&!existsSync(join(dir,"exit-code"))){
+   output[engine]={version:null,exitCode:null,pipelines:Object.fromEntries(lanes.map(lane=>[lane,{correct:false,reason:"Not measured in this historical artifact"}]))};
+   continue;
+  }
+  if(engine==="tsn")assert(sevenEngine,"TSN results require a seven-engine receipt");
   assert(existsSync(join(dir,"exit-code")),engine+": not attempted");
   const exitCode=Number(readFileSync(join(dir,"exit-code"),"utf8").trim());
   const r=existsSync(join(dir,"results.json"))?json(join(dir,"results.json")):null;
+  if(engine==="tsn")verifyTsnToolchain(r);
   if(r){
    for(const k of ["cpu","logical","os","arch"])assert.equal(r.hardware[k],receipt.runner[k],engine+": distinct runner");
    assert.equal(Number(r.settings.n),expected.n);
@@ -56,7 +65,7 @@ function summarize(name,root,runURL){
   for(const lane of lanes){
    const q=r?.pipelines?.[lane],raw=(r?.raw||[]).filter(s=>s.pipeline===lane);
    const valid=q?.correctness?.same===true&&q.summary?.count===config.sampleRuns&&raw.length===config.sampleRuns&&new Set(raw.map(s=>s.run)).size===config.sampleRuns&&raw.every(s=>s.measuredChecksumsMatch===true);
-   const routed=engine!=="perry"||q?.routing?.some(line=>/\b2 native\b.*\b0 JavaScript\b/i.test(line));
+   const routed=engine==="tsn"?tsnNativeLane(q,lane,receipt):engine!=="perry"||q?.routing?.some(line=>/\b2 native\b.*\b0 JavaScript\b/i.test(line));
    if(!valid||!routed){
     const failure=(r?.errors||[]).find(e=>e.name===lane);
     pipelines[lane]={correct:false,reason:!r?"Engine setup/run failed":!routed&&valid?"Native routing not verified":failure?.phase==="compile-or-correctness"||!q?.correctness?.same?"Compilation or correctness check failed":"Incomplete or invalid timing samples"};
@@ -79,6 +88,7 @@ function summarize(name,root,runURL){
    const intervals=raw.map(s=>s.rows[0].elapsedMs/expected.repetitions);
    pipelines[lane]={correct:true,throughput:stats(raw.map(s=>s.rows[0].throughputUnitsPerSec)),invocationMs:stats(intervals),compileMs:q.summary.compileMs??null,maxRSSKiB:q.summary.maxRSSKiB??null,executableBytes:q.executableBytes??null};
   }
+  if(engine==="tsn")assert(Object.values(pipelines).some(p=>p.correct),"TSN: no verified native pipeline");
   output[engine]={version:r?.node||r?.bun||r?.version||r?.compilerVersion||r?.upstream||null,exitCode,pipelines};
  }
  // An unsupported experimental AOT lane is a result, not a workflow error.

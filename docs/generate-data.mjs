@@ -2,6 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {verifyTsnToolchain,tsnNativeLane} from './verify-tsn.mjs';
 const root=new URL('../',import.meta.url), read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
 const target=await read('benchmarks/current-compiler.json');
 const provenance=await read('benchmarks/baseline-provenance.json');
@@ -12,6 +13,7 @@ const specs=[
  ['hermes','Static Hermes',['handwritten-ts-typed-aot','handwritten-js-aot','rescript-js-aot','rescript-ts-typed-aot','rescript-ts-erased-js-aot']],
  ['perry','Perry',['handwritten-ts','handwritten-js','rescript-js','rescript-ts','rescript-ts-erased']],
  ['scriptc','scriptc',['handwritten-ts','handwritten-js','rescript-js','rescript-ts','rescript-ts-erased']],
+ ['tsn','TSN',['handwritten-ts','handwritten-js','rescript-js','rescript-ts','rescript-ts-erased']],
  ['node','Node.js',['handwritten-js-jit','handwritten-ts-jit','rescript-js-jit','rescript-ts-jit']]
 ];
 const pending=process.argv[2]==='--pending', inputRoot=process.argv[2];
@@ -20,9 +22,10 @@ assert(pending||inputRoot,'usage: node docs/generate-data.mjs --pending | <artif
 let commonReceipt;
 const sharedReceipt = pending ? null : await readFile(path.join(inputRoot,'benchmarks/generated/receipt.json'),'utf8').then(JSON.parse, e=>{if(e.code==='ENOENT')return null;throw e;});
 const sameRunner = Boolean(sharedReceipt);
-const calibrated=sharedReceipt?.protocol==='same-runner-calibrated-v2';
+const sevenEngine=sharedReceipt?.protocol==='same-runner-calibrated-v3';
+const calibrated=sevenEngine||sharedReceipt?.protocol==='same-runner-calibrated-v2';
 if(sameRunner){
- assert(['same-runner-v1','same-runner-calibrated-v2'].includes(sharedReceipt.protocol),'unrecognized same-runner protocol');
+ assert(['same-runner-v1','same-runner-calibrated-v2','same-runner-calibrated-v3'].includes(sharedReceipt.protocol),'unrecognized same-runner protocol');
  assert(sharedReceipt.runner?.runId && sharedReceipt.runner?.job && sharedReceipt.runner?.cpu,'shared artifact lacks runner provenance');
  if(calibrated){
   const manifest=await readFile(path.join(inputRoot,'benchmarks/calibration.json'),'utf8');
@@ -37,8 +40,9 @@ for(const [id,engine,lanes] of specs){
  if(pending){scans.push(placeholder);continue;}
  const dir=path.join(inputRoot,id);
  const rawPath=sameRunner?path.join(inputRoot,'.work/current',id,'results.json'):path.join(dir,'.work/current/results.json');
- const raw=await readFile(rawPath,'utf8').catch(e=>{if(id==='node'&&e.code==='ENOENT'&&sharedReceipt?.protocol!=='same-runner-calibrated-v2')return null;throw e;});
- if(raw===null){scans.push({...placeholder,note:'Node.js was not measured in this historical artifact. No Node.js values are inferred from Bun or other engines.'});continue;}
+ const raw=await readFile(rawPath,'utf8').catch(e=>{if(e.code==='ENOENT'&&((id==='node'&&!calibrated)||(id==='tsn'&&!sevenEngine)))return null;throw e;});
+ if(id==='tsn'&&raw!==null)assert(sevenEngine,'TSN results require a seven-engine receipt');
+ if(raw===null){scans.push({...placeholder,note:engine+' was not measured in this historical artifact. No values are inferred from other engines.'});continue;}
  // GitHub artifact extraction preserves the repository-relative paths.
  const receipt=sharedReceipt??JSON.parse(await readFile(path.join(dir,'benchmarks/generated/receipt.json'),'utf8'));
  assert.equal(receipt.commit,target.commit,`${id}: wrong emitter revision`);
@@ -48,6 +52,7 @@ for(const [id,engine,lanes] of specs){
  }
  commonReceipt??=receipt;
  const r=JSON.parse(raw);
+ if(id==='tsn')verifyTsnToolchain(r);
  if(sameRunner)for(const key of ['cpu','logical','os','arch'])assert.equal(r.hardware[key],receipt.runner[key],`${id}: runner hardware mismatch (${key})`);
  if(calibrated){
   assert.equal(r.settings.calibration?.mode,'calibrated',`${id}: uncalibrated samples cannot enter calibrated headline`);
@@ -83,7 +88,7 @@ for(const [id,engine,lanes] of specs){
  for(const lane of lanes){
   const q=r.pipelines[lane],samples=(r.raw||[]).filter(s=>s.pipeline===lane);
   const valid=q?.correctness?.same===true&&q.summary?.count===r.settings.runs&&samples.length===r.settings.runs&&samples.every(s=>s.measuredChecksumsMatch===true)&&workloadKeys.every(k=>Number.isFinite(q.summary.throughput?.[k]?.median)&&q.summary.throughput[k].median>0&&Number.isFinite(q.summary.throughput[k].p95));
-  const nativeRoute=id!=='perry'||q?.routing?.some(line=>/\b2 native\b.*\b0 JavaScript\b/i.test(line));
+  const nativeRoute=id==='tsn'?tsnNativeLane(q,lane,receipt):id!=='perry'||q?.routing?.some(line=>/\b2 native\b.*\b0 JavaScript\b/i.test(line));
   if(valid&&nativeRoute){
     const {throughput,compileMs,startupMs,readyMs,processWallMs,maxRSSKiB}=q.summary;
     pipelines[lane]={executableBytes:q.executableBytes??null,summary:{throughput,compileMs,startupMs,readyMs,processWallMs,maxRSSKiB},correct:true};

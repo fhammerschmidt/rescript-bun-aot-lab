@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'benchmarks/current-compiler.json'
+      - 'benchmarks/tsn/**'
 permissions:
   contents: read
 concurrency:
@@ -12,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   benchmark:
-    name: Six engines on one runner
+    name: Seven engines on one runner
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -33,7 +34,7 @@ jobs:
         shell: bash
         run: |
           status=0
-          for engine in bun node porffor hermes perry scriptc; do
+          for engine in bun node porffor hermes perry scriptc tsn; do
             echo "::group::$engine"
             if ! CURRENT_OUT="$PWD/.work/current/$engine" bash benchmarks/run-current.sh "$engine"; then
               status=1
@@ -61,6 +62,7 @@ jobs:
             .work/current/hermes/results.json
             .work/current/perry/results.json
             .work/current/scriptc/results.json
+            .work/current/tsn/results.json
           include-hidden-files: true
           retention-days: 14
           if-no-files-found: warn

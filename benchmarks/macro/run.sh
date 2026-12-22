@@ -25,7 +25,7 @@ node "$root/benchmarks/macro/record.mjs" "$root/benchmarks/macro/$name" "$target
 mkdir -p .work/current
 # Preserve explicit engine failures. A compiler's unsupported workload must
 # not invalidate output from the other engines.
-for engine in bun node porffor hermes perry scriptc; do
+for engine in bun node porffor hermes perry scriptc tsn; do
   echo "::group::$name / $engine"
   status=0
   CURRENT_OUT="$PWD/.work/current/$engine" bash benchmarks/run-current.sh "$engine" || status=$?

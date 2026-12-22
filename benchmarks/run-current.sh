@@ -26,5 +26,11 @@ case "$engine" in
     PERRY="$(bash benchmarks/perry/install.sh "$PWD/.toolchain/perry")" PERRY_OUT="$out" PERRY_LLVM_CLANG=/usr/bin/clang-18 node benchmarks/perry/run.mjs ;;
   scriptc)
     SCRIPTC="$(bash benchmarks/scriptc/install.sh "$PWD/.toolchain/scriptc")" SCRIPTC_OUT="$out" node benchmarks/scriptc/run.mjs ;;
+  tsn)
+    if [[ ! -x "${TSN_TIME:-/usr/bin/time}" ]] || ! command -v cc >/dev/null || ! command -v strip >/dev/null || ! command -v readelf >/dev/null; then
+      sudo apt-get update
+      sudo apt-get install -y build-essential binutils time
+    fi
+    TSN="$(bash benchmarks/tsn/install.sh "$PWD/.toolchain/tsn")" TSN_OUT="$out" node benchmarks/tsn/run.mjs ;;
   *) echo "Unknown engine: $engine" >&2; exit 1 ;;
 esac
