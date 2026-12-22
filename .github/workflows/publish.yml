@@ -1,7 +1,7 @@
 name: Publish benchmark atlas
 on:
   workflow_run:
-    workflows: ['Current compiler benchmarks', 'Raylib app responsiveness']
+    workflows: ['Current compiler benchmarks', 'Raylib app responsiveness', 'Independent AOT benchmarks']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -91,6 +91,37 @@ jobs:
             node docs/generate-render-data.mjs .work/render-publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN"
           else
             node docs/generate-render-data.mjs --pending "$RENDER_RUN"
+          fi
+      - name: Select latest successful macro run
+        id: macro
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/macro.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty') || run_id=""
+          if [ -n "$run_id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" | jq -e --arg repo "$GITHUB_REPOSITORY" '.head_branch == "main" and .head_repository.full_name == $repo and .conclusion == "success"'
+          fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - name: Download macro benchmark artifacts
+        id: macro_archive
+        if: steps.macro.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.macro.outputs.run_id }}
+          pattern: macro-*
+          path: .work/macro-publish
+          digest-mismatch: error
+      - name: Validate macro artifacts
+        env:
+          MACRO_RUN: ${{ steps.macro.outputs.run_id }}
+          MACRO_ARCHIVE_STATUS: ${{ steps.macro_archive.outcome }}
+        run: |
+          if [ "$MACRO_ARCHIVE_STATUS" = success ] && [ -n "$MACRO_RUN" ]; then
+            if ! node docs/generate-macro-data.mjs --publish .work/macro-publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$MACRO_RUN"; then
+              echo "::warning::Macro artifact did not match current source or compiler; awaiting new results"
+            fi
           fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

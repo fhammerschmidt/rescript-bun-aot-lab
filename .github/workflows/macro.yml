@@ -1,0 +1,47 @@
+name: Independent AOT benchmarks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/macro/**'
+      - 'benchmarks/current-compiler.json'
+      - '.github/workflows/macro.yml'
+permissions:
+  contents: read
+concurrency:
+  group: macro-benchmarks
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [crc32, pipeline]
+    name: ${{ matrix.workload }} — six engines on one runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      - name: Verify upstream reference, emit and benchmark
+        run: bash benchmarks/macro/run.sh ${{ matrix.workload }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: macro-${{ matrix.workload }}
+          path: |
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/receipt.json
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/emission.json
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/upstream-verification.json
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/js/Kernel.mjs
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/ts/Kernel.mts
+            .work/macro/${{ matrix.workload }}/benchmarks/generated/ts-erased/Kernel.mts
+            .work/macro/${{ matrix.workload }}/benchmarks/calibration.json
+            .work/macro/${{ matrix.workload }}/.work/current/*/results.json
+            .work/macro/${{ matrix.workload }}/.work/current/*/exit-code
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: warn

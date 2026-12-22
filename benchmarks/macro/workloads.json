@@ -1,0 +1,50 @@
+{
+  "pipeline": {
+    "n": 100000,
+    "warmups": 2,
+    "repetitions": 5,
+    "unit": "input records (five aggregation passes)",
+    "checks": [
+      [
+        1,
+        0
+      ],
+      [
+        100,
+        13
+      ],
+      [
+        1000,
+        42
+      ],
+      [
+        20000,
+        1023
+      ]
+    ]
+  },
+  "crc32": {
+    "n": 262144,
+    "warmups": 2,
+    "repetitions": 2,
+    "unit": "input bytes (40 passes each)",
+    "checks": [
+      [
+        1,
+        0
+      ],
+      [
+        100,
+        13
+      ],
+      [
+        1000,
+        42
+      ],
+      [
+        20000,
+        1023
+      ]
+    ]
+  }
+}

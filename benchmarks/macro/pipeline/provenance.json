@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/jlucaso1/js-compiled/blob/d81e82462098dca1b4a844b03914a972313485fb/benches/51-pipeline.ts",
+  "commit": "d81e82462098dca1b4a844b03914a972313485fb",
+  "blob": "0db86afd080105bb4d0cf22c349245b3fa66f496",
+  "license": "MIT (LICENSE.upstream)",
+  "baseline": "Upstream TypeScript adapted to export the parameterized kernel; JavaScript is annotation-stripped from that same source, not a separately authored implementation.",
+  "adaptation": "n controls record count; upstream's fixed seed 2024 becomes 2024+seed; all five aggregation passes retained. Raw result retained, reported checksum reduced modulo 1000000007.",
+  "rescript": "LCG uses float multiplication then int32 conversion to retain JavaScript Number rounding, values/aggregates use floats for full sums, Map key iterator copied with Array.from then sorted (upstream uses for-of plus push). Type aliases describe Map methods but preview emitter emits new Map() without generic arguments.",
+  "canonical": {
+    "n": 4000000,
+    "seed": 0,
+    "raw": 99180339350
+  },
+  "timed": {
+    "n": 100000,
+    "warmups": 2,
+    "repetitions": 5,
+    "note": "Pilot fastest median about 4.62 ms/invocation; five repetitions target ~23 ms per measured interval on that host."
+  }
+}
