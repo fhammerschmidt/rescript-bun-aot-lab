@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "compilerVersion": "0.6.0",
   "command": "coverage",
-  "entry": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/entry.mjs",
+  "entry": "<experiment>/full/rescript-ts-erased/entry.mjs",
   "success": false,
   "phase": "preflight",
   "groups": [
@@ -17,18 +17,18 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 2,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 34,
         "column": 21
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 34,
           "column": 21
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 183,
           "column": 12
         }
@@ -44,13 +44,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 34,
         "column": 32
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 34,
           "column": 32
         }
@@ -66,73 +66,73 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 13,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 38,
         "column": 25
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 38,
           "column": 25
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 48,
           "column": 26
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 61,
           "column": 25
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 100,
           "column": 26
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 141,
           "column": 21
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 149,
           "column": 34
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 162,
           "column": 22
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 166,
           "column": 28
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 182,
           "column": 26
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 196,
           "column": 24
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 257,
           "column": 25
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 265,
           "column": 29
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 288,
           "column": 20
         }
@@ -148,78 +148,78 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 14,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 38,
         "column": 36
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 38,
           "column": 36
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 48,
           "column": 37
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 61,
           "column": 36
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 100,
           "column": 37
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 110,
           "column": 40
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 141,
           "column": 32
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 162,
           "column": 33
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 166,
           "column": 39
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 182,
           "column": 37
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 196,
           "column": 35
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 257,
           "column": 36
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 265,
           "column": 40
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 272,
           "column": 40
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 288,
           "column": 31
         }
@@ -235,28 +235,28 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 4,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 71,
         "column": 27
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 71,
           "column": 27
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 90,
           "column": 33
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 212,
           "column": 25
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 241,
           "column": 24
         }
@@ -272,18 +272,18 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 2,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 90,
         "column": 22
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 90,
           "column": 22
         },
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 130,
           "column": 26
         }
@@ -299,13 +299,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 110,
         "column": 17
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 110,
           "column": 17
         }
@@ -321,13 +321,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 110,
         "column": 25
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 110,
           "column": 25
         }
@@ -343,13 +343,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 130,
         "column": 17
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 130,
           "column": 17
         }
@@ -365,13 +365,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 149,
         "column": 22
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 149,
           "column": 22
         }
@@ -387,13 +387,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 149,
         "column": 45
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 149,
           "column": 45
         }
@@ -409,13 +409,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 174,
         "column": 26
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 174,
           "column": 26
         }
@@ -431,13 +431,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 187,
         "column": 28
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 187,
           "column": 28
         }
@@ -453,13 +453,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 187,
         "column": 38
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 187,
           "column": 38
         }
@@ -475,13 +475,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+        "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
         "line": 272,
         "column": 27
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+          "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
           "line": 272,
           "column": 27
         }
@@ -494,7 +494,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 34,
       "column": 21,
       "endLine": 34,
@@ -510,7 +510,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 34,
       "column": 32,
       "endLine": 34,
@@ -526,7 +526,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 38,
       "column": 25,
       "endLine": 38,
@@ -542,7 +542,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 38,
       "column": 36,
       "endLine": 38,
@@ -558,7 +558,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 48,
       "column": 26,
       "endLine": 48,
@@ -574,7 +574,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 48,
       "column": 37,
       "endLine": 48,
@@ -590,7 +590,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 61,
       "column": 25,
       "endLine": 61,
@@ -606,7 +606,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 61,
       "column": 36,
       "endLine": 61,
@@ -622,7 +622,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 71,
       "column": 27,
       "endLine": 71,
@@ -638,7 +638,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 90,
       "column": 22,
       "endLine": 90,
@@ -654,7 +654,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 90,
       "column": 33,
       "endLine": 90,
@@ -670,7 +670,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 100,
       "column": 26,
       "endLine": 100,
@@ -686,7 +686,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 100,
       "column": 37,
       "endLine": 100,
@@ -702,7 +702,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 110,
       "column": 17,
       "endLine": 110,
@@ -718,7 +718,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 110,
       "column": 25,
       "endLine": 110,
@@ -734,7 +734,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 110,
       "column": 40,
       "endLine": 110,
@@ -750,7 +750,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 130,
       "column": 17,
       "endLine": 130,
@@ -766,7 +766,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 130,
       "column": 26,
       "endLine": 130,
@@ -782,7 +782,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 141,
       "column": 21,
       "endLine": 141,
@@ -798,7 +798,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 141,
       "column": 32,
       "endLine": 141,
@@ -814,7 +814,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 149,
       "column": 22,
       "endLine": 149,
@@ -830,7 +830,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 149,
       "column": 34,
       "endLine": 149,
@@ -846,7 +846,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 149,
       "column": 45,
       "endLine": 149,
@@ -862,7 +862,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 162,
       "column": 22,
       "endLine": 162,
@@ -878,7 +878,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 162,
       "column": 33,
       "endLine": 162,
@@ -894,7 +894,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 166,
       "column": 28,
       "endLine": 166,
@@ -910,7 +910,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 166,
       "column": 39,
       "endLine": 166,
@@ -926,7 +926,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 174,
       "column": 26,
       "endLine": 174,
@@ -942,7 +942,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 182,
       "column": 26,
       "endLine": 182,
@@ -958,7 +958,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 182,
       "column": 37,
       "endLine": 182,
@@ -974,7 +974,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 183,
       "column": 12,
       "endLine": 183,
@@ -990,7 +990,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 187,
       "column": 28,
       "endLine": 187,
@@ -1006,7 +1006,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 187,
       "column": 38,
       "endLine": 187,
@@ -1022,7 +1022,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 196,
       "column": 24,
       "endLine": 196,
@@ -1038,7 +1038,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 196,
       "column": 35,
       "endLine": 196,
@@ -1054,7 +1054,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 212,
       "column": 25,
       "endLine": 212,
@@ -1070,7 +1070,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 241,
       "column": 24,
       "endLine": 241,
@@ -1086,7 +1086,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 257,
       "column": 25,
       "endLine": 257,
@@ -1102,7 +1102,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 257,
       "column": 36,
       "endLine": 257,
@@ -1118,7 +1118,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 265,
       "column": 29,
       "endLine": 265,
@@ -1134,7 +1134,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 265,
       "column": 40,
       "endLine": 265,
@@ -1150,7 +1150,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 272,
       "column": 27,
       "endLine": 272,
@@ -1166,7 +1166,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 272,
       "column": 40,
       "endLine": 272,
@@ -1182,7 +1182,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 288,
       "column": 20,
       "endLine": 288,
@@ -1198,7 +1198,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts-erased/kernel.mts",
+      "file": "<experiment>/full/rescript-ts-erased/kernel.mts",
       "line": 288,
       "column": 31,
       "endLine": 288,

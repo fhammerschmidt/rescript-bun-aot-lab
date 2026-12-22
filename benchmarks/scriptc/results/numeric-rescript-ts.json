@@ -4,12 +4,12 @@
   "kernel": "export function mix(x: number, i: number): number {\n  return ((x * 33 | 0) + (i * 17 | 0) | 0) + 7 & 1023;\n}\n\nexport function numeric(n: number, seed: number): number {\n  let x: number = seed;\n  let f: number = 0;\n  for (let i = 0; i < n; ++i) {\n    x = mix(x, i);\n    f = f + x * 0.125;\n  }\n  return f;\n}\n\n",
   "coverage": {
     "status": 0,
-    "stdout": "{\n  \"schema\": \"scriptc-diagnostics\",\n  \"schemaVersion\": 1,\n  \"compilerVersion\": \"0.6.0\",\n  \"command\": \"coverage\",\n  \"entry\": \"/workspace/scratch/1791de3e6400/scriptc-pilot/numeric-final/rescript-ts/entry.mjs\",\n  \"success\": true,\n  \"phase\": \"complete\",\n  \"stats\": {\n    \"statementsTotal\": 30,\n    \"statementsStatic\": 30,\n    \"statementsDynamic\": 10,\n    \"statementsFailed\": 0,\n    \"functionsSkipped\": 0,\n    \"percentStatic\": 100\n  },\n  \"groups\": [],\n  \"diagnostics\": []\n}\n",
+    "stdout": "{\n  \"schema\": \"scriptc-diagnostics\",\n  \"schemaVersion\": 1,\n  \"compilerVersion\": \"0.6.0\",\n  \"command\": \"coverage\",\n  \"entry\": \"<experiment>/numeric-final/rescript-ts/entry.mjs\",\n  \"success\": true,\n  \"phase\": \"complete\",\n  \"stats\": {\n    \"statementsTotal\": 30,\n    \"statementsStatic\": 30,\n    \"statementsDynamic\": 10,\n    \"statementsFailed\": 0,\n    \"functionsSkipped\": 0,\n    \"percentStatic\": 100\n  },\n  \"groups\": [],\n  \"diagnostics\": []\n}\n",
     "stderr": ""
   },
   "build": {
     "status": 0,
-    "stdout": "/workspace/scratch/1791de3e6400/scriptc-pilot/numeric-final/rescript-ts/program\n",
+    "stdout": "<experiment>/numeric-final/rescript-ts/program\n",
     "stderr": ""
   },
   "elf": true,

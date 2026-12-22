@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "compilerVersion": "0.6.0",
   "command": "coverage",
-  "entry": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts/entry.mjs",
+  "entry": "<experiment>/full/rescript-ts/entry.mjs",
   "success": false,
   "phase": "preflight",
   "groups": [
@@ -17,13 +17,13 @@
       "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
       "count": 1,
       "primary": {
-        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts/kernel.mts",
+        "file": "<experiment>/full/rescript-ts/kernel.mts",
         "line": 183,
         "column": 12
       },
       "sites": [
         {
-          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts/kernel.mts",
+          "file": "<experiment>/full/rescript-ts/kernel.mts",
           "line": 183,
           "column": 12
         }
@@ -36,7 +36,7 @@
       "category": "invalid-source",
       "severity": "error",
       "scope": "preflight",
-      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-ts/kernel.mts",
+      "file": "<experiment>/full/rescript-ts/kernel.mts",
       "line": 183,
       "column": 12,
       "endLine": 183,

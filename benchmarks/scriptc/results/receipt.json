@@ -38,7 +38,7 @@
   },
   "pipelines": {
     "handwritten-ts": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/handwritten.ts",
+      "source": "<experiment>/benchmarks/handwritten.ts",
       "sourceSha256": "663248d0720eac89e4f97109f1b6cefe448004a5aded9e5a256994ea22b49d31",
       "mode": "native-aot",
       "compileTrialsMs": [
@@ -457,7 +457,7 @@
       "coverageFile": "handwritten-ts-coverage.json"
     },
     "rescript-js": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/generated/js/Kernel.mjs",
+      "source": "<experiment>/benchmarks/generated/js/Kernel.mjs",
       "sourceSha256": "9ca8f07a49657f5f7c4a922ed49887d1cf76d56c6682a658c3763dab81ae06e1",
       "mode": "native-aot",
       "compileTrialsMs": [
@@ -876,25 +876,25 @@
       "coverageFile": "rescript-js-coverage.json"
     },
     "rescript-ts": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/generated/ts/Kernel.mts",
+      "source": "<experiment>/benchmarks/generated/ts/Kernel.mts",
       "sourceSha256": "ec4ced3faaeef35aea51bfbeb52f53b45dce29f2c6718aa8807a674196c62f92",
       "mode": "native-aot",
       "compileTrialsMs": []
     },
     "rescript-ts-erased": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/generated/ts-erased/Kernel.mts",
+      "source": "<experiment>/benchmarks/generated/ts-erased/Kernel.mts",
       "sourceSha256": "52b1b99ee547d6ad4948489b4788c86739c0b7d4d91052a83e8ab26665736e27",
       "mode": "native-aot",
       "compileTrialsMs": []
     },
     "handwritten-ts-erased": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/.handwritten/handwritten-erased.ts",
+      "source": "<experiment>/benchmarks/.handwritten/handwritten-erased.ts",
       "sourceSha256": "f74bdfc05645fc7a55526be293d4b32d5e2b7ff43088e25649dd1bfba6389fc3",
       "mode": "native-aot",
       "compileTrialsMs": []
     },
     "handwritten-js": {
-      "source": "/workspace/scratch/1791de3e6400/scriptc-pilot/benchmarks/handwritten-js.mjs",
+      "source": "<experiment>/benchmarks/handwritten-js.mjs",
       "sourceSha256": "7a2c2515287711de167ed260f197544b80eddd84c89509f513902a2fb83af4b3",
       "mode": "native-aot",
       "compileTrialsMs": [
@@ -1322,7 +1322,7 @@
       "signal": null,
       "stdout": "",
       "stderr": "--optimization is only meaningful with --emit=exe",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o /workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts/program.ll failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o <experiment>/full/handwritten-ts/program.ll failed",
       "stderrNote": "CLI usage text omitted; full native build emitted entry.ll automatically. No impact on measurements."
     },
     {
@@ -1333,7 +1333,7 @@
       "signal": null,
       "stdout": "",
       "stderr": "--optimization is only meaningful with --emit=exe",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o /workspace/scratch/1791de3e6400/scriptc-pilot/full/rescript-js/program.ll failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o <experiment>/full/rescript-js/program.ll failed",
       "stderrNote": "CLI usage text omitted; full native build emitted entry.ll automatically. No impact on measurements."
     },
     {
@@ -1343,7 +1343,7 @@
       "status": 1,
       "signal": null,
       "stderr": "",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
       "stdoutFile": "rescript-ts-error-coverage.json"
     },
     {
@@ -1353,7 +1353,7 @@
       "status": 1,
       "signal": null,
       "stderr": "",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
       "stdoutFile": "rescript-ts-erased-error-coverage.json"
     },
     {
@@ -1363,7 +1363,7 @@
       "status": 1,
       "signal": null,
       "stderr": "",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc coverage entry.mjs --print=diagnostics --fail-on=node-islands failed",
       "stdoutFile": "handwritten-ts-erased-error-coverage.json"
     },
     {
@@ -1374,12 +1374,12 @@
       "signal": null,
       "stdout": "",
       "stderr": "--optimization is only meaningful with --emit=exe",
-      "error": "Error: /workspace/scratch/1791de3e6400/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o /workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-js/program.ll failed",
+      "error": "Error: <workspace>/scriptc-tools/bin/scriptc build entry.mjs --backend=llvm --optimization=release --emit=llvm -o <experiment>/full/handwritten-js/program.ll failed",
       "stderrNote": "CLI usage text omitted; full native build emitted entry.ll automatically. No impact on measurements."
     }
   ],
   "version": "0.6.0",
-  "linker": "/workspace/scratch/1791de3e6400/scriptc-pilot/gcc-linker",
+  "linker": "<experiment>/gcc-linker",
   "linkerVersion": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
   "node": "v24.24.0",
   "scriptcSha256": "3732a119f6e7a83a66b359dadd29739eac95929dbfeae3e8af94f6da044984f8"
