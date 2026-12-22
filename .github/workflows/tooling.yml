@@ -1,0 +1,57 @@
+name: Development tooling benchmarks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/tooling/**'
+      - '.github/workflows/tooling.yml'
+permissions:
+  contents: read
+concurrency:
+  group: development-tooling-benchmark
+  cancel-in-progress: true
+jobs:
+  bluesky:
+    name: Bluesky TypeScript baseline — one runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Pin upstream checkout
+        id: pin
+        run: |
+          echo "commit=$(node -p 'require("./benchmarks/tooling/pins.json").upstream.commit')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: bluesky-social/social-app
+          ref: ${{ steps.pin.outputs.commit }}
+          path: .work/bluesky
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: '12.16.1'
+          package_json_file: .work/bluesky/package.json
+      - name: Install original locked project
+        working-directory: .work/bluesky
+        run: |
+          test "$(pnpm --version)" = 12.16.1
+          pnpm install --frozen-lockfile
+          pnpm intl:compile
+      - name: Install pinned Bun
+        run: bash benchmarks/install-bun.sh "$PWD/.work/bun"
+      - name: Benchmark check, edit, emit and format
+        run: BUN="$PWD/.work/bun/package/bin/bun" node benchmarks/tooling/baseline.mjs .work/bluesky .work/tooling-results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: tooling-bluesky
+          path: .work/tooling-results/results.json
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: warn

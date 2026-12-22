@@ -1,0 +1,18 @@
+{
+  "upstream": {
+    "repository": "bluesky-social/social-app",
+    "commit": "9d1a840c3c3849df9652565e729e8bd530c65a02",
+    "files": 2356,
+    "implementations": 2353,
+    "sourceSha256": "9411275559f99b6e2d3d64185da51d7c5188daaaa78d1473bb4103b4a32bb2ac",
+    "lockSha256": "dca8dc68fbb0b986cc39ceda9c53f533b5e3ab4c1e3cfdd465422179a9a3d936"
+  },
+  "port": null,
+  "node": "24.24.0",
+  "pnpm": "12.16.1",
+  "bun": "1.5.0+9749a871a",
+  "typescript": "7.1.2",
+  "typescript6": "6.0.3",
+  "prettier": "3.9.6",
+  "samples": 3
+}

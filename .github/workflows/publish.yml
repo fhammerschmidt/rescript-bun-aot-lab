@@ -1,7 +1,7 @@
 name: Publish benchmark atlas
 on:
   workflow_run:
-    workflows: ['Current compiler benchmarks', 'Independent AOT benchmarks', 'JetStream benchmarks']
+    workflows: ['Current compiler benchmarks', 'Independent AOT benchmarks', 'JetStream benchmarks', 'Development tooling benchmarks']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -121,6 +121,37 @@ jobs:
           if [ "$JETSTREAM_ARCHIVE_STATUS" = success ] && [ -n "$JETSTREAM_RUN" ]; then
             if ! node docs/generate-macro-data.mjs --publish-jetstream .work/jetstream-publish "https://github.com/$GITHUB_REPOSITORY/actions/runs/$JETSTREAM_RUN"; then
               echo "::warning::JetStream artifact did not match current source or compiler; awaiting new results"
+            fi
+          fi
+      - name: Select latest successful development tooling run
+        id: tooling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tooling.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty') || run_id=""
+          if [ -n "$run_id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" | jq -e --arg repo "$GITHUB_REPOSITORY" '.head_branch == "main" and .head_repository.full_name == $repo and .conclusion == "success"'
+          fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - name: Download development tooling results
+        id: tooling_archive
+        if: steps.tooling.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.tooling.outputs.run_id }}
+          name: tooling-bluesky
+          path: .work/tooling-publish
+          digest-mismatch: error
+      - name: Verify development tooling results
+        env:
+          TOOLING_RUN: ${{ steps.tooling.outputs.run_id }}
+          TOOLING_ARCHIVE_STATUS: ${{ steps.tooling_archive.outcome }}
+        run: |
+          if [ "$TOOLING_ARCHIVE_STATUS" = success ] && [ -n "$TOOLING_RUN" ]; then
+            if ! node docs/generate-tooling-data.mjs .work/tooling-publish/results.json "https://github.com/$GITHUB_REPOSITORY/actions/runs/$TOOLING_RUN"; then
+              echo "::warning::Development tooling artifact did not match current pins"
             fi
           fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
