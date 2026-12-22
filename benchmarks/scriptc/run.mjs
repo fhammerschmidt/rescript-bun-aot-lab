@@ -40,7 +40,7 @@ for(const [name,path] of sources){try{
  row.correctness={actual,expected,same:isDeepStrictEqual(actual,expected)};
  if(!row.correctness.same)throw Error("checksum disagreement");
  valid.push({name,dir,exe,row,build});save();
- try{const ll=join(dir,"program.ll");cmd(scriptc,["build","entry.mjs",...result.compilerFlags,"--emit=llvm","-o",ll],dir);row.llvmBytes=statSync(ll).size;row.llvmSha256=sha(ll)}catch(e){failure(name,"llvm",e)}
+ try{const ll=join(dir,"entry.ll");if(!existsSync(ll))cmd(scriptc,["build","entry.mjs","--backend=llvm","--emit=llvm","-o",ll],dir);row.llvmBytes=statSync(ll).size;row.llvmSha256=sha(ll)}catch(e){failure(name,"llvm",e)}
  }catch(e){failure(name,"compile-or-correctness",e)}}
 for(let i=0;i<runs;i++){
  const seed=String(42+i%11),args=["bench",n,seed,warmups,reps],ref=reference(args);
@@ -64,3 +64,4 @@ for(const {name,row,build,exe} of valid){
 }
 save();console.log(JSON.stringify({pipelines:Object.fromEntries(Object.entries(result.pipelines).map(([k,v])=>[k,v.summary])),errors:result.errors.map(x=>({name:x.name,phase:x.phase,error:x.error}))},null,2));
 if(!Object.values(result.pipelines).some(x=>x.summary?.count===runs))process.exitCode=1;
+
