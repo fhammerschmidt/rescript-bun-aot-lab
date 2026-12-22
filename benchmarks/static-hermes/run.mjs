@@ -19,7 +19,7 @@ const checks=[[1,0],[100,13],[1000,42],[20000,1023]];
 const handwritten=join(root,"benchmarks/handwritten.ts");
 const reference=await import(pathToFileURL(handwritten));
 const expected=checks.map(([len,seed])=>names.map(name=>({name,checksum:reference[name](len,seed)})));
-const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",pipelines:{},errors:[],raw:[]};
+const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",pipelines:{},errors:[],raw:[]};
 function save(){writeFileSync(join(work,"results.json"),JSON.stringify(results,null,2)+"\n")}
 function cmd(command,args){const t=performance.now(),r=spawnSync(command,args,{encoding:"utf8",timeout:180000,maxBuffer:40*1024*1024});const result={wallMs:performance.now()-t,status:r.status,error:r.error?.message,stderr:r.stderr||"",stdout:r.stdout||""};if(r.error||r.status!==0)throw Object.assign(Error(command+" "+args.join(" ")+" failed"),{result});return result}
 results.compilerVersion=cmd(shermes,["-version"]).stdout.trim();
@@ -68,6 +68,7 @@ const stages=[
 if(process.env.SHERMES_TYPED==="1"){
  stages.push(
   {name:"rescript-ts-typed-aot",file:join(exact,"ts.mts"),flags:["-typed","-parse-ts"],strip:false,label:"actual emitted TypeScript in sound typed mode"},
+  {name:"rescript-ts-erased-static-builtins-aot",file:join(exact,"ts-erased.mts"),flags:["-fstatic-builtins"],strip:false,label:"same-body erased with typed default static builtins"},
   {name:"handwritten-ts-typed-aot",file:handwritten,flags:["-typed","-parse-ts"],strip:false,label:"handwritten TypeScript in sound typed mode"}
  );
 }
