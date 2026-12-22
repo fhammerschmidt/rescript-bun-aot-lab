@@ -1,3 +1,4 @@
+import {benchmarkSchedule,calibrationReceipt,rowsMatchSchedule,checksumStep} from "../calibration.mjs";
 import {spawn,spawnSync} from "node:child_process";
 import {readFileSync,writeFileSync,mkdirSync,statSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -13,13 +14,14 @@ const work=resolve(process.env.SHERMES_OUT||join(here,".work"));
 mkdirSync(work,{recursive:true});
 const shermes=resolve(process.env.SHERMES||join(root,".toolchain/static-hermes/build/bin/shermes"));
 const runs=Number(process.env.RUNS||15),n=Number(process.env.N||20000),warmups=Number(process.env.WARMUPS||3),repetitions=Number(process.env.REPS||8);
+const schedule=benchmarkSchedule({n,warmups,repetitions:repetitions}),calibration=calibrationReceipt();
 if(![runs,n,warmups,repetitions].every(Number.isSafeInteger)||runs<1||n<1||n>1e6||warmups<0||repetitions<1)throw Error("invalid configuration");
 const names=["numeric","records","variants","ast","tail","closures","states","options","collections","ui"];
 const checks=[[1,0],[100,13],[1000,42],[20000,1023]];
 const handwritten=join(root,"benchmarks/handwritten.ts");
 const reference=await import(pathToFileURL(handwritten));
 const expected=checks.map(([len,seed])=>names.map(name=>({name,checksum:reference[name](len,seed)})));
-const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:JSON.parse(readFileSync(join(root,"benchmarks/current-compiler.json"),"utf8")).commit,localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",pipelines:{},errors:[],raw:[]};
+const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,warmups,repetitions,schedule,calibration,seedPolicy:"Date.now() & 1023; may differ across lanes"},upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:JSON.parse(readFileSync(join(root,"benchmarks/current-compiler.json"),"utf8")).commit,localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",pipelines:{},errors:[],raw:[]};
 function save(){writeFileSync(join(work,"results.json"),JSON.stringify(results,null,2)+"\n")}
 function cmd(command,args){const t=performance.now(),r=spawnSync(command,args,{encoding:"utf8",timeout:180000,maxBuffer:40*1024*1024});const result={wallMs:performance.now()-t,status:r.status,error:r.error?.message,stderr:r.stderr||"",stdout:r.stdout||""};if(r.error||r.status!==0)throw Object.assign(Error(command+" "+args.join(" ")+" failed"),{result});return result}
 results.compilerVersion=cmd(shermes,["-version"]).stdout.trim();
@@ -38,6 +40,7 @@ const driver='\n' +
  'const hermesBenchNames = '+JSON.stringify(names)+';\n'+
  'const hermesBenchN = '+n+'; const hermesBenchWarmups = '+warmups+'; const hermesBenchRepetitions = '+repetitions+';\n'+
  'const hermesBenchChecks = '+JSON.stringify(checks)+';\n'+
+ 'const hermesBenchSchedule = '+JSON.stringify(schedule)+';\n'+
  `print("HERMES_BENCH_READY");
 const hermesBenchClock=typeof performance!=="undefined"&&typeof performance.now==="function"?()=>performance.now():()=>Date.now();
 const hermesBenchClockKind=typeof performance!=="undefined"&&typeof performance.now==="function"?"performance.now":"Date.now";
@@ -51,11 +54,12 @@ for(const pair of hermesBenchChecks){
 const hermesBenchRows=[];
 for(const name of hermesBenchNames){
  const fn=hermesBenchKernels[name],expected=fn(hermesBenchN,hermesBenchSeed);
- for(let i=0;i<hermesBenchWarmups;i++)fn(hermesBenchN,hermesBenchSeed);
+ const actualWarmups=hermesBenchSchedule[name].warmups,actualRepetitions=hermesBenchSchedule[name].repetitions;
+ for(let i=0;i<actualWarmups;i++)fn(hermesBenchN,hermesBenchSeed);
  const t=hermesBenchClock();let checksum=0;
- for(let i=0;i<hermesBenchRepetitions;i++)checksum+=fn(hermesBenchN,(hermesBenchSeed+i)&1023);
+ for(let i=0;i<actualRepetitions;i++)checksum=(checksum+fn(hermesBenchN,(hermesBenchSeed+i)&1023))%1000000007;
  const elapsedMs=hermesBenchClock()-t;
- hermesBenchRows.push({name,checksum,expected,elapsedMs,throughputUnitsPerSec:elapsedMs>0?hermesBenchN*hermesBenchRepetitions*1000/elapsedMs:null});
+ hermesBenchRows.push({name,checksum,expected,elapsedMs,warmups:actualWarmups,repetitions:actualRepetitions,throughputUnitsPerSec:elapsedMs>0?hermesBenchN*actualRepetitions/elapsedMs*1000:null});
 }
 print(JSON.stringify({n:hermesBenchN,seed:hermesBenchSeed,warmups:hermesBenchWarmups,repetitions:hermesBenchRepetitions,clock:hermesBenchClockKind,correctness:hermesBenchCorrectness,rows:hermesBenchRows}));
 `;
@@ -140,8 +144,8 @@ for(let i=0;i<runs;i++){
  for(const s of eligible.map((_,j)=>eligible[(i+j)%eligible.length])){
   try{
    const data=await runNative(s.exe,join(s.dir,"rss-"+i+".txt"));
-   const measured=names.map(name=>{let checksum=0;for(let j=0;j<repetitions;j++)checksum+=reference[name](n,(data.seed+j)&1023);return checksum});
-   const valid=JSON.stringify(data.correctness)===JSON.stringify(expected)&&JSON.stringify(data.rows.map(x=>x.checksum))===JSON.stringify(measured);
+   const measured=names.map(name=>{let checksum=0;for(let j=0;j<schedule[name].repetitions;j++)checksum=checksumStep(checksum,reference[name](n,(data.seed+j)&1023));return checksum});
+   const valid=rowsMatchSchedule(data.rows,schedule)&&data.rows.every(x=>Number.isFinite(x.elapsedMs)&&x.elapsedMs>0&&Number.isFinite(x.throughputUnitsPerSec))&&JSON.stringify(data.correctness)===JSON.stringify(expected)&&JSON.stringify(data.rows.map(x=>x.checksum))===JSON.stringify(measured);
    results.raw.push({pipeline:s.stage.name,run:i,measuredChecksumsMatch:valid,...data});
    if(!valid)results.errors.push({name:s.stage.name,run:i,error:"measured checksum mismatch"});
   }catch(e){results.errors.push({name:s.stage.name,run:i,error:String(e),...e.result})}

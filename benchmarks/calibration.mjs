@@ -18,8 +18,8 @@ export function benchmarkSchedule({n,warmups,repetitions}){
 export function calibrationReceipt(){
  return isCalibrated()?{mode:"calibrated",sourceRun:manifest.sourceRun,targetMs:manifest.targetMs}:{mode:"fixed",sourceRun:null,targetMs:null};
 }
-export function rowsMatchSchedule(rows,schedule){
- return Array.isArray(rows)&&rows.every(r=>schedule[r.name]&&r.warmups===schedule[r.name].warmups&&r.repetitions===schedule[r.name].repetitions);
+export function rowsMatchSchedule(rows,schedule,selected=workloadNames){
+ return Array.isArray(rows)&&rows.length===selected.length&&rows.every((r,i)=>r.name===selected[i]&&schedule[r.name]&&r.warmups===schedule[r.name].warmups&&r.repetitions===schedule[r.name].repetitions);
 }
 export function checksumStep(acc,next){return (acc+next)%checksumModulus;}
 // Keep native AOT driver's source simple: replace the standalone runtime-JSON

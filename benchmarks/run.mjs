@@ -1,3 +1,4 @@
+import {benchmarkSchedule,calibrationReceipt,rowsMatchSchedule,bindDriverSchedule} from "./calibration.mjs";
 import {spawnSync} from "node:child_process";
 import {mkdirSync,writeFileSync,readFileSync,statSync,existsSync,unlinkSync} from "node:fs";
 import {resolve,dirname,join} from "node:path";
@@ -5,8 +6,9 @@ import {fileURLToPath} from "node:url";
 import {cpus,platform,arch,totalmem,release} from "node:os";
 const here=dirname(fileURLToPath(import.meta.url)),bun=process.env.BUN||"bun";
 const runs=Number(process.env.RUNS||15),n=process.env.N||"20000",repetitions=process.env.REPS||"8",warmups=process.env.WARMUPS||"3";
+const schedule=benchmarkSchedule({n,warmups,repetitions:repetitions}),calibration=calibrationReceipt();
 const output=resolve(process.env.BENCH_OUT||join(here,".work"));mkdirSync(output,{recursive:true});
-const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,repetitions,warmups},pipelines:{},errors:[],raw:[]};
+const results={date:new Date().toISOString(),hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch(),memoryBytes:totalmem()},settings:{runs,n,repetitions,warmups,schedule,calibration},pipelines:{},errors:[],raw:[]};
 function cmd(command,args){const t=performance.now(),r=spawnSync(command,args,{encoding:"utf8",timeout:180000,maxBuffer:40*1024*1024});const result={wallMs:performance.now()-t,stdout:r.stdout||"",stderr:r.stderr||"",status:r.status,error:r.error?.message};if(r.error||r.status!==0)throw Object.assign(Error(command+" "+args.join(" ")+" failed"),{result});return result}
 results.bun=cmd(bun,["--revision"]).stdout.trim();
 const stages=[];
@@ -14,7 +16,7 @@ function prepare(name,source,mode,extraFlags=[]){
  if(process.env.BENCHMARK_CURRENT==="1" && !["handwritten-ts-aot","rescript-js-aot","rescript-ts-aot","rescript-js-jit","handwritten-ts-jit","rescript-ts-erased-aot","handwritten-js-aot"].includes(name))return;
  if(!existsSync(source)){results.errors.push({name,error:"missing input "+source});return}
  const dir=join(output,name);mkdirSync(dir,{recursive:true});const kernel=resolve(source),entry=join(dir,"entry.mjs");
- writeFileSync(entry,readFileSync(join(here,"driver.mjs"),"utf8").replace('"./kernel.mjs"',JSON.stringify(kernel)));
+ writeFileSync(entry,bindDriverSchedule(readFileSync(join(here,"driver.mjs"),"utf8"),schedule).replace('"./kernel.mjs"',JSON.stringify(kernel)));
  let command=bun,args=["run",entry];
  const row={mode,extraFlags,kernel:kernel.replace(here,"."),entry:entry.replace(here,".")};
  if(mode==="aot"){try{const executable=join(dir,"program"),build=cmd(bun,["compile",entry,"--outfile",executable,"--explain=json",...extraFlags]);row.compileTrialsMs=[build.wallMs];row.executableBytes=statSync(executable).size;row.explain=build.stdout.split("\n").flatMap(l=>{try{const a=JSON.parse(l);return a.accesses?[a]:[]}catch{return []}})[0];writeFileSync(join(dir,"compile.stdout"),build.stdout);writeFileSync(join(dir,"compile.stderr"),build.stderr);command=executable;args=[]}catch(e){results.errors.push({name,...e.result,error:String(e)});return}}
@@ -49,7 +51,7 @@ save();
 for(let i=0;i<runs;i++){
  for(const stage of valid.map((_,j)=>valid[(i+j)%valid.length])){try{const startup=invoke(stage,["startup"]),work=invoke(stage,["bench",n,String(42+i%11),warmups,repetitions]),data=JSON.parse(work.stdout);results.raw.push({pipeline:stage.name,run:i,startupMs:startup.wallMs,processWallMs:work.wallMs,...data})}catch(e){results.errors.push({name:stage.name,...e.result,error:String(e)})}}
  const rows=results.raw.filter(x=>x.run===i),ref=rows.find(x=>x.pipeline==="handwritten-ts-jit");
- if(ref)for(const r of rows){r.measuredChecksumsMatch=JSON.stringify(r.rows.map(x=>x.checksum))===JSON.stringify(ref.rows.map(x=>x.checksum));if(!r.measuredChecksumsMatch)results.errors.push({name:r.pipeline,error:"measured checksum mismatch",run:i})}
+ if(ref)for(const r of rows){r.measuredChecksumsMatch=rowsMatchSchedule(r.rows,schedule)&&r.rows.every(x=>Number.isFinite(x.elapsedMs)&&x.elapsedMs>0&&Number.isFinite(x.throughputUnitsPerSec))&&JSON.stringify(r.rows.map(x=>[x.name,x.checksum]))===JSON.stringify(ref.rows.map(x=>[x.name,x.checksum]));if(!r.measuredChecksumsMatch)results.errors.push({name:r.pipeline,error:"measured checksum mismatch",run:i})}
  save();
 }
 function stats(v){if(!v.length)return null;const xs=v.slice().sort((a,b)=>a-b);return {median:xs.length%2?xs[(xs.length-1)/2]:(xs[xs.length/2-1]+xs[xs.length/2])/2,p95:xs[Math.ceil(xs.length*.95)-1]}}
