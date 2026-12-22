@@ -1,0 +1,71 @@
+00000000000014a0 00000000000010ad t _0_global
+0000000000004da0 d _DYNAMIC
+0000000000004fe8 d _GLOBAL_OFFSET_TABLE_
+0000000000003000 0000000000000004 R _IO_stdin_used
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+0000000000003294 r __FRAME_END__
+0000000000003138 r __GNU_EH_FRAME_HDR
+0000000000005148 D __TMC_END__
+000000000000037c 0000000000000020 r __abi_tag
+0000000000005144 B __bss_start
+                 w __cxa_finalize@GLIBC_2.2.5
+00000000000050f0 D __data_start
+00000000000012b0 t __do_global_dtors_aux
+0000000000004d98 d __do_global_dtors_aux_fini_array_entry
+00000000000050f8 D __dso_handle
+0000000000004d90 d __frame_dummy_init_array_entry
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+0000000000005144 D _edata
+0000000000005150 B _end
+0000000000002628 T _fini
+0000000000001000 T _init
+                 U _sh_check_native_stack_overflow
+                 U _sh_done
+                 U _sh_init
+                 U _sh_initialize_units
+                 U _sh_ljs_bit_and_rjs
+                 U _sh_ljs_call
+                 U _sh_ljs_call_builtin
+                 U _sh_ljs_define_own_in_dense_array
+                 U _sh_ljs_get_by_id_rjs
+                 U _sh_ljs_get_by_index_rjs
+                 U _sh_ljs_get_by_val_with_receiver_rjs
+                 U _sh_ljs_less_rjs
+                 U _sh_ljs_mul_rjs
+                 U _sh_ljs_new_array
+                 U _sh_ljs_new_array_with_buffer
+                 U _sh_ljs_new_object_with_buffer
+                 U _sh_ljs_sub_rjs
+                 U _sh_ljs_try_get_by_id_rjs
+                 U _sh_model_s22_p8_rel
+                 U _sh_prstore_direct
+                 U _sh_prstore_direct_object
+                 U _sh_throw_register_stack_overflow
+                 U _sh_to_int32_double_slow_path
+0000000000001210 0000000000000026 T _start
+                 U calloc@GLIBC_2.2.5
+0000000000005144 0000000000000001 b completed.0
+00000000000050f0 W data_start
+0000000000001240 t deregister_tm_clones
+00000000000012f0 t frame_dummy
+                 U free_console_context
+                 U init_console_bindings
+0000000000002550 00000000000000d7 T main
+                 U memcpy@GLIBC_2.14
+0000000000001270 t register_tm_clones
+                 U release_console_bindings
+                 U run_event_loop
+0000000000003040 0000000000000034 r s_ascii_pool
+0000000000005138 000000000000000c d s_function_info_table
+0000000000005110 0000000000000025 d s_literal_val_buffer
+0000000000005100 0000000000000009 d s_obj_key_buffer
+0000000000003110 0000000000000010 r s_obj_shape_table
+000000000000514c 0000000000000001 b s_regexp_storage
+0000000000003120 r s_regexp_table
+0000000000003120 000000000000000c r s_source_locations
+0000000000003080 0000000000000084 r s_strings
+0000000000003074 r s_u16_pool
+0000000000001300 000000000000019d T sh_export_this_unit
+0000000000005148 0000000000000004 b unit_index

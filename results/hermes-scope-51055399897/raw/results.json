@@ -1,0 +1,1284 @@
+{
+  "upstream": "d741d1a662e05318f610a23829ffffa97a700b6f",
+  "inputCompiler": "d5158ff0ac33987b4d141c6ce06372b7b5807de8",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "logical": 4,
+    "os": "linux",
+    "kernel": "7.0.0-1018-aws",
+    "arch": "x64"
+  },
+  "settings": {
+    "runs": 15,
+    "n": 1000000,
+    "warmups": 3,
+    "reps": 8,
+    "checks": [
+      [
+        1,
+        0
+      ],
+      [
+        100,
+        13
+      ],
+      [
+        1000,
+        42
+      ],
+      [
+        20000,
+        1023
+      ]
+    ],
+    "scopeControl": true
+  },
+  "localPreludePatch": true,
+  "kernels": {
+    "numeric": {
+      "typed-wrapped": {
+        "flags": [
+          "-typed",
+          "-parse-ts",
+          "-fstatic-builtins"
+        ],
+        "compile": {
+          "status": 0,
+          "stdout": "",
+          "stderr": "benchmarks/static-hermes/.typed-probe/numeric/typed-wrapped/entry.ts:17:14: warning: ft: empty array with no context, assuming 'any' array\n  var seen = [];\n             ^~\n",
+          "ms": 178.171144
+        },
+        "samples": [
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 15,
+            "sum": 511502368,
+            "ms": 112,
+            "wallMs": 161.0282360000001,
+            "rssKiB": 8556,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 606,
+            "sum": 511501024,
+            "ms": 112,
+            "wallMs": 160.3921949999999,
+            "rssKiB": 8484,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 303,
+            "sum": 511505824,
+            "ms": 112,
+            "wallMs": 161.45580699999982,
+            "rssKiB": 8560,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 1023,
+            "sum": 511504544,
+            "ms": 112,
+            "wallMs": 159.80510200000026,
+            "rssKiB": 8456,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 703,
+            "sum": 511498528,
+            "ms": 112,
+            "wallMs": 159.21628099999998,
+            "rssKiB": 8500,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 384,
+            "sum": 511498592,
+            "ms": 112,
+            "wallMs": 160.93010499999946,
+            "rssKiB": 8516,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 975,
+            "sum": 511499552,
+            "ms": 112,
+            "wallMs": 160.47080800000003,
+            "rssKiB": 8520,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 671,
+            "sum": 511498784,
+            "ms": 112,
+            "wallMs": 160.4060410000002,
+            "rssKiB": 8520,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 368,
+            "sum": 511503200,
+            "ms": 112,
+            "wallMs": 160.67735300000095,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 52,
+            "sum": 511506528,
+            "ms": 112,
+            "wallMs": 160.8323049999999,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 761,
+            "sum": 511501344,
+            "ms": 112,
+            "wallMs": 160.49699300000066,
+            "rssKiB": 8520,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 329,
+            "sum": 511501728,
+            "ms": 112,
+            "wallMs": 160.41957999999977,
+            "rssKiB": 8496,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 27,
+            "sum": 511503904,
+            "ms": 112,
+            "wallMs": 160.80282500000067,
+            "rssKiB": 8432,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 749,
+            "sum": 511493536,
+            "ms": 112,
+            "wallMs": 160.27579100000003,
+            "rssKiB": 8572,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 435,
+            "sum": 511494304,
+            "ms": 112,
+            "wallMs": 160.75140199999987,
+            "rssKiB": 8428,
+            "correct": true
+          }
+        ],
+        "bytes": 26792,
+        "codegenStatus": 0,
+        "summary": {
+          "valid": 15,
+          "throughput": {
+            "count": 15,
+            "median": 71428571.42857143,
+            "p95": 71428571.42857143
+          },
+          "wallMs": {
+            "count": 15,
+            "median": 160.49699300000066,
+            "p95": 161.45580699999982
+          },
+          "rssKiB": {
+            "count": 15,
+            "median": 8512,
+            "p95": 8572
+          }
+        }
+      },
+      "erased-wrapped": {
+        "flags": [
+          "-fstatic-builtins"
+        ],
+        "compile": {
+          "status": 0,
+          "stdout": "",
+          "stderr": "",
+          "ms": 147.67231800000002
+        },
+        "samples": [
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 190,
+            "sum": 511499488,
+            "ms": 112,
+            "wallMs": 159.72311999999988,
+            "rssKiB": 8468,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 910,
+            "sum": 511493728,
+            "ms": 112,
+            "wallMs": 159.67632200000025,
+            "rssKiB": 8556,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 478,
+            "sum": 511498336,
+            "ms": 112,
+            "wallMs": 159.98409400000037,
+            "rssKiB": 8440,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 172,
+            "sum": 511500896,
+            "ms": 112,
+            "wallMs": 158.96424399999978,
+            "rssKiB": 8448,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 876,
+            "sum": 511490144,
+            "ms": 112,
+            "wallMs": 159.02063799999996,
+            "rssKiB": 8440,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 559,
+            "sum": 511500448,
+            "ms": 112,
+            "wallMs": 160.04021000000012,
+            "rssKiB": 8492,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 255,
+            "sum": 511498400,
+            "ms": 112,
+            "wallMs": 160.89313800000036,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 846,
+            "sum": 511490656,
+            "ms": 112,
+            "wallMs": 159.94836899999973,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 542,
+            "sum": 511498720,
+            "ms": 112,
+            "wallMs": 160.00570000000153,
+            "rssKiB": 8508,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 227,
+            "sum": 511496736,
+            "ms": 113,
+            "wallMs": 160.20275100000072,
+            "rssKiB": 8496,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 935,
+            "sum": 511496480,
+            "ms": 112,
+            "wallMs": 160.15506800000003,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 631,
+            "sum": 511496736,
+            "ms": 112,
+            "wallMs": 160.4166580000001,
+            "rssKiB": 8436,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 202,
+            "sum": 511498464,
+            "ms": 112,
+            "wallMs": 161.23216500000126,
+            "rssKiB": 8492,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 923,
+            "sum": 511498912,
+            "ms": 112,
+            "wallMs": 159.9979400000011,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 609,
+            "sum": 511501344,
+            "ms": 112,
+            "wallMs": 160.55298200000107,
+            "rssKiB": 8428,
+            "correct": true
+          }
+        ],
+        "bytes": 22224,
+        "codegenStatus": 0,
+        "summary": {
+          "valid": 15,
+          "throughput": {
+            "count": 15,
+            "median": 71428571.42857143,
+            "p95": 71428571.42857143
+          },
+          "wallMs": {
+            "count": 15,
+            "median": 160.00570000000153,
+            "p95": 161.23216500000126
+          },
+          "rssKiB": {
+            "count": 15,
+            "median": 8492,
+            "p95": 8568
+          }
+        }
+      },
+      "typed-script-wrapped": {
+        "flags": [
+          "-typed",
+          "-parse-ts",
+          "-fstatic-builtins",
+          "-script"
+        ],
+        "compile": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:16: error: ft: Array type requires TypedLib\n  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];\n               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:17: error: ft: Array type requires TypedLib\n  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];\n                ^~~~~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:23: error: ft: Array type requires TypedLib\n  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];\n                      ^~~~~~~~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:32: error: ft: Array type requires TypedLib\n  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];\n                               ^~~~~~~~~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:42: error: ft: Array type requires TypedLib\n  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];\n                                         ^~~~~~~~~~~~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:17:14: warning: ft: empty array with no context, assuming 'any' array\n  var seen = [];\n             ^~\nbenchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:17:14: error: ft: Array type requires TypedLib\n  var seen = [];\n             ^~\nEmitted 6 errors. exiting.\n",
+          "ms": 2.4533549999999877
+        },
+        "samples": [],
+        "summary": {
+          "valid": 0,
+          "throughput": null,
+          "wallMs": null,
+          "rssKiB": null
+        }
+      },
+      "erased-script-wrapped": {
+        "flags": [
+          "-fstatic-builtins",
+          "-script"
+        ],
+        "compile": {
+          "status": 0,
+          "stdout": "",
+          "stderr": "",
+          "ms": 138.39827300000002
+        },
+        "samples": [
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 363,
+            "sum": 511504928,
+            "ms": 112,
+            "wallMs": 159.66118499999993,
+            "rssKiB": 8428,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 59,
+            "sum": 511503520,
+            "ms": 112,
+            "wallMs": 160.168584,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 780,
+            "sum": 511494112,
+            "ms": 112,
+            "wallMs": 160.28891599999997,
+            "rssKiB": 8488,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 345,
+            "sum": 511498400,
+            "ms": 112,
+            "wallMs": 159.22074799999973,
+            "rssKiB": 8436,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 26,
+            "sum": 511503200,
+            "ms": 111,
+            "wallMs": 159.63256899999942,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 733,
+            "sum": 511497888,
+            "ms": 112,
+            "wallMs": 159.77992199999971,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 430,
+            "sum": 511504480,
+            "ms": 112,
+            "wallMs": 160.23249300000043,
+            "rssKiB": 8508,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 125,
+            "sum": 511504032,
+            "ms": 112,
+            "wallMs": 159.86673900000005,
+            "rssKiB": 8484,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 716,
+            "sum": 511498080,
+            "ms": 112,
+            "wallMs": 159.98973900000055,
+            "rssKiB": 8456,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 401,
+            "sum": 511501600,
+            "ms": 112,
+            "wallMs": 160.0295500000011,
+            "rssKiB": 8488,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 85,
+            "sum": 511506720,
+            "ms": 112,
+            "wallMs": 160.0898670000006,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 806,
+            "sum": 511505504,
+            "ms": 112,
+            "wallMs": 160.28311799999938,
+            "rssKiB": 8528,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 504,
+            "sum": 511495008,
+            "ms": 112,
+            "wallMs": 160.27158099999906,
+            "rssKiB": 8424,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 73,
+            "sum": 511494176,
+            "ms": 112,
+            "wallMs": 160.65374500000144,
+            "rssKiB": 8388,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 783,
+            "sum": 511490592,
+            "ms": 112,
+            "wallMs": 160.1406139999999,
+            "rssKiB": 8428,
+            "correct": true
+          }
+        ],
+        "bytes": 22224,
+        "codegenStatus": 0,
+        "summary": {
+          "valid": 15,
+          "throughput": {
+            "count": 15,
+            "median": 71428571.42857143,
+            "p95": 72072072.07207207
+          },
+          "wallMs": {
+            "count": 15,
+            "median": 160.0898670000006,
+            "p95": 160.65374500000144
+          },
+          "rssKiB": {
+            "count": 15,
+            "median": 8488,
+            "p95": 8568
+          }
+        }
+      },
+      "typed-wrapped-noinline": {
+        "flags": [
+          "-typed",
+          "-parse-ts",
+          "-fstatic-builtins",
+          "-fno-inline"
+        ],
+        "compile": {
+          "status": 0,
+          "stdout": "",
+          "stderr": "benchmarks/static-hermes/.typed-probe/numeric/typed-wrapped-noinline/entry.ts:17:14: warning: ft: empty array with no context, assuming 'any' array\n  var seen = [];\n             ^~\n",
+          "ms": 188.0520889999999
+        },
+        "samples": [
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 538,
+            "sum": 511497696,
+            "ms": 120,
+            "wallMs": 170.95635599999991,
+            "rssKiB": 8560,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 234,
+            "sum": 511499744,
+            "ms": 119,
+            "wallMs": 171.19306700000016,
+            "rssKiB": 8444,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 954,
+            "sum": 511498848,
+            "ms": 120,
+            "wallMs": 171.2501140000004,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 652,
+            "sum": 511501792,
+            "ms": 120,
+            "wallMs": 171.19943600000033,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 199,
+            "sum": 511495072,
+            "ms": 119,
+            "wallMs": 171.14499699999942,
+            "rssKiB": 8456,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 907,
+            "sum": 511491488,
+            "ms": 120,
+            "wallMs": 171.33263999999963,
+            "rssKiB": 8488,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 604,
+            "sum": 511501152,
+            "ms": 120,
+            "wallMs": 171.04235900000003,
+            "rssKiB": 8452,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 299,
+            "sum": 511503264,
+            "ms": 120,
+            "wallMs": 171.96797999999944,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 1019,
+            "sum": 511501216,
+            "ms": 120,
+            "wallMs": 171.2388200000005,
+            "rssKiB": 8524,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 575,
+            "sum": 511499168,
+            "ms": 120,
+            "wallMs": 171.32271299999957,
+            "rssKiB": 8496,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 259,
+            "sum": 511496352,
+            "ms": 120,
+            "wallMs": 171.6730179999995,
+            "rssKiB": 8496,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 980,
+            "sum": 511506016,
+            "ms": 120,
+            "wallMs": 171.3620469999987,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 678,
+            "sum": 511505632,
+            "ms": 120,
+            "wallMs": 171.4701559999994,
+            "rssKiB": 8516,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 377,
+            "sum": 511498272,
+            "ms": 120,
+            "wallMs": 171.4535730000007,
+            "rssKiB": 8440,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 958,
+            "sum": 511501920,
+            "ms": 120,
+            "wallMs": 171.1450339999992,
+            "rssKiB": 8516,
+            "correct": true
+          }
+        ],
+        "bytes": 31424,
+        "codegenStatus": 0,
+        "summary": {
+          "valid": 15,
+          "throughput": {
+            "count": 15,
+            "median": 66666666.666666664,
+            "p95": 67226890.75630252
+          },
+          "wallMs": {
+            "count": 15,
+            "median": 171.2501140000004,
+            "p95": 171.96797999999944
+          },
+          "rssKiB": {
+            "count": 15,
+            "median": 8504,
+            "p95": 8560
+          }
+        }
+      },
+      "erased-wrapped-noinline": {
+        "flags": [
+          "-fstatic-builtins",
+          "-fno-inline"
+        ],
+        "compile": {
+          "status": 0,
+          "stdout": "",
+          "stderr": "",
+          "ms": 147.47157000000004
+        },
+        "samples": [
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 723,
+            "sum": 511493664,
+            "ms": 121,
+            "wallMs": 173.25267800000006,
+            "rssKiB": 8516,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 419,
+            "sum": 511497760,
+            "ms": 121,
+            "wallMs": 172.64971500000001,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 115,
+            "sum": 511507104,
+            "ms": 121,
+            "wallMs": 173.0925689999999,
+            "rssKiB": 8552,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 837,
+            "sum": 511504800,
+            "ms": 121,
+            "wallMs": 172.11390700000038,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 518,
+            "sum": 511503072,
+            "ms": 121,
+            "wallMs": 171.34731399999964,
+            "rssKiB": 8500,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 68,
+            "sum": 511496928,
+            "ms": 120,
+            "wallMs": 172.64231399999971,
+            "rssKiB": 8492,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 789,
+            "sum": 511501216,
+            "ms": 121,
+            "wallMs": 172.0245360000008,
+            "rssKiB": 8448,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 485,
+            "sum": 511500576,
+            "ms": 121,
+            "wallMs": 172.56357800000023,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 181,
+            "sum": 511504416,
+            "ms": 121,
+            "wallMs": 172.9245379999993,
+            "rssKiB": 8568,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 890,
+            "sum": 511499360,
+            "ms": 121,
+            "wallMs": 172.69753599999967,
+            "rssKiB": 8428,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 445,
+            "sum": 511498400,
+            "ms": 121,
+            "wallMs": 172.60367100000076,
+            "rssKiB": 8556,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 141,
+            "sum": 511502368,
+            "ms": 122,
+            "wallMs": 174.3604209999994,
+            "rssKiB": 8512,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 863,
+            "sum": 511498656,
+            "ms": 121,
+            "wallMs": 173.62515800000074,
+            "rssKiB": 8496,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 562,
+            "sum": 511491680,
+            "ms": 121,
+            "wallMs": 172.91655399999945,
+            "rssKiB": 8504,
+            "correct": true
+          },
+          {
+            "seen": [
+              0.875,
+              6604.5,
+              63108,
+              1279540
+            ],
+            "seed": 248,
+            "sum": 511500000,
+            "ms": 122,
+            "wallMs": 173.08186699999897,
+            "rssKiB": 8504,
+            "correct": true
+          }
+        ],
+        "bytes": 22528,
+        "codegenStatus": 0,
+        "summary": {
+          "valid": 15,
+          "throughput": {
+            "count": 15,
+            "median": 66115702.47933884,
+            "p95": 66666666.666666664
+          },
+          "wallMs": {
+            "count": 15,
+            "median": 172.69753599999967,
+            "p95": 174.3604209999994
+          },
+          "rssKiB": {
+            "count": 15,
+            "median": 8504,
+            "p95": 8568
+          }
+        }
+      }
+    }
+  }
+}

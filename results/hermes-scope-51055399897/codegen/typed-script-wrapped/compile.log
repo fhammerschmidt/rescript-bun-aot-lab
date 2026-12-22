@@ -1,0 +1,22 @@
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:16: error: ft: Array type requires TypedLib
+  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];
+               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:17: error: ft: Array type requires TypedLib
+  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];
+                ^~~~~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:23: error: ft: Array type requires TypedLib
+  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];
+                      ^~~~~~~~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:32: error: ft: Array type requires TypedLib
+  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];
+                               ^~~~~~~~~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:16:42: error: ft: Array type requires TypedLib
+  var checks = [[1,0],[100,13],[1000,42],[20000,1023]];
+                                         ^~~~~~~~~~~~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:17:14: warning: ft: empty array with no context, assuming 'any' array
+  var seen = [];
+             ^~
+benchmarks/static-hermes/.typed-probe/numeric/typed-script-wrapped/entry.ts:17:14: error: ft: Array type requires TypedLib
+  var seen = [];
+             ^~
+Emitted 6 errors. exiting.
