@@ -10,7 +10,8 @@ const source=readFileSync(join(root,"results/exact-51034359004/generated/ts.mts"
 const ref=await import(pathToFileURL(join(root,"benchmarks/handwritten.ts")));
 const work=resolve(process.env.SHERMES_PROBE_OUT||join(root,"benchmarks/static-hermes/.typed-probe"));
 const shermes=resolve(process.env.SHERMES||join(root,".toolchain/static-hermes/build/bin/shermes"));
-const runs=15,n=200000,warmups=3,reps=8,checks=[[1,0],[100,13],[1000,42],[20000,1023]];
+const scopeControl=process.env.SHERMES_SCOPE_CONTROL==="1";
+const runs=15,n=scopeControl?1000000:200000,warmups=3,reps=8,checks=[[1,0],[100,13],[1000,42],[20000,1023]];
 const groups={
  numeric:["mix","numeric"],
  records:["row","mix","makeRows","records"],
@@ -41,9 +42,9 @@ function run(cmd,args){
 }
 const stats=xs=>{const a=xs.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?{count:a.length,median:(a[(a.length-1)>>1]+a[a.length>>1])/2,p95:a[Math.ceil(a.length*.95)-1]}:null};
 mkdirSync(work,{recursive:true});
-const result={upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch()},settings:{runs,n,warmups,reps,checks},localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",kernels:{}};
+const result={upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch()},settings:{runs,n,warmups,reps,checks,scopeControl},localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",kernels:{}};
 const save=()=>writeFileSync(join(work,"results.json"),JSON.stringify(result,null,2)+"\n");
-for(const name of Object.keys(groups)){
+for(const name of scopeControl?["numeric"]:Object.keys(groups)){
  const pair=result.kernels[name]={};
  const body=kernel(name);
  const driver=`
@@ -60,11 +61,19 @@ function hermesProbeRun() {
 hermesProbeRun();
 `;
  const entries=[];
- for(const mode of ["typed","erased","erased-static-builtins"]){
-  const typed=mode==="typed",dir=join(work,name,mode);mkdirSync(dir,{recursive:true});
+ const modes=scopeControl?["typed-wrapped","erased-wrapped","typed-script-wrapped","erased-script-wrapped","typed-wrapped-noinline","erased-wrapped-noinline"]:["typed","erased","erased-static-builtins"];
+ for(const mode of modes){
+  const typed=mode.startsWith("typed"),dir=join(work,name,mode);mkdirSync(dir,{recursive:true});
   const flags=typed?["-typed","-parse-ts"]:mode==="erased-static-builtins"?["-fstatic-builtins"]:[];
+  if(scopeControl){
+   flags.push("-fstatic-builtins");
+   if(mode.includes("script"))flags.push("-script");
+   if(mode.includes("noinline"))flags.push("-fno-inline");
+  }
   const entry=join(dir,typed?"entry.ts":"entry.js"),exe=join(dir,"native");
-  writeFileSync(entry,(typed?body:stripTypeScriptTypes(body,{mode:"strip"}))+driver);
+  const code=(typed?body:stripTypeScriptTypes(body,{mode:"strip"}))+driver;
+  // Match lexical scope on both inputs; leave generated kernel bodies untouched.
+  writeFileSync(entry,scopeControl?'(function () { "use strict";\n'+code+'\n})();\n':code);
   const c=run(shermes,["-O",...flags,entry,"-o",exe]);
   writeFileSync(join(dir,"compile.log"),c.stdout+c.stderr);
   const row=pair[mode]={flags,compile:c,samples:[]};
