@@ -5,8 +5,10 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 const format=(v,suffix)=>Number.isFinite(v)?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(v)+suffix:"—";
 export function render(data,revision){
  if(data.status!=="complete"){$("run-status").textContent=data.note||"Waiting for verified measurements.";return;}
- $("run-status").textContent=`${data.hardware.cpu} · ${data.runs} launches per lane/profile · exact ReScript ${data.commit.slice(0,7)} · software-rendered Xvfb`;
+ $("run-status").textContent=`${data.hardware.cpu} · ${data.runs} launches per lane/profile · exact ReScript ${data.commit.slice(0,7)} · ${data.hardware.driver||"software renderer"} / Xvfb`;
  const source=$("run-link");source.hidden=false;source.href=data.runURL;
+ const failed=(data.preflight||[]).flatMap(p=>p.lanes.filter(l=>!l.ok).map(l=>p.driver+" · "+labels[l.id]+": "+l.reason));
+ if(failed.length){const note=el("p","footnote","Graphics compatibility preflight: "+failed.join("; ")+". All plotted timings use the same selected renderer.");$("run-status").after(note);}
  const cards=[
   ["First frame","Paced scene · median launch → first swap","paced","ttfpMs","median"," ms"],
   ["Input response","Paced scene · median injected key → rendered frame","paced","inputMs","median"," ms"],
@@ -18,9 +20,9 @@ export function render(data,revision){
  for(const [title,subtitle,profile,field,stat,suffix] of cards){
   const card=el("article","panel render-chart"),body=el("div","panel-body"),graph=el("div","bar-grid");
   body.append(el("h3","",title),el("p","chart-help",subtitle+" · lower is better"));
-  const rows=Object.entries(labels).map(([id,label])=>{const s=data.summary[id]?.[profile],metric=s?.[field];return {id,label,value:stat?metric?.[stat]:metric,count:field==="inputMs"?metric?.count:null}});
+  const rows=Object.entries(labels).map(([id,label])=>{const s=data.summary[id]?.[profile],metric=s?.[field];return {id,label,value:stat?metric?.[stat]:metric,count:field==="inputMs"?metric?.count:null,reason:s?.reason}});
   const max=Math.max(1,...rows.map(x=>Number.isFinite(x.value)?x.value:0));
-  for (const x of rows){const row=el("div","bar-row"),track=el("div","track");if(Number.isFinite(x.value)){const fill=el("div","fill "+color(x.id));fill.style.width=(100*x.value/max)+"%";track.append(fill)}else track.append(el("span","missing","No verified events"));const label=el("span","bar-name",x.label),num=el("span","bar-number",format(x.value,suffix));if(x.count!=null)num.title=x.count+" verified input events";row.append(label,track,num);graph.append(row);}
+  for (const x of rows){const row=el("div","bar-row"),track=el("div","track");if(Number.isFinite(x.value)){const fill=el("div","fill "+color(x.id));fill.style.width=(100*x.value/max)+"%";track.append(fill)}else track.append(el("span","missing",x.reason||"No verified events"));const label=el("span","bar-name",x.label),num=el("span","bar-number",format(x.value,suffix));if(x.count!=null)num.title=x.count+" verified input events";row.append(label,track,num);graph.append(row);}
   graph.setAttribute("role","img");graph.setAttribute("aria-label",title+": "+rows.map(x=>x.label+" "+format(x.value,suffix)).join("; "));
   body.append(graph);card.append(body);$("charts").append(card);
  }

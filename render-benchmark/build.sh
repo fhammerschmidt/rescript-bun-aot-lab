@@ -22,6 +22,8 @@ cc "${flags[@]}" native.c renderer.c "${libs[@]}" -o build/native
 cc "${flags[@]}" -fPIC -shared -I"$node_include" -DNODE_GYP_MODULE_NAME=renderer addon.c renderer.c "${libs[@]}" -o build/renderer.node
 "$root/.toolchain/bun/package/bin/bun" compile driver.mjs --outfile build/bun-js-aot --explain=json > results/bun-js-build.log 2>&1 || { cat results/bun-js-build.log; exit 1; }
 "$root/.toolchain/bun/package/bin/bun" compile driver-ts.mjs --outfile build/bun-ts-aot --explain=json > results/bun-ts-build.log 2>&1 || { cat results/bun-ts-build.log; exit 1; }
+# Diagnostic only: packaged JIT control separates addon bundling from AOT.
+"$root/.toolchain/bun/package/bin/bun" build --compile --no-aot driver.mjs --outfile build/bun-standalone-jit-control > results/bun-standalone-control-build.log 2>&1 || true
 {
   echo "raylib=$raylib_commit"
   echo "rescript=$(node -p 'require("../benchmarks/current-compiler.json").commit')"
