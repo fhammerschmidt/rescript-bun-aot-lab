@@ -1,0 +1,75 @@
+name: Sound typed Hermes experiment
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hermes-typed.yml'
+permissions:
+  contents: read
+jobs:
+  typed-hermes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install source build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang g++ time binutils
+      - name: Build exact Static Hermes
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .toolchain/static-hermes/receipt
+          bash benchmarks/static-hermes/build.sh 2>&1 | tee .toolchain/static-hermes/receipt/build.log
+      - name: Validate typed frontend
+        shell: bash
+        run: |
+          set -o pipefail
+          compiler="$PWD/.toolchain/static-hermes/build/bin/shermes"
+          receipt="$PWD/.toolchain/static-hermes/receipt"
+          printf '%s\n' 'function twice(x: number): number { return x * 2; } print(twice(21));' > "$receipt/typed-smoke.ts"
+          "$compiler" -O -typed -parse-ts "$receipt/typed-smoke.ts" -o "$receipt/typed-smoke" 2>&1 | tee "$receipt/typed-smoke-compile.log"
+          "$receipt/typed-smoke" | tee "$receipt/typed-smoke.log"
+          grep -qx 42 "$receipt/typed-smoke.log"
+          printf '%s\n' 'function twice(x: number): number { return x * 2; } print(twice("bad"));' > "$receipt/typed-negative.ts"
+          if "$compiler" -O -typed -parse-ts "$receipt/typed-negative.ts" -o "$receipt/typed-negative" > "$receipt/typed-negative.log" 2>&1; then
+            echo "Unexpected acceptance of a wrong typed argument" >> "$receipt/typed-negative.log"
+            exit 1
+          fi
+      - name: Test complete typed and untyped inputs
+        shell: bash
+        run: |
+          export SHERMES="$PWD/.toolchain/static-hermes/build/bin/shermes"
+          SHERMES_TYPED=1 node benchmarks/static-hermes/run.mjs
+      - name: Test isolated exact ReScript kernels with same-body erasure
+        if: always()
+        shell: bash
+        run: |
+          export SHERMES="$PWD/.toolchain/static-hermes/build/bin/shermes"
+          test -x "$SHERMES"
+          node benchmarks/static-hermes/typed-probe.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hermes-typed-experiment
+          path: |
+            .toolchain/static-hermes/receipt/*.txt
+            .toolchain/static-hermes/receipt/*.log
+            benchmarks/static-hermes/.work/results.json
+            benchmarks/static-hermes/.work/*/compile.log
+            benchmarks/static-hermes/.work/*/file.txt
+            benchmarks/static-hermes/.work/*/ldd.txt
+            benchmarks/static-hermes/.work/*/emit-c.log
+            benchmarks/static-hermes/.work/*/symbols.txt
+            benchmarks/static-hermes/.work/*/generated.c
+            benchmarks/static-hermes/.typed-probe/results.json
+            benchmarks/static-hermes/.typed-probe/*/*/*.log
+            benchmarks/static-hermes/.typed-probe/*/*/*.txt
+            benchmarks/static-hermes/.typed-probe/*/*/generated.c
+            benchmarks/static-hermes/.typed-probe/*/*/entry.*
+          include-hidden-files: true
+          if-no-files-found: warn
