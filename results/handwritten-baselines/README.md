@@ -1,0 +1,23 @@
+# Handwritten JavaScript baselines (2026-12-22)
+
+[Independent JS source](../../benchmarks/handwritten-js.mjs) retains the workload algorithms, intermediate collections, closures, recursion and immutable updates, but uses idiomatic JS, e.g. named discriminants and fields, for-of, filter/map reconciliation. It is not the annotation-erased handwritten TS body. The latter is produced using Node 24.24's strip-only API, same .ts extension. The [preparation script](../../benchmarks/prepare-handwritten.mjs) validated 140 comparisons (seven inputs × ten kernels × two alternatives); each engine's own correctness gate covered 40 fixed checksum cases per executable plus all measured runs. No ranking across engine hosts.
+
+## Bun 1.5.0
+
+- [First attempt (run 51056474261)](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51056474261): ten pipelines, 150 valid measured samples; physically erased handwritten .ts failed AOT checking with TS18048, `count` possibly undefined. Same physical .ts succeeds as JIT. [Raw summary](../handwritten-bun-51056474261/raw/summary.json), artifact 17546456643, SHA256 verified `d58041e07b534b9c854699a6972c54d5554ba2b037a3ccd4154c24160984ad4a`.
+- [Retry (run 51057627084)](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51057627084) verified 12 pipelines ×40 checks and 180 measured samples. Same .ts AOT still rejects because of strict type inference; the exact stripped bytes with .mjs extension and unchanged handwritten TS with Bun internal `--aot-erase-types` both succeed. Raw and exact receipt in [retry directory](../handwritten-bun-51057627084/), artifact 17545912656 digest verified `8c3c68e3123bc98a9554b16f085a9f2f1e8b5fa83bd5d901826da73c0a0de471`. Ryzen/EPYC runner hardware differs between runs; no direct cross-run raw ranking.
+- Typed ReScript vs idiomatic handwritten JS in retry: AOT geometric mean of ten median ratios **0.968×**, normal ReScript JS vs idiomatic JS AOT **0.914×**, normal ReScript JS vs idiomatic JS JIT **1.090×**. Initial run similarly 0.972× typed AOT vs JS, 1.057× normal JS JIT vs JS. Typed ReScript AOT collections only 0.306× idiomatic JS; UI 2.326× (independent JS uses extra intermediate filtered list; illustrates realistic source-structure difference, not type benefit alone).
+- Handwritten TS vs same-source internal erasure geo mean 0.928×, vs physical JS-extension erasure 0.943×, dominated by the collection workload. Same .ts physical erasure is unavailable and is not imputed. No general handwritten typed speed advantage.
+
+## Porffor alpha28
+
+[Run 51056474261 Porffor job](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51056474261): six native pipelines, all 40 fixed checks per pipeline and all 90 measured samples; pinned Clang-18/lld, Linux AMD EPYC 7763. [Raw summary and samples](../handwritten-porffor-51056474261/), artifact 17546980836 SHA256 verified `0dc94cb5bed6a9111771455e608b6c6ca887a6e64a946b22cd80bbb62c5e4754`.
+- ReScript typed vs independent handwritten JS median ratio geometric mean **1.171×** (0.880–2.331×). Normal ReScript JS vs independent JS **0.957×** (0.706–2.066×).
+- Handwritten TS vs the same handwritten TS body physically erased **1.152×**, every workload median above parity (1.022–1.520×). This corroborates the previously observed annotation effect independently from ReScript output. TypeScript-emitted ReScript numeric 1.451× independent JS on this host. UI varies in algorithm structure as noted above.
+
+## Static Hermes stock
+
+[Run 51056474261 Hermes job](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51056474261): five native pipelines, 40 fixed checks per pipeline and 75 correct measured samples, Linux Intel Xeon 6973P-C. [Raw summary and samples](../handwritten-hermes-51056474261/), artifact 17547470711 SHA256 verified `d9c71267db2b2f05908dd6765519e463eeb1502ba15102ea691890b6254529a1`.
+- Normal ReScript JS vs handwritten JS median ratio geometric mean **0.858×**; handwritten TS physically erased vs independent JS **1.107×**. Both are untyped native results; coarse Date.now resolution makes small differences especially noisy, and numeric/tail rates have strong quantization. No typed Hermes or direct standalone file-size claim here.
+
+**Reading the numbers:** Each ratio summarizes the geometric mean of ten workload-specific medians; it is not overall application throughput. Handwritten JS is just one plausible implementation, not a language ceiling; it intentionally retains real allocation and transformations, but named property shapes and intermediate collections differ. The exact annotation-erased handwritten TS comparator is more causal than independent JS.
