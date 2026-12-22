@@ -68,3 +68,11 @@ The [matched typed/erased Porffor C and x64 disassembly](benchmarks/porffor/loca
 ### Static Hermes native AOT result
 
 [Actual four-pipeline benchmark, raw results and C-code proof](results/static-hermes-51039915836/README.md): all 40 correctness cases per pipeline and all 60 measured checksum series passed. Static Hermes's TypeScript frontend strips annotations. After removing source-location comments, its emitted C for all three ReScript input forms is byte-identical, confirming this path is an untyped AOT control rather than a type-informed one. Native ELF ~70 KB **plus** required shared Hermes libraries; readiness median ~6.94 ms, not directly the same startup metric as Bun or Porffor. No direct engine ranking from different hosts/drivers.
+
+### Porffor optimization flags and internal type ablation
+
+[Second native run with explicitly pinned Clang/lld](results/porffor-tuning-51050091989/README.md): all nine pipelines passed 40 correctness cases each and all 135 measured checksums. Typed vs physically erased default geometric mean **1.244×**; against unchanged typed source with `--no-opt-types`, **1.285×** (1.093–1.494×). All eleven selected C function bodies match the physical-erasure bodies byte-for-byte in the internal type-ablation mode. LTO + native CPU improved the typed baseline by about 7.1% geometric mean, at larger binary and substantially slower cached compilation; no universal speedup or cross-host ranking claimed. [Pinned-source optimization audit](notes/optimization-knobs.md).
+
+### Sound typed Static Hermes attempt
+
+[Stock typed TS frontend run](results/hermes-typed-51048358495/README.md): `-typed -parse-ts` fails on the built-in Flow TypedLib being parsed as TS, plus separate emitted TS syntax/conversion limitations; all ten isolated physically erased native kernels passed 15/15 each. No stock typed throughput exists. A separately labeled opt-in local compiler prelude-parser patch is under test; the previous untyped control remains valid.
