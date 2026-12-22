@@ -1,7 +1,7 @@
 diff --git a/tools/shermes/shermes.cpp b/tools/shermes/shermes.cpp
 --- a/tools/shermes/shermes.cpp
 +++ b/tools/shermes/shermes.cpp
-@@ -837,8 +837,17 @@
+@@ -837,8 +837,18 @@
    if (shouldWrapInIIFE && cli::StdGlobals) {
      auto typedLibBuf = llvh::MemoryBuffer::getMemBuffer(
          getTypedLibSource(), "TypedLib", false);
