@@ -10,6 +10,8 @@ jobs:
   typed-hermes:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      SHERMES_PATCH_TYPED_PRELUDE: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -41,6 +43,7 @@ jobs:
             exit 1
           fi
       - name: Test complete typed and untyped inputs
+        if: always()
         shell: bash
         run: |
           export SHERMES="$PWD/.toolchain/static-hermes/build/bin/shermes"
@@ -59,6 +62,7 @@ jobs:
           path: |
             .toolchain/static-hermes/receipt/*.txt
             .toolchain/static-hermes/receipt/*.log
+            .toolchain/static-hermes/receipt/*.diff
             benchmarks/static-hermes/.work/results.json
             benchmarks/static-hermes/.work/*/compile.log
             benchmarks/static-hermes/.work/*/file.txt
