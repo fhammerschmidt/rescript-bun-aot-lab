@@ -65,6 +65,12 @@ const stages=[
  {name:"rescript-ts-erased-js-aot",file:join(exact,"ts-erased.mts"),flags:[],strip:false,label:"same-body annotation-erased ReScript output"},
  {name:"rescript-ts-hermes-transform-aot",file:join(exact,"ts.mts"),flags:["-transform-ts"],strip:false,label:"actual TS source, Hermes strips types (not typed AOT)"}
 ];
+if(process.env.JS_BASELINES==="1"){
+ const prepared=process.env.HANDWRITTEN_ERASED||join(root,"benchmarks/.handwritten/handwritten-erased.ts");
+ const stage=stages.find(x=>x.name==="handwritten-ts-erased-js-aot");
+ stage.file=prepared;stage.strip=false;stage.label="same handwritten TS body, physical annotation erasure";
+ stages.push({name:"handwritten-js-aot",file:join(root,"benchmarks/handwritten-js.mjs"),flags:[],strip:false,label:"independently authored idiomatic JavaScript"});
+}
 if(process.env.SHERMES_TYPED==="1"){
  stages.push(
   {name:"rescript-ts-typed-aot",file:join(exact,"ts.mts"),flags:["-typed","-parse-ts"],strip:false,label:"actual emitted TypeScript in sound typed mode"},
