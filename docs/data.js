@@ -2128,5 +2128,187 @@ window.LAB_RUNS = [
         "correct": true
       }
     }
+  },
+  {
+    "engine": "Static Hermes",
+    "short": "Hermes · typed probe",
+    "title": "Static Hermes — patched typed frontend (isolated kernels)",
+    "erasure": null,
+    "date": null,
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logical": 4,
+      "os": "linux",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "x64"
+    },
+    "settings": {
+      "runs": 15,
+      "n": 200000,
+      "warmups": 3,
+      "reps": 8,
+      "checks": [
+        [
+          1,
+          0
+        ],
+        [
+          100,
+          13
+        ],
+        [
+          1000,
+          42
+        ],
+        [
+          20000,
+          1023
+        ]
+      ]
+    },
+    "version": "Source d741d1a662e0 + local prelude fix",
+    "url": "https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/results/hermes-patched-51051874794",
+    "note": "Isolated executables at n=200,000. Stock typed mode failed even the smoke; the local TypedLib parser patch passes it, but only numeric compiles in typed mode. All erased controls passed. Missing typed bars mean compile failures, not zero throughput. Typed numeric differs in automatic lexical wrapping; do not infer annotation-only speedup. See report for exact diagnostics.",
+    "pipelines": {
+      "rescript-ts-patched-typed": {
+        "executableBytes": null,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 53333333.333333336,
+              "p95": 55172413.79310345
+            }
+          }
+        },
+        "unavailable": {
+          "records": "compile failed",
+          "variants": "compile failed",
+          "ast": "compile failed",
+          "tail": "compile failed",
+          "closures": "compile failed",
+          "states": "compile failed",
+          "options": "compile failed",
+          "collections": "compile failed",
+          "ui": "compile failed"
+        }
+      },
+      "rescript-ts-erased-isolated": {
+        "executableBytes": null,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 50000000,
+              "p95": 50000000
+            },
+            "records": {
+              "count": 15,
+              "median": 7766990.291262136,
+              "p95": 7843137.2549019605
+            },
+            "variants": {
+              "count": 15,
+              "median": 13913043.47826087,
+              "p95": 14035087.719298245
+            },
+            "ast": {
+              "count": 15,
+              "median": 1025641.0256410256,
+              "p95": 1035598.7055016181
+            },
+            "tail": {
+              "count": 15,
+              "median": 48484848.484848484,
+              "p95": 48484848.484848484
+            },
+            "closures": {
+              "count": 15,
+              "median": 10191082.802547771,
+              "p95": 10256410.256410256
+            },
+            "states": {
+              "count": 15,
+              "median": 10526315.789473685,
+              "p95": 10596026.490066225
+            },
+            "options": {
+              "count": 15,
+              "median": 16666666.666666666,
+              "p95": 16842105.263157893
+            },
+            "collections": {
+              "count": 15,
+              "median": 4244031.830238727,
+              "p95": 4278074.866310161
+            },
+            "ui": {
+              "count": 15,
+              "median": 4102564.1025641025,
+              "p95": 4221635.883905013
+            }
+          }
+        },
+        "unavailable": {}
+      },
+      "rescript-ts-erased-static-builtins": {
+        "executableBytes": null,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 50000000,
+              "p95": 50000000
+            },
+            "records": {
+              "count": 15,
+              "median": 7729468.599033817,
+              "p95": 7843137.2549019605
+            },
+            "variants": {
+              "count": 15,
+              "median": 13793103.448275862,
+              "p95": 13913043.47826087
+            },
+            "ast": {
+              "count": 15,
+              "median": 1019757.8075207138,
+              "p95": 1032924.4673983215
+            },
+            "tail": {
+              "count": 15,
+              "median": 48484848.484848484,
+              "p95": 50000000
+            },
+            "closures": {
+              "count": 15,
+              "median": 10191082.802547771,
+              "p95": 10322580.64516129
+            },
+            "states": {
+              "count": 15,
+              "median": 10457516.339869281,
+              "p95": 10526315.789473685
+            },
+            "options": {
+              "count": 15,
+              "median": 16666666.666666666,
+              "p95": 16842105.263157893
+            },
+            "collections": {
+              "count": 15,
+              "median": 4244031.830238727,
+              "p95": 4278074.866310161
+            },
+            "ui": {
+              "count": 15,
+              "median": 4324324.324324325,
+              "p95": 4371584.699453552
+            }
+          }
+        },
+        "unavailable": {}
+      }
+    }
   }
 ];

@@ -55,5 +55,19 @@ const runs = await Promise.all(defs.map(async ([folder,engine,short,title,erasur
  const d = JSON.parse(await readFile(new URL("../results/"+folder+"/raw/summary.json",import.meta.url),"utf8"));
  return {engine,short,title,erasure,note,date:d.date,hardware:d.hardware,settings:d.settings,version:d.bun||d.version||"Source "+d.upstream.slice(0,12),url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/blob/main/results/"+folder+"/raw/summary.json",pipelines:Object.fromEntries(Object.entries(d.pipelines).map(([id,p])=>[id,{executableBytes:p.executableBytes??null,summary:p.summary,correct:p.correctness?.same??null}]))};
 }));
+// Isolated kernels are different executables, not a full app-size/startup comparison.
+const hermesFolder="hermes-patched-51051874794";
+const partial=JSON.parse(await readFile(new URL("../results/"+hermesFolder+"/isolated/summary.json",import.meta.url),"utf8"));
+const modes={"rescript-ts-patched-typed":"typed","rescript-ts-erased-isolated":"erased","rescript-ts-erased-static-builtins":"erased-static-builtins"};
+const partialPipelines=Object.fromEntries(Object.entries(modes).map(([id,mode])=>[id,{
+ executableBytes:null,
+ summary:{throughput:Object.fromEntries(Object.entries(partial.kernels).filter(([,k])=>k[mode].summary.valid===partial.settings.runs).map(([key,k])=>[key,k[mode].summary.throughput]))},
+ unavailable:Object.fromEntries(Object.entries(partial.kernels).filter(([,k])=>k[mode].summary.valid!==partial.settings.runs).map(([key,k])=>[key,k[mode].status!==0?"compile failed":"correctness failed"]))
+}]));
+runs.push({engine:"Static Hermes",short:"Hermes · typed probe",title:"Static Hermes — patched typed frontend (isolated kernels)",erasure:null,date:null,
+ hardware:partial.hardware,settings:partial.settings,version:"Source "+partial.upstream.slice(0,12)+" + local prelude fix",
+ url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/results/"+hermesFolder,
+ note:"Isolated executables at n=200,000. Stock typed mode failed even the smoke; the local TypedLib parser patch passes it, but only numeric compiles in typed mode. All erased controls passed. Missing typed bars mean compile failures, not zero throughput. Typed numeric differs in automatic lexical wrapping; do not infer annotation-only speedup. See report for exact diagnostics.",
+ pipelines:partialPipelines});
 await writeFile(new URL("./data.js",import.meta.url),"// Generated from repository raw summaries; see generate-data.mjs.\nwindow.LAB_RUNS = "+JSON.stringify(runs,null,2)+";\n");
 

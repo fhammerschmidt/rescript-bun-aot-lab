@@ -10,6 +10,9 @@ for(const [suffix,label] of [["baseline","default"],["lto","LTO"],["native","nat
  names["rescript-ts-erased-"+suffix]="Erased TS · "+label;
 }
 names["rescript-ts-no-opt-types"]="ReScript TS · no type optimization";
+names["rescript-ts-patched-typed"]="ReScript TS · patched typed";
+names["rescript-ts-erased-isolated"]="Erased TS · default";
+names["rescript-ts-erased-static-builtins"]="Erased TS · matched builtins";
 const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
 const n = (v,metric) => v == null ? "—" : metric==="throughput" ? (v>=1e6?fmt.format(v/1e6)+" M":v>=1e3?fmt.format(v/1e3)+" k":fmt.format(v)) : metric==="maxRSSKiB" ? fmt.format(v/1024)+" MiB" : metric==="executableBytes" ? (v>=1048576?fmt.format(v/1048576)+" MiB":fmt.format(v/1024)+" KiB") : fmt.format(v)+" ms";
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!=null)a.textContent=txt;return a;};
@@ -25,7 +28,7 @@ function findings(){
  function card(cls,tag,title,body){let a=el("article","card "+cls);a.append(el("div","tag",tag),el("h3","",title),el("p","",body));box.append(a)}
  card("","Bun · two independent runs",Math.min(...bun).toFixed(2)+"–"+Math.max(...bun).toFixed(2)+"×","Typed vs physically erased output: no consistent throughput advantage. Timing varies by workload and host.");
  if(por.length)card("green","Porffor · two native runs",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed medians exceed physical erasure across both runs. In the tuning run, LTO + native CPU adds ~7% geometric-mean throughput to typed code; type optimization has a larger effect.");
- card("blue","Static Hermes · source build",hermes?"160 checks":"Pending","TypeScript transforms to untyped JS. ReScript variants produced identical C after source-location comments were removed. The native executable uses shared runtime libraries.");
+ card("blue","Static Hermes · typed experiment",runs.some(r=>r.short==="Hermes · typed probe")?"1 / 10 kernels":hermes?"160 checks":"Pending","Stock typed TS fails in TypedLib. A local parser patch enables numeric code; the other nine typed workloads still fail. The untyped TS transform remains a distinct control.");
 }
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el("option","",t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected}
 function setRun(i){
@@ -40,11 +43,11 @@ function render(){
  $("workload-control").hidden=metric!=="throughput";$("stat").disabled=metric==="executableBytes";
  const help=metric==="throughput"?"Higher is faster · workload operations/second":metric==="executableBytes"?"File size only · excludes shared libraries; JIT has no executable":metric==="readyMs"?"Lower is faster · time until stdout ready marker (not startup + exit)":metric==="processWallMs"?"Lower is faster · complete process duration": "Lower is better · "+(metric==="maxRSSKiB"?"peak resident memory":"milliseconds");
  $("chart-help").textContent=help;
- const values=Object.entries(r.pipelines).map(([id,p])=>{let v=metric==="executableBytes"?p.executableBytes:metric==="throughput"?p.summary.throughput?.[key]?.[stat]:p.summary[metric]?.[stat];return {id,name:names[id]||id,v:Number.isFinite(v)?v:null}});
+ const values=Object.entries(r.pipelines).map(([id,p])=>{let v=metric==="executableBytes"?p.executableBytes:metric==="throughput"?p.summary.throughput?.[key]?.[stat]:p.summary[metric]?.[stat];return {id,name:names[id]||id,v:Number.isFinite(v)?v:null,unavailable:p.unavailable?.[key]||"not available"}});
  const max=Math.max(...values.map(x=>x.v||0),1), graph=$("graph"), grid=el("div","bar-grid");
  graph.setAttribute("aria-label",r.title+": "+metrics[metric]+", "+stat+(metric==="throughput"?", "+labels[key]:"")+". "+values.map(x=>x.name+": "+n(x.v,metric)).join("; "));
  const tbl=el("table"),thead=el("thead"),tr=el("tr");tr.append(el("th","","Pipeline"),el("th","","Value"));thead.append(tr);tbl.append(thead);const tbody=el("tbody");
- for(const x of values){const row=el("div","bar-row");const track=el("div","track"); if(x.v!=null){const fill=el("div","fill "+colorsFor(x.id));fill.style.width=(100*x.v/max)+"%";track.append(fill)}else{track.append(el("div","missing","not available"))}row.append(el("span","bar-name",x.name),track,el("span","bar-number",n(x.v,metric)));grid.append(row);const line=el("tr");line.append(el("td","",x.name),el("td","",x.v==null?"not available":String(Math.round(x.v*100)/100)+(metric==="throughput"?" ops/s":metric==="maxRSSKiB"?" KiB":metric==="executableBytes"?" bytes":" ms")));tbody.append(line)}
+ for(const x of values){const row=el("div","bar-row");const track=el("div","track"); if(x.v!=null){const fill=el("div","fill "+colorsFor(x.id));fill.style.width=(100*x.v/max)+"%";track.append(fill)}else{track.append(el("div","missing",x.unavailable))}row.append(el("span","bar-name",x.name),track,el("span","bar-number",n(x.v,metric)));grid.append(row);const line=el("tr");line.append(el("td","",x.name),el("td","",x.v==null?x.unavailable:String(Math.round(x.v*100)/100)+(metric==="throughput"?" ops/s":metric==="maxRSSKiB"?" KiB":metric==="executableBytes"?" bytes":" ms")));tbody.append(line)}
  tbl.append(tbody);$("data-table").replaceChildren(tbl);
  const axis=el("div","axis");axis.append(el("span","","0"),el("span","",n(max/2,metric)),el("span","",n(max,metric)));graph.replaceChildren(grid,axis);
  $("run-footnote").textContent=r.note;
