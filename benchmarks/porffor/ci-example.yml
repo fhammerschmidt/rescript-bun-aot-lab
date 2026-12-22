@@ -1,0 +1,31 @@
+# Copy steps into a real workflow after generation of pinned compiler outputs.
+# This is intentionally not an active workflow.
+name: Porffor benchmark example
+on: workflow_dispatch
+jobs:
+  native-aot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      # Insert generation step using exact PR-built compiler, or download
+      # the three exact benchmark artifacts from the existing controlled run.
+      - run: |
+          test -f benchmarks/generated/js/Kernel.mjs
+          test -f benchmarks/generated/ts/Kernel.mts
+          test -f benchmarks/generated/ts-erased/Kernel.mts
+      - run: |
+          echo "PORF=$(bash benchmarks/porffor/install.sh "$RUNNER_TEMP/porffor")" >> "$GITHUB_ENV"
+      - run: node benchmarks/porffor/run.mjs
+        env:
+          PORF_OUT: ${{ runner.temp }}/porffor-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: porffor-native-results
+          path: |
+            ${{ runner.temp }}/porffor-results/results.json
+            ${{ runner.temp }}/porffor-results/*/compile.stdout
+            ${{ runner.temp }}/porffor-results/*/compile.stderr
