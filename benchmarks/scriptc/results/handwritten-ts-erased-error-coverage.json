@@ -1,0 +1,1154 @@
+{
+  "schema": "scriptc-diagnostics",
+  "schemaVersion": 1,
+  "compilerVersion": "0.6.0",
+  "command": "coverage",
+  "entry": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/entry.mjs",
+  "success": false,
+  "phase": "preflight",
+  "groups": [
+    {
+      "id": "SC0001-ca6ebeab",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'x' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 2,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 2,
+        "column": 12
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 2,
+          "column": 12
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 18,
+          "column": 65
+        }
+      ]
+    },
+    {
+      "id": "SC0001-f3f13d3e",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'i' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 2,
+        "column": 21
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 2,
+          "column": 21
+        }
+      ]
+    },
+    {
+      "id": "SC0001-f1fe7de9",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 12,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 3,
+        "column": 25
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 3,
+          "column": 25
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 5,
+          "column": 19
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 6,
+          "column": 25
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 10,
+          "column": 26
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 14,
+          "column": 21
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 15,
+          "column": 22
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 16,
+          "column": 21
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 18,
+          "column": 26
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 21,
+          "column": 24
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 26,
+          "column": 25
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 27,
+          "column": 29
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 29,
+          "column": 20
+        }
+      ]
+    },
+    {
+      "id": "SC0001-ba005e26",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 14,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 3,
+        "column": 34
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 3,
+          "column": 34
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 5,
+          "column": 28
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 6,
+          "column": 34
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 10,
+          "column": 35
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 12,
+          "column": 31
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 14,
+          "column": 30
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 15,
+          "column": 31
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 16,
+          "column": 30
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 18,
+          "column": 35
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 21,
+          "column": 33
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 26,
+          "column": 34
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 27,
+          "column": 38
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 28,
+          "column": 31
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 29,
+          "column": 29
+        }
+      ]
+    },
+    {
+      "id": "SC0001-e350d081",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'v' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 4,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 8,
+        "column": 18
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 8,
+          "column": 18
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 9,
+          "column": 24
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 24,
+          "column": 16
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 25,
+          "column": 15
+        }
+      ]
+    },
+    {
+      "id": "SC0001-e97a0fa6",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'a' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 2,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 9,
+        "column": 15
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 9,
+          "column": 15
+        },
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 13,
+          "column": 19
+        }
+      ]
+    },
+    {
+      "id": "SC0001-bd4a94bd",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "'makeAst' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 12,
+        "column": 10
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 12,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "id": "SC0001-f1395ab0",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'depth' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 12,
+        "column": 18
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 12,
+          "column": 18
+        }
+      ]
+    },
+    {
+      "id": "SC0001-12f4e06e",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "'evaluate' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 13,
+        "column": 10
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 13,
+          "column": 10
+        }
+      ]
+    },
+    {
+      "id": "SC0001-9711d0b7",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'values' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 17,
+        "column": 19
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 17,
+          "column": 19
+        }
+      ]
+    },
+    {
+      "id": "SC0001-e105a928",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 's' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 20,
+        "column": 21
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 20,
+          "column": 21
+        }
+      ]
+    },
+    {
+      "id": "SC0001-d668ff83",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'action' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 20,
+        "column": 29
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 20,
+          "column": 29
+        }
+      ]
+    },
+    {
+      "id": "SC0001-1ba4bb55",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "'count' is possibly 'undefined'.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 20,
+        "column": 117
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 20,
+          "column": 117
+        }
+      ]
+    },
+    {
+      "id": "SC0001-06a5fb82",
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "message": "Parameter 'prev' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "count": 1,
+      "primary": {
+        "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+        "line": 28,
+        "column": 20
+      },
+      "sites": [
+        {
+          "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+          "line": 28,
+          "column": 20
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 2,
+      "column": 12,
+      "endLine": 2,
+      "endColumn": 13,
+      "start": 30,
+      "end": 31,
+      "message": "Parameter 'x' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ca6ebeab"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 2,
+      "column": 21,
+      "endLine": 2,
+      "endColumn": 22,
+      "start": 39,
+      "end": 40,
+      "message": "Parameter 'i' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f3f13d3e"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 3,
+      "column": 25,
+      "endLine": 3,
+      "endColumn": 26,
+      "start": 101,
+      "end": 102,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 3,
+      "column": 34,
+      "endLine": 3,
+      "endColumn": 38,
+      "start": 110,
+      "end": 114,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 5,
+      "column": 19,
+      "endLine": 5,
+      "endColumn": 20,
+      "start": 268,
+      "end": 269,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 5,
+      "column": 28,
+      "endLine": 5,
+      "endColumn": 32,
+      "start": 277,
+      "end": 281,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 6,
+      "column": 25,
+      "endLine": 6,
+      "endColumn": 26,
+      "start": 443,
+      "end": 444,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 6,
+      "column": 34,
+      "endLine": 6,
+      "endColumn": 38,
+      "start": 452,
+      "end": 456,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 8,
+      "column": 18,
+      "endLine": 8,
+      "endColumn": 19,
+      "start": 721,
+      "end": 722,
+      "message": "Parameter 'v' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e350d081"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 9,
+      "column": 15,
+      "endLine": 9,
+      "endColumn": 16,
+      "start": 812,
+      "end": 813,
+      "message": "Parameter 'a' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e97a0fa6"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 9,
+      "column": 24,
+      "endLine": 9,
+      "endColumn": 25,
+      "start": 821,
+      "end": 822,
+      "message": "Parameter 'v' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e350d081"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 10,
+      "column": 26,
+      "endLine": 10,
+      "endColumn": 27,
+      "start": 967,
+      "end": 968,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 10,
+      "column": 35,
+      "endLine": 10,
+      "endColumn": 39,
+      "start": 976,
+      "end": 980,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 12,
+      "column": 10,
+      "endLine": 12,
+      "endColumn": 17,
+      "start": 1180,
+      "end": 1187,
+      "message": "'makeAst' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-bd4a94bd"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 12,
+      "column": 18,
+      "endLine": 12,
+      "endColumn": 23,
+      "start": 1188,
+      "end": 1193,
+      "message": "Parameter 'depth' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1395ab0"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 12,
+      "column": 31,
+      "endLine": 12,
+      "endColumn": 35,
+      "start": 1201,
+      "end": 1205,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 13,
+      "column": 10,
+      "endLine": 13,
+      "endColumn": 18,
+      "start": 1430,
+      "end": 1438,
+      "message": "'evaluate' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-12f4e06e"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 13,
+      "column": 19,
+      "endLine": 13,
+      "endColumn": 20,
+      "start": 1439,
+      "end": 1440,
+      "message": "Parameter 'a' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e97a0fa6"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 14,
+      "column": 21,
+      "endLine": 14,
+      "endColumn": 22,
+      "start": 1595,
+      "end": 1596,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 14,
+      "column": 30,
+      "endLine": 14,
+      "endColumn": 34,
+      "start": 1604,
+      "end": 1608,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 15,
+      "column": 22,
+      "endLine": 15,
+      "endColumn": 23,
+      "start": 1741,
+      "end": 1742,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 15,
+      "column": 31,
+      "endLine": 15,
+      "endColumn": 35,
+      "start": 1750,
+      "end": 1754,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 16,
+      "column": 21,
+      "endLine": 16,
+      "endColumn": 22,
+      "start": 1850,
+      "end": 1851,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 16,
+      "column": 30,
+      "endLine": 16,
+      "endColumn": 34,
+      "start": 1859,
+      "end": 1863,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 17,
+      "column": 19,
+      "endLine": 17,
+      "endColumn": 25,
+      "start": 1975,
+      "end": 1981,
+      "message": "Parameter 'values' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-9711d0b7"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 18,
+      "column": 26,
+      "endLine": 18,
+      "endColumn": 27,
+      "start": 2109,
+      "end": 2110,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 18,
+      "column": 35,
+      "endLine": 18,
+      "endColumn": 39,
+      "start": 2118,
+      "end": 2122,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 18,
+      "column": 65,
+      "endLine": 18,
+      "endColumn": 66,
+      "start": 2148,
+      "end": 2149,
+      "message": "Parameter 'x' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ca6ebeab"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 20,
+      "column": 21,
+      "endLine": 20,
+      "endColumn": 22,
+      "start": 2290,
+      "end": 2291,
+      "message": "Parameter 's' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e105a928"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 20,
+      "column": 29,
+      "endLine": 20,
+      "endColumn": 35,
+      "start": 2298,
+      "end": 2304,
+      "message": "Parameter 'action' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-d668ff83"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 20,
+      "column": 117,
+      "endLine": 20,
+      "endColumn": 122,
+      "start": 2386,
+      "end": 2391,
+      "message": "'count' is possibly 'undefined'.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-1ba4bb55"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 21,
+      "column": 24,
+      "endLine": 21,
+      "endColumn": 25,
+      "start": 2423,
+      "end": 2424,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 21,
+      "column": 33,
+      "endLine": 21,
+      "endColumn": 37,
+      "start": 2432,
+      "end": 2436,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 24,
+      "column": 16,
+      "endLine": 24,
+      "endColumn": 17,
+      "start": 2751,
+      "end": 2752,
+      "message": "Parameter 'v' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e350d081"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 25,
+      "column": 15,
+      "endLine": 25,
+      "endColumn": 16,
+      "start": 2967,
+      "end": 2968,
+      "message": "Parameter 'v' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-e350d081"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 26,
+      "column": 25,
+      "endLine": 26,
+      "endColumn": 26,
+      "start": 3106,
+      "end": 3107,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 26,
+      "column": 34,
+      "endLine": 26,
+      "endColumn": 38,
+      "start": 3115,
+      "end": 3119,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 27,
+      "column": 29,
+      "endLine": 27,
+      "endColumn": 30,
+      "start": 3255,
+      "end": 3256,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 27,
+      "column": 38,
+      "endLine": 27,
+      "endColumn": 42,
+      "start": 3264,
+      "end": 3268,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 28,
+      "column": 20,
+      "endLine": 28,
+      "endColumn": 24,
+      "start": 3396,
+      "end": 3400,
+      "message": "Parameter 'prev' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-06a5fb82"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 28,
+      "column": 31,
+      "endLine": 28,
+      "endColumn": 35,
+      "start": 3407,
+      "end": 3411,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 29,
+      "column": 20,
+      "endLine": 29,
+      "endColumn": 21,
+      "start": 3631,
+      "end": 3632,
+      "message": "Parameter 'n' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-f1fe7de9"
+    },
+    {
+      "code": "SC0001",
+      "category": "invalid-source",
+      "severity": "error",
+      "scope": "preflight",
+      "file": "/workspace/scratch/1791de3e6400/scriptc-pilot/full/handwritten-ts-erased/kernel.ts",
+      "line": 29,
+      "column": 29,
+      "endLine": 29,
+      "endColumn": 33,
+      "start": 3640,
+      "end": 3644,
+      "message": "Parameter 'seed' implicitly has an 'any' type.",
+      "hint": "fix the TypeScript error; scriptc only compiles programs that typecheck under its type world (strict null checks, the ES2025 library, Node types)",
+      "group": "SC0001-ba005e26"
+    }
+  ]
+}
