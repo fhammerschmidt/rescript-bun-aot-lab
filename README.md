@@ -60,3 +60,5 @@ We are adding [Static Hermes](https://github.com/meta/hermes) and [Porffor](http
 ### Porffor native AOT result
 
 [Actual four-pipeline benchmark and raw results](results/porffor-51039915836/README.md): all 40 correctness cases per pipeline and all 60 measured checksum series passed. On one CI runner, the same ReScript TypeScript body with annotations preserved had **1.03–1.33×** median throughput versus same-extension erased input, all ten median ratios above parity. Real native binaries were about 1.09 MB and cold process median startup was ~2.57 ms for typed output. This supplies a promising independent annotation-only control. Do not rank it directly against the Bun or Static Hermes runs without matched-host measurement.
+
+The [matched typed/erased Porffor C and x64 disassembly](benchmarks/porffor/local-codegen.md) provides strong causal evidence: the exact numeric kernel's native symbol has 99 static instruction lines typed vs 220 erased, and the typed version lacks the erased generic compare/ToNumeric calls. Both still use boxed arguments and integer conversion. This is not a dynamic instruction count or universal safety/performance claim.

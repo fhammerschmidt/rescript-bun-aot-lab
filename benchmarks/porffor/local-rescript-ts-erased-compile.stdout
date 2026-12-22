@@ -1,0 +1,6 @@
+       180ms  parsed
+      1070ms  generated IR
+       286ms  rendered C
+     35484ms  compiled 16/16 units (using cc)
+       116ms  linked native (using cc)
+[37.2s] compiled entry.mjs -> <scratch>/program (1.4MB)

@@ -1,0 +1,235 @@
+
+porf-check/pilot2/rescript-ts-erased/program:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+00000000000f5b90 <p_1y6ynew_numeric_m1y6ynew>:
+   f5b90:	push   %r15
+   f5b92:	mov    %rcx,%r15
+   f5b95:	push   %r14
+   f5b97:	mov    %rdi,%r14
+   f5b9a:	push   %r13
+   f5b9c:	push   %r12
+   f5b9e:	push   %rbp
+   f5b9f:	mov    %edx,%ebp
+   f5ba1:	push   %rbx
+   f5ba2:	mov    %rdx,%rbx
+   f5ba5:	sub    $0x48,%rsp
+   f5ba9:	movsd  %xmm2,0x28(%rsp)
+   f5baf:	mov    0x28(%rsp),%rax
+   f5bb4:	mov    %rsi,0x30(%rsp)
+   f5bb9:	mov    %rax,0x20(%rsp)
+   f5bbe:	movq   $0x0,0x10(%rsp)
+   f5bc7:	movq   $0x0,0x8(%rsp)
+   f5bd0:	movq   %xmm1,0x38(%rsp)
+   f5bd6:	cmp    $0x2,%edx
+   f5bd9:	jbe    f5e97 <p_1y6ynew_numeric_m1y6ynew+0x307>
+   f5bdf:	jmp    f5d12 <p_1y6ynew_numeric_m1y6ynew+0x182>
+   f5be4:	nopl   0x0(%rax)
+   f5be8:	movsd  0x20(%rsp),%xmm1
+   f5bee:	mov    %r13,%rdi
+   f5bf1:	mov    %rbx,%rsi
+   f5bf4:	movq   %r12,%xmm0
+   f5bf9:	movsd  %xmm3,0x18(%rsp)
+   f5bff:	call   ac5a0 <p_builtins___Porffor_compare>
+   f5c04:	movsd  0x18(%rsp),%xmm3
+   f5c0a:	cmp    $0xffffffff,%eax
+   f5c0d:	jne    f5d4f <p_1y6ynew_numeric_m1y6ynew+0x1bf>
+   f5c13:	mov    %r15,%rdi
+   f5c16:	cmp    $0x4,%r15d
+   f5c1a:	je     f5f00 <p_1y6ynew_numeric_m1y6ynew+0x370>
+   f5c20:	cmp    $0x1,%r15
+   f5c24:	je     f5c33 <p_1y6ynew_numeric_m1y6ynew+0xa3>
+   f5c26:	movapd %xmm3,%xmm0
+   f5c2a:	call   48280 <p_builtins___ecma262_ToNumeric>
+   f5c2f:	movapd %xmm0,%xmm3
+   f5c33:	movsd  0x1eaa5(%rip),%xmm0        # 1146e0 <porf_gc_slot_masks+0x3400>
+   f5c3b:	mulsd  %xmm3,%xmm0
+   f5c3f:	comisd 0x1ce09(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5c47:	jbe    f5c5b <p_1y6ynew_numeric_m1y6ynew+0xcb>
+   f5c49:	movsd  0x1ce07(%rip),%xmm6        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5c51:	comisd %xmm0,%xmm6
+   f5c55:	ja     f5ef0 <p_1y6ynew_numeric_m1y6ynew+0x360>
+   f5c5b:	call   5fc0 <porf_to_uint32_call>
+   f5c60:	movsd  0x10(%rsp),%xmm0
+   f5c66:	mulsd  0x1ea7a(%rip),%xmm0        # 1146e8 <porf_gc_slot_masks+0x3408>
+   f5c6e:	pxor   %xmm1,%xmm1
+   f5c72:	comisd 0x1cdd6(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5c7a:	cvtsi2sd %eax,%xmm1
+   f5c7e:	jbe    f5c92 <p_1y6ynew_numeric_m1y6ynew+0x102>
+   f5c80:	movsd  0x1cdd0(%rip),%xmm2        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5c88:	comisd %xmm0,%xmm2
+   f5c8c:	ja     f5ed0 <p_1y6ynew_numeric_m1y6ynew+0x340>
+   f5c92:	movsd  %xmm1,0x18(%rsp)
+   f5c98:	call   5fc0 <porf_to_uint32_call>
+   f5c9d:	movsd  0x18(%rsp),%xmm1
+   f5ca3:	pxor   %xmm0,%xmm0
+   f5ca7:	cvtsi2sd %eax,%xmm0
+   f5cab:	addsd  %xmm1,%xmm0
+   f5caf:	comisd 0x1cd99(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5cb7:	jbe    f5ccb <p_1y6ynew_numeric_m1y6ynew+0x13b>
+   f5cb9:	movsd  0x1cd97(%rip),%xmm1        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5cc1:	comisd %xmm0,%xmm1
+   f5cc5:	ja     f5ee0 <p_1y6ynew_numeric_m1y6ynew+0x350>
+   f5ccb:	call   5fc0 <porf_to_uint32_call>
+   f5cd0:	add    $0x7,%eax
+   f5cd3:	pxor   %xmm3,%xmm3
+   f5cd7:	movsd  0x1ea11(%rip),%xmm0        # 1146f0 <porf_gc_slot_masks+0x3410>
+   f5cdf:	movsd  0x10(%rsp),%xmm4
+   f5ce5:	and    $0x3ff,%eax
+   f5cea:	addsd  0x1ccfe(%rip),%xmm4        # 1129f0 <porf_gc_slot_masks+0x1710>
+   f5cf2:	mov    $0x1,%r15d
+   f5cf8:	cvtsi2sd %eax,%xmm3
+   f5cfc:	movsd  %xmm4,0x10(%rsp)
+   f5d02:	mulsd  %xmm3,%xmm0
+   f5d06:	addsd  0x8(%rsp),%xmm0
+   f5d0c:	movsd  %xmm0,0x8(%rsp)
+   f5d12:	mov    0x10(%rsp),%r12
+   f5d17:	mov    $0x1,%r13d
+   f5d1d:	cmp    $0x7,%ebp
+   f5d20:	jne    f5be8 <p_1y6ynew_numeric_m1y6ynew+0x58>
+   f5d26:	cvttsd2si 0x28(%rsp),%rax
+   f5d2d:	test   %eax,%eax
+   f5d2f:	jne    f5be8 <p_1y6ynew_numeric_m1y6ynew+0x58>
+   f5d35:	movsd  0x10(%rsp),%xmm4
+   f5d3b:	ucomisd %xmm4,%xmm4
+   f5d3f:	jp     f5d4f <p_1y6ynew_numeric_m1y6ynew+0x1bf>
+   f5d41:	pxor   %xmm0,%xmm0
+   f5d45:	comisd %xmm4,%xmm0
+   f5d49:	ja     f5c13 <p_1y6ynew_numeric_m1y6ynew+0x83>
+   f5d4f:	test   %r14d,%r14d
+   f5d52:	jne    f5f80 <p_1y6ynew_numeric_m1y6ynew+0x3f0>
+   f5d58:	mov    0x8(%rsp),%rax
+   f5d5d:	add    $0x48,%rsp
+   f5d61:	pop    %rbx
+   f5d62:	pop    %rbp
+   f5d63:	movq   %rax,%xmm0
+   f5d68:	pop    %r12
+   f5d6a:	mov    $0x1,%eax
+   f5d6f:	pop    %r13
+   f5d71:	pop    %r14
+   f5d73:	pop    %r15
+   f5d75:	ret
+   f5d76:	cs nopw 0x0(%rax,%rax,1)
+   f5d80:	movsd  0x28(%rsp),%xmm6
+   f5d86:	ucomisd %xmm6,%xmm6
+   f5d8a:	jp     f5d4f <p_1y6ynew_numeric_m1y6ynew+0x1bf>
+   f5d8c:	movapd %xmm6,%xmm0
+   f5d90:	comisd 0x10(%rsp),%xmm0
+   f5d96:	jbe    f5d4f <p_1y6ynew_numeric_m1y6ynew+0x1bf>
+   f5d98:	mov    %r15,%rdi
+   f5d9b:	cmp    $0x4,%r15d
+   f5d9f:	je     f5f58 <p_1y6ynew_numeric_m1y6ynew+0x3c8>
+   f5da5:	cmp    $0x1,%r15
+   f5da9:	je     f5db8 <p_1y6ynew_numeric_m1y6ynew+0x228>
+   f5dab:	movapd %xmm3,%xmm0
+   f5daf:	call   48280 <p_builtins___ecma262_ToNumeric>
+   f5db4:	movapd %xmm0,%xmm3
+   f5db8:	movsd  0x1e920(%rip),%xmm0        # 1146e0 <porf_gc_slot_masks+0x3400>
+   f5dc0:	mulsd  %xmm3,%xmm0
+   f5dc4:	comisd 0x1cc84(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5dcc:	jbe    f5de0 <p_1y6ynew_numeric_m1y6ynew+0x250>
+   f5dce:	movsd  0x1cc82(%rip),%xmm7        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5dd6:	comisd %xmm0,%xmm7
+   f5dda:	ja     f5f38 <p_1y6ynew_numeric_m1y6ynew+0x3a8>
+   f5de0:	call   5fc0 <porf_to_uint32_call>
+   f5de5:	movsd  0x10(%rsp),%xmm0
+   f5deb:	mulsd  0x1e8f5(%rip),%xmm0        # 1146e8 <porf_gc_slot_masks+0x3408>
+   f5df3:	pxor   %xmm1,%xmm1
+   f5df7:	comisd 0x1cc51(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5dff:	cvtsi2sd %eax,%xmm1
+   f5e03:	jbe    f5e17 <p_1y6ynew_numeric_m1y6ynew+0x287>
+   f5e05:	movsd  0x1cc4b(%rip),%xmm2        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5e0d:	comisd %xmm0,%xmm2
+   f5e11:	ja     f5f48 <p_1y6ynew_numeric_m1y6ynew+0x3b8>
+   f5e17:	movsd  %xmm1,0x18(%rsp)
+   f5e1d:	call   5fc0 <porf_to_uint32_call>
+   f5e22:	movsd  0x18(%rsp),%xmm1
+   f5e28:	pxor   %xmm0,%xmm0
+   f5e2c:	cvtsi2sd %eax,%xmm0
+   f5e30:	addsd  %xmm1,%xmm0
+   f5e34:	comisd 0x1cc14(%rip),%xmm0        # 112a50 <porf_gc_slot_masks+0x1770>
+   f5e3c:	jbe    f5e50 <p_1y6ynew_numeric_m1y6ynew+0x2c0>
+   f5e3e:	movsd  0x1cc12(%rip),%xmm1        # 112a58 <porf_gc_slot_masks+0x1778>
+   f5e46:	comisd %xmm0,%xmm1
+   f5e4a:	ja     f5f28 <p_1y6ynew_numeric_m1y6ynew+0x398>
+   f5e50:	call   5fc0 <porf_to_uint32_call>
+   f5e55:	add    $0x7,%eax
+   f5e58:	pxor   %xmm3,%xmm3
+   f5e5c:	movsd  0x1e88c(%rip),%xmm0        # 1146f0 <porf_gc_slot_masks+0x3410>
+   f5e64:	movsd  0x10(%rsp),%xmm5
+   f5e6a:	and    $0x3ff,%eax
+   f5e6f:	addsd  0x1cb79(%rip),%xmm5        # 1129f0 <porf_gc_slot_masks+0x1710>
+   f5e77:	mov    $0x1,%r15d
+   f5e7d:	cvtsi2sd %eax,%xmm3
+   f5e81:	movsd  %xmm5,0x10(%rsp)
+   f5e87:	mulsd  %xmm3,%xmm0
+   f5e8b:	addsd  0x8(%rsp),%xmm0
+   f5e91:	movsd  %xmm0,0x8(%rsp)
+   f5e97:	mov    $0x1,%r13d
+   f5e9d:	cmp    $0x1,%rbx
+   f5ea1:	je     f5d80 <p_1y6ynew_numeric_m1y6ynew+0x1f0>
+   f5ea7:	cmp    $0x2,%ebp
+   f5eaa:	jne    f5d4f <p_1y6ynew_numeric_m1y6ynew+0x1bf>
+   f5eb0:	cvttsd2si 0x28(%rsp),%rax
+   f5eb7:	pxor   %xmm0,%xmm0
+   f5ebb:	mov    %eax,%eax
+   f5ebd:	cvtsi2sd %rax,%xmm0
+   f5ec2:	jmp    f5d90 <p_1y6ynew_numeric_m1y6ynew+0x200>
+   f5ec7:	nopw   0x0(%rax,%rax,1)
+   f5ed0:	cvttsd2si %xmm0,%rax
+   f5ed5:	jmp    f5ca3 <p_1y6ynew_numeric_m1y6ynew+0x113>
+   f5eda:	nopw   0x0(%rax,%rax,1)
+   f5ee0:	cvttsd2si %xmm0,%rax
+   f5ee5:	jmp    f5cd0 <p_1y6ynew_numeric_m1y6ynew+0x140>
+   f5eea:	nopw   0x0(%rax,%rax,1)
+   f5ef0:	cvttsd2si %xmm0,%rax
+   f5ef5:	jmp    f5c60 <p_1y6ynew_numeric_m1y6ynew+0xd0>
+   f5efa:	nopw   0x0(%rax,%rax,1)
+   f5f00:	movsd  0x1e7d8(%rip),%xmm1        # 1146e0 <porf_gc_slot_masks+0x3400>
+   f5f08:	movapd %xmm3,%xmm0
+   f5f0c:	mov    %r15,%rsi
+   f5f0f:	mov    $0x1,%edx
+   f5f14:	mov    $0x2,%edi
+   f5f19:	call   34ae0 <p_builtins___Porffor_bigint_binop>
+   f5f1e:	jmp    f5c3f <p_1y6ynew_numeric_m1y6ynew+0xaf>
+   f5f23:	nopl   0x0(%rax,%rax,1)
+   f5f28:	cvttsd2si %xmm0,%rax
+   f5f2d:	jmp    f5e55 <p_1y6ynew_numeric_m1y6ynew+0x2c5>
+   f5f32:	nopw   0x0(%rax,%rax,1)
+   f5f38:	cvttsd2si %xmm0,%rax
+   f5f3d:	jmp    f5de5 <p_1y6ynew_numeric_m1y6ynew+0x255>
+   f5f42:	nopw   0x0(%rax,%rax,1)
+   f5f48:	cvttsd2si %xmm0,%rax
+   f5f4d:	jmp    f5e28 <p_1y6ynew_numeric_m1y6ynew+0x298>
+   f5f52:	nopw   0x0(%rax,%rax,1)
+   f5f58:	movsd  0x1e780(%rip),%xmm1        # 1146e0 <porf_gc_slot_masks+0x3400>
+   f5f60:	movapd %xmm3,%xmm0
+   f5f64:	mov    %r15,%rsi
+   f5f67:	mov    $0x1,%edx
+   f5f6c:	mov    $0x2,%edi
+   f5f71:	call   34ae0 <p_builtins___Porffor_bigint_binop>
+   f5f76:	jmp    f5dc4 <p_1y6ynew_numeric_m1y6ynew+0x234>
+   f5f7b:	nopl   0x0(%rax,%rax,1)
+   f5f80:	mov    0x8(%rsp),%r12
+   f5f85:	movsd  0x38(%rsp),%xmm1
+   f5f8b:	mov    %r13,%rdi
+   f5f8e:	mov    0x30(%rsp),%rsi
+   f5f93:	add    $0x48,%rsp
+   f5f97:	pop    %rbx
+   f5f98:	movq   %r12,%xmm0
+   f5f9d:	pop    %rbp
+   f5f9e:	pop    %r12
+   f5fa0:	pop    %r13
+   f5fa2:	pop    %r14
+   f5fa4:	pop    %r15
+   f5fa6:	jmp    5f00 <porf_ctor_ret>
+
+Disassembly of section .fini:
