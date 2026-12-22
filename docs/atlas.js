@@ -32,7 +32,7 @@ function findings(){
  if(por.length)card("green","Porffor · two native runs",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed medians exceed physical erasure across both runs. In the tuning run, LTO + native CPU adds ~7% geometric-mean throughput to typed code; type optimization has a larger effect.");
  card("blue","Static Hermes · typed experiment",runs.some(r=>r.short==="Hermes · typed probe")?"1 / 10 kernels":hermes?"160 checks":"Pending","Stock typed TS fails in TypedLib. A local parser patch enables numeric code; the other nine typed workloads still fail. Scope-matched numeric throughput is parity. The untyped TS transform remains a distinct control.");
  if(perry)card("","Perry · native LLVM","Mixed","All six native inputs pass; typed records and options improve, but variants and immutable states regress by roughly 70%.");
- if(script)card("green","scriptc · isolated native numeric","2.99×","Same-body typed vs erased numeric, repeated with a 3.35× result. Full typed emitted suite fails strict TypeScript checking.");
+ if(script)card("green","scriptc · isolated native numeric","2.99×","Same-body typed vs erased numeric, repeated with a 3.35× result. The original full typed suite failed strict checking; the fixed emitter now passes all ten scriptc workloads, ~6× geometric-mean over ordinary emitted JS.");
 }
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el("option","",t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected}
 function setRun(i){

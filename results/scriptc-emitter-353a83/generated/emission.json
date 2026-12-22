@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "js",
+    "wallMs": 16.199109000000007,
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "kind": "ts",
+    "wallMs": 14.543069000000003,
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]
