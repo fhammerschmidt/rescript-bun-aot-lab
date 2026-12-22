@@ -41,7 +41,7 @@ function run(cmd,args){
 }
 const stats=xs=>{const a=xs.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?{count:a.length,median:(a[(a.length-1)>>1]+a[a.length>>1])/2,p95:a[Math.ceil(a.length*.95)-1]}:null};
 mkdirSync(work,{recursive:true});
-const result={upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch()},settings:{runs,n,warmups,reps,checks},kernels:{}};
+const result={upstream:"d741d1a662e05318f610a23829ffffa97a700b6f",inputCompiler:"d5158ff0ac33987b4d141c6ce06372b7b5807de8",hardware:{cpu:cpus()[0]?.model,logical:cpus().length,os:platform(),kernel:release(),arch:arch()},settings:{runs,n,warmups,reps,checks},localPreludePatch:process.env.SHERMES_PATCH_TYPED_PRELUDE==="1",kernels:{}};
 const save=()=>writeFileSync(join(work,"results.json"),JSON.stringify(result,null,2)+"\n");
 for(const name of Object.keys(groups)){
  const pair=result.kernels[name]={};
@@ -60,9 +60,9 @@ function hermesProbeRun() {
 hermesProbeRun();
 `;
  const entries=[];
- for(const typed of [true,false]){
-  const mode=typed?"typed":"erased",dir=join(work,name,mode);mkdirSync(dir,{recursive:true});
-  const flags=typed?["-typed","-parse-ts"]:[];
+ for(const mode of ["typed","erased","erased-static-builtins"]){
+  const typed=mode==="typed",dir=join(work,name,mode);mkdirSync(dir,{recursive:true});
+  const flags=typed?["-typed","-parse-ts"]:mode==="erased-static-builtins"?["-fstatic-builtins"]:[];
   const entry=join(dir,typed?"entry.ts":"entry.js"),exe=join(dir,"native");
   writeFileSync(entry,(typed?body:stripTypeScriptTypes(body,{mode:"strip"}))+driver);
   const c=run(shermes,["-O",...flags,entry,"-o",exe]);
