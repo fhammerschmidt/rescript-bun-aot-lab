@@ -1,0 +1,1 @@
+nm: /home/runner/work/_temp/perry-results/rescript-ts-erased/program: no symbols
