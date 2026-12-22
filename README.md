@@ -1,5 +1,7 @@
 # ReScript × Bun AOT lab
 
+Interactive [benchmark atlas (site source)](docs/index.html) with charts and links to the underlying data. Publish from `main` / `docs` using GitHub Pages.
+
 Experimental investigation of [ReScript #9211](https://github.com/rescript-lang/rescript/pull/9211), [Bun AOT](https://bun.com/docs/compiler/aot), and [One](https://onestack.dev/docs/introduction). This is an experiment, not a release commitment.
 
 ## Status (December 22, 2026)
