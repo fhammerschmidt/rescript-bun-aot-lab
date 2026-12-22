@@ -38,8 +38,12 @@ $('baseline-provenance').textContent='Agent-written TS: model '+(provenance.type
 const complete=runs.filter(r=>r.status==='complete');
 $('trial-count').textContent=String(complete[0]?.settings?.runs??7);
 const matched=complete.length>1&&complete.every(r=>r.sameRunner===true);
-const calibrated=matched&&complete.every(r=>['same-runner-calibrated-v2','same-runner-calibrated-v3'].includes(r.protocol));
-const calibratedVersion=complete.every(r=>r.protocol==='same-runner-calibrated-v3')?'v3':'v2';
+const stdlib=matched&&complete.length===7&&complete.every(r=>r.protocol==='same-runner-calibrated-v4'&&r.buildMode==='rescript-build-stdlib'&&r.runtimePackage===complete[0].runtimePackage);
+const calibrated=matched&&complete.every(r=>['same-runner-calibrated-v2','same-runner-calibrated-v3','same-runner-calibrated-v4'].includes(r.protocol));
+const calibratedVersion=stdlib?'v4':complete.every(r=>r.protocol==='same-runner-calibrated-v3')?'v3':'v2';
+const badge=$('build-status');
+badge.classList.toggle('verified-build',stdlib);
+badge.textContent=stdlib?'Verified stdlib build · ReScript runtime '+complete[0].runtimeVersion+' · real rescript build with cross-module inline':complete.length?'Previous isolated-kernel baseline · without the ReScript v13 stdlib. These measurements do not represent the new stdlib build.':'Waiting for the verified ReScript v13 stdlib build.';
 $('revision').textContent='ReScript emitter '+runs[0].commit.slice(0,7)+(calibrated?' · One runner, sequential calibrated workloads ('+calibratedVersion+')':matched?' · One runner, sequential measurements (v1)':complete.length?' · Separate runners; cross-engine comparisons are provisional':' · Waiting for a verified current benchmark');
 runs.forEach((r,i)=>{const b=el('button',r.engine==='Node.js'?'node-tab':'',r.short);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setRun(i));$('run-tabs').append(b)});
 

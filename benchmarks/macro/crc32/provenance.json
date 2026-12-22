@@ -3,7 +3,16 @@
   "upstream": "https://github.com/jlucaso1/js-compiled/blob/d81e82462098dca1b4a844b03914a972313485fb/benches/15-crc32.ts",
   "revision": "d81e82462098dca1b4a844b03914a972313485fb",
   "license": "MIT (Copyright 2026 João Lucas de Oliveira Lopes, see LICENSE.upstream)",
-  "canonical": {"n": 8388608, "seed": 0, "rounds": 40, "expected": 62051195},
-  "timing": {"n": 262144, "rounds": 40},
-  "adaptation": "The original IEEE-754 LCG and Int32Array/Uint8Array topology, byte mutations, CRC polynomial and exact unsigned modular arithmetic are preserved. Both matched TS and ReScript ports inline the original CRC function; seeds are 123456789 + seed, n is byte size, each of forty passes changes one byte. Raw result is retained; the shared driver uses raw modulo 1,000,000,007. The verifier runs independently from upstream source, changing only SIZE and initial seed for scaled cases."
+  "canonical": {
+    "n": 8388608,
+    "seed": 0,
+    "rounds": 40,
+    "expected": 62051195
+  },
+  "timing": {
+    "n": 262144,
+    "rounds": 40
+  },
+  "adaptation": "The original IEEE-754 LCG and Int32Array/Uint8Array topology, byte mutations, CRC polynomial and exact unsigned modular arithmetic are preserved. Both matched TS and ReScript ports inline the original CRC function; seeds are 123456789 + seed, n is byte size, each of forty passes changes one byte. Raw result is retained; the shared driver uses raw modulo 1,000,000,007. The verifier runs independently from upstream source, changing only SIZE and initial seed for scaled cases.",
+  "rescript": "Normal ReScript 13 stdlib build; uses Int, Int32Array and Uint8Array constructors and indexed access, with Option.getUnsafe on known in-bounds indices. Retains the exact upstream arithmetic and shared adapted baseline's modulo loops. The compiler lowers to native typed-array reads/writes; no synthetic bindings or runtime imports."
 }

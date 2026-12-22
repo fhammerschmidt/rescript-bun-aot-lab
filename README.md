@@ -2,7 +2,7 @@
 
 [Live benchmarks](https://fhammerschmidt.github.io/rescript-bun-aot-lab/)
 
-Investigating the [experimental ReScript TypeScript emitter](https://github.com/rescript-lang/rescript/pull/9607) with Bun, Porffor, Static Hermes, Perry, scriptc, TSN and the Node.js baseline. Two benchmark suites; all engines run sequentially on one runner per workload.
+Investigating the [experimental ReScript TypeScript emitter](https://github.com/rescript-lang/rescript/pull/9607) with Bun, Porffor, Static Hermes, Perry, scriptc, TSN and the Node.js baseline. Two benchmark suites use ordinary ReScript builds with the exact standard library and runtime. All engines run sequentially on one runner per workload.
 
 ## Reproduce
 

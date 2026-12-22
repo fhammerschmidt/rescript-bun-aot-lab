@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 import {verifyTsnToolchain,tsnNativeLane} from "./verify-tsn.mjs";
+import {verifyStdlibReceipt} from "./verify-stdlib.mjs";
 
 const repo=fileURLToPath(new URL("../",import.meta.url));
 const json=p=>JSON.parse(readFileSync(p,"utf8"));
@@ -26,8 +27,10 @@ function summarize(name,root,runURL){
  const expected=workloads[name],b=join(root,"benchmarks");
  const receipt=json(join(b,"generated/receipt.json")),config=json(join(b,"calibration.json"));
  assert.equal(receipt.commit,current.commit,"wrong compiler pin");
- assert(["macro-fixed-v1","macro-fixed-v2"].includes(receipt.protocol),"unsupported macro protocol");
- const sevenEngine=receipt.protocol==="macro-fixed-v2";
+ assert(["macro-fixed-v1","macro-fixed-v2","macro-fixed-v3"].includes(receipt.protocol),"unsupported macro protocol");
+ const stdlib=receipt.protocol==="macro-fixed-v3";
+ const sevenEngine=stdlib||receipt.protocol==="macro-fixed-v2";
+ const buildProvenance=stdlib?verifyStdlibReceipt(receipt):{};
  assert.equal(receipt.calibrationSha256,sha(join(b,"calibration.json")));
  assert.deepEqual(receipt.calibration,config);
  assert.deepEqual(config,{schemaVersion:1,...expected,sampleRuns:7,compileTrials:2,workloads:{[name]:{warmups:expected.warmups,repetitions:expected.repetitions}}});
@@ -94,7 +97,7 @@ function summarize(name,root,runURL){
  // An unsupported experimental AOT lane is a result, not a workflow error.
  // But both JS/TS and emitted forms must execute correctly in Node.
  assert(Object.values(output.node.pipelines).every(p=>p.correct),"Node control failed");
- return {name,commit:receipt.commit,runURL,hardware:receipt.runner,n:expected.n,unit:expected.unit,warmups:expected.warmups,repetitions:expected.repetitions,runs:config.sampleRuns,compileTrials:config.compileTrials,engines:output};
+ return {name,commit:receipt.commit,protocol:receipt.protocol,...buildProvenance,runURL,hardware:receipt.runner,n:expected.n,unit:expected.unit,warmups:expected.warmups,repetitions:expected.repetitions,runs:config.sampleRuns,compileTrials:config.compileTrials,engines:output};
 }
 const [mode,arg1,arg2,arg3]=process.argv.slice(2);
 if(mode==="--validate"){
@@ -105,5 +108,7 @@ if(mode==="--validate"){
  assert(mode==="--publish","usage: --validate <workload> <artifact-root> <run-url> | --publish <artifact-root> <run-url>");
  const root=resolve(arg1),runURL=arg2;
  const result=Object.keys(workloads).map(name=>summarize(name,join(root,"macro-"+name),runURL));
+ assert(result.every(w=>w.protocol===result[0].protocol),"Do not mix macro protocols");
+ if(result[0].protocol==="macro-fixed-v3")for(const w of result)for(const key of ["buildMode","runtimePackage","runtimeVersion"])assert.equal(w[key],result[0][key],"Different ReScript runtimes across macro workloads");
  writeFileSync(join(repo,"docs/macro/data.json"),JSON.stringify({status:"complete",workloads:result})+"\n");
 }

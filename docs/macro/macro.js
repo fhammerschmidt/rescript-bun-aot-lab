@@ -9,7 +9,10 @@ function laneList(engine,form){
  return [form];
 }
 export function render(data){
- if(data.status!=="complete"){$("status").textContent=data.note||"Waiting for verified independent AOT benchmark results.";return;}
+ if(data.status!=="complete"){$("build-status").textContent="Waiting for the verified ReScript v13 stdlib build.";$("status").textContent=data.note||"Waiting for verified independent AOT benchmark results.";return;}
+ const stdlib=data.workloads.length>0&&data.workloads.every(w=>w.protocol==="macro-fixed-v3"&&w.buildMode==="rescript-build-stdlib"&&w.runtimePackage===data.workloads[0].runtimePackage);
+ const badge=$("build-status");badge.classList.toggle("verified-build",stdlib);
+ badge.textContent=stdlib?"Verified stdlib build · ReScript runtime "+data.workloads[0].runtimeVersion+" · real rescript build with cross-module inline":"Previous isolated-kernel baseline · without the ReScript v13 stdlib. These measurements do not represent the new stdlib build.";
  $("status").textContent="Exact ReScript "+data.workloads[0].commit.slice(0,7)+" · seven samples per available lane";
  function draw(){
   const form=$("form").value,metric=$("metric").value,stat=$("stat").value;

@@ -43,6 +43,6 @@ writeFileSync(hermes,readFileSync(hermes,"utf8").replace("independently authored
 const config={schemaVersion:1,...settings,sampleRuns:7,compileTrials:2,workloads:{[name]:{warmups:settings.warmups,repetitions:settings.repetitions}}};
 writeFileSync(join(dst,"calibration.json"),JSON.stringify(config,null,2)+"\n");
 const compiler=JSON.parse(readFileSync(join(dst,"current-compiler.json"),"utf8"));
-compiler.protocol="macro-fixed-v2";
+compiler.protocol="macro-fixed-v3";
 writeFileSync(join(dst,"current-compiler.json"),JSON.stringify(compiler,null,2)+"\n");
 console.log(target);

@@ -5,7 +5,7 @@
   "license": "MIT (LICENSE.upstream)",
   "baseline": "Upstream TypeScript adapted to export the parameterized kernel; JavaScript is annotation-stripped from that same source, not a separately authored implementation.",
   "adaptation": "n controls record count; upstream's fixed seed 2024 becomes 2024+seed; all five aggregation passes retained. Raw result retained, reported checksum reduced modulo 1000000007.",
-  "rescript": "LCG uses float multiplication then int32 conversion to retain JavaScript Number rounding, values/aggregates use floats for full sums, Map key iterator copied with Array.from then sorted (upstream uses for-of plus push). Type aliases describe Map methods but preview emitter emits new Map() without generic arguments.",
+  "rescript": "Normal ReScript 13 stdlib build; uses Int/Float, Array, Map.t<string,float>, Option.getOr (cross-module @inline), IteratorObject and Ordering. LCG uses float multiplication then int32 conversion to retain JavaScript Number rounding, values/aggregates use floats for full sums. The five ASCII key categories are copied with Array.from then sorted with a lexical comparator (equivalent to upstream for-of plus push and default sort). The experimental emitter still emits new Map() without generic arguments. String.compare was tested and emits a Primitive_string.mjs runtime import whose exact bundled runtime has no TS declaration (TS7016); use ordinary string operators and stdlib Ordering for the lexical comparator, without patching emitted TS.",
   "canonical": {
     "n": 4000000,
     "seed": 0,
@@ -15,6 +15,6 @@
     "n": 100000,
     "warmups": 2,
     "repetitions": 5,
-    "note": "Pilot fastest median about 4.62 ms/invocation; five repetitions target ~23 ms per measured interval on that host."
+    "note": "Pre-stdlib calibration pilot: fastest median about 4.62 ms/invocation; retain the same five repetitions across all lanes for comparability."
   }
 }
