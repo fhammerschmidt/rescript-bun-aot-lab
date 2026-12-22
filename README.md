@@ -48,3 +48,7 @@ node benchmarks/run.mjs
 ## Exact PR results (source-built, December 22)
 
 [Full report, raw results, generated code and disassembly](results/exact-51034359004/README.md) from [CI run 51034359004](https://github.com/fhammerschmidt/rescript-bun-aot-lab/actions/runs/51034359004). All seven pipelines agreed on 40 correctness cases each and all 105 measured checksum series. Typed TS AOT startup median 5.02 ms, peak RSS 38,568 KiB; normal JS AOT 5.15 ms and 38,684 KiB. Compared with the same typed implementation with annotations erased, median throughput ratios ranged **0.93–1.11×**. Against Bun's internal erasure, **1.00–1.20×**. Exact machine code shows a shorter recursive-variant layout test under typing, but both do fixed-offset property loads and retain guards. Type annotations change code generation; no general speedup is established. The standalone sample needs explicit primitive externals, and One's exact emitted typed probe surfaced two binding type-check failures despite a web build. See the report for the limitations.
+
+## Additional JavaScript AOT engines
+
+We are adding [Static Hermes](https://github.com/meta/hermes) and [Porffor](https://github.com/CanadaHonk/porffor) as independent AOT controls. See [cross-engine protocol](notes/cross-engine-protocol.md). Native compilation, execution correctness, available type modes and runtime support are evaluated separately; unsupported workloads are not treated as either zero performance or successful runs.
