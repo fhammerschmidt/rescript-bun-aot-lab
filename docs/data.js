@@ -2310,5 +2310,190 @@ window.LAB_RUNS = [
         "unavailable": {}
       }
     }
+  },
+  {
+    "engine": "Static Hermes",
+    "short": "Hermes · scope",
+    "title": "Static Hermes — patched scope-matched numeric",
+    "workloads": [
+      "numeric"
+    ],
+    "erasure": null,
+    "date": null,
+    "hardware": {
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "logical": 4,
+      "os": "linux",
+      "kernel": "7.0.0-1018-aws",
+      "arch": "x64"
+    },
+    "settings": {
+      "runs": 15,
+      "n": 1000000,
+      "warmups": 3,
+      "reps": 8,
+      "checks": [
+        [
+          1,
+          0
+        ],
+        [
+          100,
+          13
+        ],
+        [
+          1000,
+          42
+        ],
+        [
+          20000,
+          1023
+        ]
+      ],
+      "scopeControl": true
+    },
+    "version": "Source d741d1a662e0 + local prelude fix",
+    "url": "https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/results/hermes-scope-51055399897",
+    "note": "Numeric only, n=1,000,000. Matched explicit strict IIFE and static builtins on both. Default throughput parity (71.43M ops/s), no-inline difference ~0.8%. Typed script option lacks TypedLib and fails. Direct calls and comparison code differ even where measured throughput does not.",
+    "pipelines": {
+      "scope-typed-wrapped": {
+        "executableBytes": 26792,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 71428571.42857143,
+              "p95": 71428571.42857143
+            }
+          },
+          "processWallMs": {
+            "count": 15,
+            "median": 160.49699300000066,
+            "p95": 161.45580699999982
+          },
+          "maxRSSKiB": {
+            "count": 15,
+            "median": 8512,
+            "p95": 8572
+          }
+        },
+        "unavailable": {
+          "numeric": "not available"
+        }
+      },
+      "scope-erased-wrapped": {
+        "executableBytes": 22224,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 71428571.42857143,
+              "p95": 71428571.42857143
+            }
+          },
+          "processWallMs": {
+            "count": 15,
+            "median": 160.00570000000153,
+            "p95": 161.23216500000126
+          },
+          "maxRSSKiB": {
+            "count": 15,
+            "median": 8492,
+            "p95": 8568
+          }
+        },
+        "unavailable": {
+          "numeric": "not available"
+        }
+      },
+      "scope-typed-script-wrapped": {
+        "executableBytes": null,
+        "summary": {
+          "throughput": {
+            "numeric": null
+          },
+          "processWallMs": null,
+          "maxRSSKiB": null
+        },
+        "unavailable": {
+          "numeric": "compile failed"
+        }
+      },
+      "scope-erased-script-wrapped": {
+        "executableBytes": 22224,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 71428571.42857143,
+              "p95": 72072072.07207207
+            }
+          },
+          "processWallMs": {
+            "count": 15,
+            "median": 160.0898670000006,
+            "p95": 160.65374500000144
+          },
+          "maxRSSKiB": {
+            "count": 15,
+            "median": 8488,
+            "p95": 8568
+          }
+        },
+        "unavailable": {
+          "numeric": "not available"
+        }
+      },
+      "scope-typed-wrapped-noinline": {
+        "executableBytes": 31424,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 66666666.666666664,
+              "p95": 67226890.75630252
+            }
+          },
+          "processWallMs": {
+            "count": 15,
+            "median": 171.2501140000004,
+            "p95": 171.96797999999944
+          },
+          "maxRSSKiB": {
+            "count": 15,
+            "median": 8504,
+            "p95": 8560
+          }
+        },
+        "unavailable": {
+          "numeric": "not available"
+        }
+      },
+      "scope-erased-wrapped-noinline": {
+        "executableBytes": 22528,
+        "summary": {
+          "throughput": {
+            "numeric": {
+              "count": 15,
+              "median": 66115702.47933884,
+              "p95": 66666666.666666664
+            }
+          },
+          "processWallMs": {
+            "count": 15,
+            "median": 172.69753599999967,
+            "p95": 174.3604209999994
+          },
+          "maxRSSKiB": {
+            "count": 15,
+            "median": 8504,
+            "p95": 8568
+          }
+        },
+        "unavailable": {
+          "numeric": "not available"
+        }
+      }
+    }
   }
 ];

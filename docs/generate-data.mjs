@@ -69,5 +69,14 @@ runs.push({engine:"Static Hermes",short:"Hermes · typed probe",title:"Static He
  url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/results/"+hermesFolder,
  note:"Isolated executables at n=200,000. Stock typed mode failed even the smoke; the local TypedLib parser patch passes it, but only numeric compiles in typed mode. All erased controls passed. Missing typed bars mean compile failures, not zero throughput. Typed numeric differs in automatic lexical wrapping; do not infer annotation-only speedup. See report for exact diagnostics.",
  pipelines:partialPipelines});
+const scopeFolder="hermes-scope-51055399897";
+const scope=JSON.parse(await readFile(new URL("../results/"+scopeFolder+"/raw/results.json",import.meta.url),"utf8"));
+runs.push({engine:"Static Hermes",short:"Hermes · scope",title:"Static Hermes — patched scope-matched numeric",workloads:["numeric"],erasure:null,date:null,
+ hardware:scope.hardware,settings:scope.settings,version:"Source "+scope.upstream.slice(0,12)+" + local prelude fix",
+ url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/results/"+scopeFolder,
+ note:"Numeric only, n=1,000,000. Matched explicit strict IIFE and static builtins on both. Default throughput parity (71.43M ops/s), no-inline difference ~0.8%. Typed script option lacks TypedLib and fails. Direct calls and comparison code differ even where measured throughput does not.",
+ pipelines:Object.fromEntries(Object.entries(scope.kernels.numeric).map(([mode,p])=>["scope-"+mode,{executableBytes:p.bytes??null,
+ summary:{throughput:{numeric:p.summary.throughput},processWallMs:p.summary.wallMs,maxRSSKiB:p.summary.rssKiB},
+ unavailable:{numeric:p.compile.status!==0?"compile failed":p.summary.valid!==scope.settings.runs?"correctness failed":"not available"}}]))});
 await writeFile(new URL("./data.js",import.meta.url),"// Generated from repository raw summaries; see generate-data.mjs.\nwindow.LAB_RUNS = "+JSON.stringify(runs,null,2)+";\n");
 

@@ -13,11 +13,12 @@ names["rescript-ts-no-opt-types"]="ReScript TS · no type optimization";
 names["rescript-ts-patched-typed"]="ReScript TS · patched typed";
 names["rescript-ts-erased-isolated"]="Erased TS · default";
 names["rescript-ts-erased-static-builtins"]="Erased TS · matched builtins";
+for(const [mode,label] of [["typed-wrapped","Typed TS · matched scope"],["erased-wrapped","Erased TS · matched scope"],["typed-script-wrapped","Typed TS · script"],["erased-script-wrapped","Erased TS · script"],["typed-wrapped-noinline","Typed TS · no inline"],["erased-wrapped-noinline","Erased TS · no inline"]])names["scope-"+mode]=label;
 const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
 const n = (v,metric) => v == null ? "—" : metric==="throughput" ? (v>=1e6?fmt.format(v/1e6)+" M":v>=1e3?fmt.format(v/1e3)+" k":fmt.format(v)) : metric==="maxRSSKiB" ? fmt.format(v/1024)+" MiB" : metric==="executableBytes" ? (v>=1048576?fmt.format(v/1048576)+" MiB":fmt.format(v/1024)+" KiB") : fmt.format(v)+" ms";
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!=null)a.textContent=txt;return a;};
 const metrics={throughput:"Execution throughput",startupMs:"Cold startup",readyMs:"Ready sentinel",processWallMs:"Process wall time",maxRSSKiB:"Peak RSS",compileMs:"Compilation time",executableBytes:"Executable file size"};
-const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform")||id.includes("no-opt-types"))?"erased":id.includes("rescript-ts")?"typed":id.includes("rescript-js")?"js":"";
+const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform")||id.includes("no-opt-types"))?"erased":(id.includes("rescript-ts")||id.startsWith("scope-typed"))?"typed":id.includes("rescript-js")?"js":"";
 let active=0;
 function ratio(run,key){const pair=run.erasure;if(!pair)return null;return run.pipelines[pair[0]].summary.throughput[key].median/run.pipelines[pair[1]].summary.throughput[key].median}
 function findings(){
@@ -28,7 +29,7 @@ function findings(){
  function card(cls,tag,title,body){let a=el("article","card "+cls);a.append(el("div","tag",tag),el("h3","",title),el("p","",body));box.append(a)}
  card("","Bun · two independent runs",Math.min(...bun).toFixed(2)+"–"+Math.max(...bun).toFixed(2)+"×","Typed vs physically erased output: no consistent throughput advantage. Timing varies by workload and host.");
  if(por.length)card("green","Porffor · two native runs",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed medians exceed physical erasure across both runs. In the tuning run, LTO + native CPU adds ~7% geometric-mean throughput to typed code; type optimization has a larger effect.");
- card("blue","Static Hermes · typed experiment",runs.some(r=>r.short==="Hermes · typed probe")?"1 / 10 kernels":hermes?"160 checks":"Pending","Stock typed TS fails in TypedLib. A local parser patch enables numeric code; the other nine typed workloads still fail. The untyped TS transform remains a distinct control.");
+ card("blue","Static Hermes · typed experiment",runs.some(r=>r.short==="Hermes · typed probe")?"1 / 10 kernels":hermes?"160 checks":"Pending","Stock typed TS fails in TypedLib. A local parser patch enables numeric code; the other nine typed workloads still fail. Scope-matched numeric throughput is parity. The untyped TS transform remains a distinct control.");
 }
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el("option","",t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected}
 function setRun(i){
@@ -36,7 +37,7 @@ function setRun(i){
  const meta=$("run-meta");const info=el("div");info.append(el("h3","",r.title),el("p","",r.version+" · "+r.hardware.cpu+" · "+r.hardware.logical+" logical CPUs · "+r.hardware.os+" "+r.hardware.arch+" · "+r.settings.runs+" trials"));
  const source=el("a","","Raw summary ↗");source.href=r.url;meta.replaceChildren(info,source);
  const available=Object.keys(metrics).filter(k=>k==="executableBytes"?Object.values(r.pipelines).some(p=>p.executableBytes!=null):Object.values(r.pipelines).some(p=>p.summary[k]!=null));
- options($("metric"),available.map(k=>[k,metrics[k]]),$("metric").value);render();
+ options($("metric"),available.map(k=>[k,metrics[k]]),$("metric").value);options($("workload"),Object.entries(labels).filter(([k])=>!r.workloads||r.workloads.includes(k)),$("workload").value);render();
 }
 function render(){
  const r=runs[active], metric=$("metric").value,stat=$("stat").value,key=$("workload").value;
