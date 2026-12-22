@@ -78,5 +78,34 @@ runs.push({engine:"Static Hermes",short:"Hermes · scope",title:"Static Hermes �
  pipelines:Object.fromEntries(Object.entries(scope.kernels.numeric).map(([mode,p])=>["scope-"+mode,{executableBytes:p.bytes??null,
  summary:{throughput:{numeric:p.summary.throughput},processWallMs:p.summary.wallMs,maxRSSKiB:p.summary.rssKiB},
  unavailable:{numeric:p.compile.status!==0?"compile failed":p.summary.valid!==scope.settings.runs?"correctness failed":"not available"}}]))});
-await writeFile(new URL("./data.js",import.meta.url),"// Generated from repository raw summaries; see generate-data.mjs.\nwindow.LAB_RUNS = "+JSON.stringify(runs,null,2)+";\n");
+const baseRuns=[
+ ["handwritten-bun-51057627084/raw/summary.json","Bun","Bun · handwritten","Bun 1.5.0 — handwritten controls",null,
+  "12 successful pipelines. Same-extension erased handwritten TS fails TS18048 in AOT; its exact stripped bytes with JS extension and internal erase both pass. Independent JS changes representation/implementation. Compare this host only.",["handwritten-ts-erased-aot"]],
+ ["handwritten-porffor-51056474261/raw/summary.json","Porffor","Porffor · handwritten","Porffor alpha 28 — handwritten controls",null,
+  "All six native pipelines passed. Independent handwritten JS is a realistic alternative, not same-body; handwritten typed vs erased TS uses identical extension.",[]],
+ ["handwritten-hermes-51056474261/raw/summary.json","Static Hermes","Hermes · handwritten","Static Hermes — stock handwritten controls",null,
+  "All five untyped native pipelines passed. Stock TS transform strips types. Startup/ready sentinel differ, Date.now coarse resolution, shared VM footprint excluded.",[]],
+ ["perry-51057762743/summary.json","Perry","Perry","Perry 0.5.1665 — LLVM native",["rescript-ts","rescript-ts-erased"],
+  "All six pipelines passed, compiler reports 2 native modules and 0 JavaScript routed modules for each. Typed records, AST and options improve; variants and states regress. Same host only.",[]]
+];
+const workloadKeys=["numeric","records","variants","ast","tail","closures","states","options","collections","ui"];
+for(const [path,engine,short,title,erasure,note,missing] of baseRuns){
+ const d=JSON.parse(await readFile(new URL("../results/"+path,import.meta.url),"utf8"));
+ const pipelines=Object.fromEntries(Object.entries(d.pipelines).map(([id,q])=>[id,{executableBytes:q.executableBytes??null,summary:q.summary,correct:q.correctness?.same??null}]));
+ for(const id of missing)pipelines[id]={executableBytes:null,summary:{throughput:{}},correct:false,unavailable:Object.fromEntries(workloadKeys.map(k=>[k,"checker rejected"]))};
+ runs.push({engine,short,title,erasure,note,date:d.date,hardware:d.hardware,settings:d.settings,version:d.bun||d.version||"Source "+d.upstream.slice(0,12),url:"https://github.com/fhammerschmidt/rescript-bun-aot-lab/blob/main/results/"+path,pipelines});
+}
+const scriptBase="benchmarks/scriptc/results/";
+const script=JSON.parse(await readFile(new URL("../"+scriptBase+"receipt.json",import.meta.url),"utf8"));
+const scriptPipelines=Object.fromEntries(Object.entries(script.pipelines).map(([id,q])=>[id,q.summary?{executableBytes:q.executableBytes??null,summary:q.summary,correct:q.correctness?.same??null}:{executableBytes:null,summary:{throughput:{}},correct:false,unavailable:Object.fromEntries(workloadKeys.map(k=>[k,"checker rejected"]))}]));
+const scriptURL="https://github.com/fhammerschmidt/rescript-bun-aot-lab/tree/main/benchmarks/scriptc";
+runs.push({engine:"scriptc",short:"scriptc",title:"scriptc 0.6.0 — full suite",erasure:null,date:script.date,hardware:script.hardware,settings:script.settings,version:script.version,note:"Three native pipelines passed all checks. Full generated typed TS, physically erased generated TS and handwritten erased TS failed strict checking. Native dynamic values are not interpreter or Node islands.",url:scriptURL,pipelines:scriptPipelines});
+const scriptNumericIds=["rescript-ts","rescript-ts-erased","rescript-js","handwritten-ts","handwritten-ts-erased","handwritten-js"];
+const scriptNumeric={};
+for(const id of scriptNumericIds){
+ const n=JSON.parse(await readFile(new URL("../"+scriptBase+"numeric-"+id+".json",import.meta.url),"utf8"));
+ scriptNumeric[id]={executableBytes:null,correct:n.correct,summary:{throughput:{numeric:n.timing.throughputUnitsPerSec},maxRSSKiB:n.timing.maxRSSKiB}};
+}
+runs.push({engine:"scriptc",short:"scriptc · numeric",title:"scriptc 0.6.0 — exact isolated numeric kernel",workloads:["numeric"],erasure:null,date:null,hardware:script.hardware,settings:script.settings,version:script.version,note:"All six isolated numeric implementations compiled natively and passed. Same exact emitted .mts body, annotations only removed, common checker settings; typed ~2.99× faster (3.35× preceding repeat). Not full-suite throughput.",url:scriptURL,pipelines:scriptNumeric});
+await writeFile(new URL("./data.js",import.meta.url),"// Generated from repository raw summaries; see generate-data.mjs.\nwindow.LAB_RUNS = "+JSON.stringify(runs)+";\n");
 

@@ -14,22 +14,25 @@ names["rescript-ts-patched-typed"]="ReScript TS · patched typed";
 names["rescript-ts-erased-isolated"]="Erased TS · default";
 names["rescript-ts-erased-static-builtins"]="Erased TS · matched builtins";
 for(const [mode,label] of [["typed-wrapped","Typed TS · matched scope"],["erased-wrapped","Erased TS · matched scope"],["typed-script-wrapped","Typed TS · script"],["erased-script-wrapped","Erased TS · script"],["typed-wrapped-noinline","Typed TS · no inline"],["erased-wrapped-noinline","Erased TS · no inline"]])names["scope-"+mode]=label;
+Object.assign(names, {"handwritten-ts-erased":"Handwritten TS · erased","handwritten-ts-erased-aot":"Handwritten TS · erased AOT","handwritten-ts-erased-jit":"Handwritten TS · erased JIT","handwritten-ts-internal-erased-aot":"Handwritten TS · internal erasure","handwritten-ts-erased-js-aot":"Handwritten TS → JS","handwritten-js":"Handwritten JS","handwritten-js-aot":"Handwritten JS · AOT","handwritten-js-jit":"Handwritten JS · JIT"});
 const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
 const n = (v,metric) => v == null ? "—" : metric==="throughput" ? (v>=1e6?fmt.format(v/1e6)+" M":v>=1e3?fmt.format(v/1e3)+" k":fmt.format(v)) : metric==="maxRSSKiB" ? fmt.format(v/1024)+" MiB" : metric==="executableBytes" ? (v>=1048576?fmt.format(v/1048576)+" MiB":fmt.format(v/1024)+" KiB") : fmt.format(v)+" ms";
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!=null)a.textContent=txt;return a;};
 const metrics={throughput:"Execution throughput",startupMs:"Cold startup",readyMs:"Ready sentinel",processWallMs:"Process wall time",maxRSSKiB:"Peak RSS",compileMs:"Compilation time",executableBytes:"Executable file size"};
-const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform")||id.includes("no-opt-types"))?"erased":(id.includes("rescript-ts")||id.startsWith("scope-typed"))?"typed":id.includes("rescript-js")?"js":"";
+const colorsFor=id=>id.includes("jit")?"jit":(id.includes("erased")||id.includes("hermes-transform")||id.includes("no-opt-types"))?"erased":(id.includes("rescript-ts")||id.startsWith("scope-typed"))?"typed":id.includes("rescript-js")?"js":id.includes("handwritten-js")?"handwritten-js":"";
 let active=0;
 function ratio(run,key){const pair=run.erasure;if(!pair)return null;return run.pipelines[pair[0]].summary.throughput[key].median/run.pipelines[pair[1]].summary.throughput[key].median}
 function findings(){
  const box=$("findings-cards");box.replaceChildren();
  const bun=runs.slice(0,2).flatMap(r=>Object.keys(labels).map(k=>ratio(r,k)));
- const por=runs.filter(r=>r.engine==="Porffor");const pr=por.flatMap(r=>Object.keys(labels).map(k=>ratio(r,k)));
- const hermes=runs.find(r=>r.engine==="Static Hermes");
+ const por=runs.filter(r=>r.engine==="Porffor"&&r.erasure);const pr=por.flatMap(r=>Object.keys(labels).map(k=>ratio(r,k)));
+ const hermes=runs.find(r=>r.engine==="Static Hermes");const perry=runs.find(r=>r.engine==="Perry");const script=runs.find(r=>r.short==="scriptc · numeric");
  function card(cls,tag,title,body){let a=el("article","card "+cls);a.append(el("div","tag",tag),el("h3","",title),el("p","",body));box.append(a)}
  card("","Bun · two independent runs",Math.min(...bun).toFixed(2)+"–"+Math.max(...bun).toFixed(2)+"×","Typed vs physically erased output: no consistent throughput advantage. Timing varies by workload and host.");
  if(por.length)card("green","Porffor · two native runs",Math.min(...pr).toFixed(2)+"–"+Math.max(...pr).toFixed(2)+"×","Typed medians exceed physical erasure across both runs. In the tuning run, LTO + native CPU adds ~7% geometric-mean throughput to typed code; type optimization has a larger effect.");
  card("blue","Static Hermes · typed experiment",runs.some(r=>r.short==="Hermes · typed probe")?"1 / 10 kernels":hermes?"160 checks":"Pending","Stock typed TS fails in TypedLib. A local parser patch enables numeric code; the other nine typed workloads still fail. Scope-matched numeric throughput is parity. The untyped TS transform remains a distinct control.");
+ if(perry)card("","Perry · native LLVM","Mixed","All six native inputs pass; typed records and options improve, but variants and immutable states regress by roughly 70%.");
+ if(script)card("green","scriptc · isolated native numeric","2.99×","Same-body typed vs erased numeric, repeated with a 3.35× result. Full typed emitted suite fails strict TypeScript checking.");
 }
 function options(s,entries,selected){s.replaceChildren(...entries.map(([v,t])=>{let o=el("option","",t);o.value=v;return o}));if(entries.some(x=>x[0]===selected))s.value=selected}
 function setRun(i){
