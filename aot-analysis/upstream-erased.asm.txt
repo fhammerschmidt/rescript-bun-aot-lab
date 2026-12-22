@@ -1,0 +1,61 @@
+0000000009c458ca <size Expr.res.ts:27>:
+ 9c458ca:	push   %r15
+ 9c458cc:	push   %rbx
+ 9c458cd:	sub    $0x18,%rsp
+ 9c458d1:	cmp    0x28(%r13),%rsp
+ 9c458d5:	jb     9c45ff4 <size Expr.res.ts:27+0x72a>
+ 9c458db:	mov    %rdi,%rbx
+ 9c458de:	test   %rbx,0x68(%r13)
+ 9c458e2:	jne    9c45f17 <size Expr.res.ts:27+0x64d>
+ 9c458e8:	mov    0xc(%rbx),%eax
+ 9c458eb:	add    $0x3,%eax
+ 9c458ee:	lea    0x5(%r14),%ecx
+ 9c458f2:	cmp    $0x3,%eax
+ 9c458f5:	jae    9c458fa <size Expr.res.ts:27+0x30>
+ 9c458f7:	bt     %eax,%ecx
+ 9c458fa:	jae    9c45f17 <size Expr.res.ts:27+0x64d>
+ 9c45900:	mov    0x10(%rbx),%r15
+ 9c45904:	testb  $0x90,0x6(%r15)
+ 9c45909:	je     9c45962 <size Expr.res.ts:27+0x98>
+ 9c4590b:	mov    0x8(%r15),%rax
+ 9c4590f:	sub    0x1878(%r13),%rax
+ 9c45916:	cmp    $0x26b20,%rax
+ 9c4591c:	je     9c45f0b <size Expr.res.ts:27+0x641>
+ 9c45922:	cmp    $0x26b38,%rax
+ 9c45928:	je     9c45f0b <size Expr.res.ts:27+0x641>
+ 9c4592e:	cmp    $0x26a90,%rax
+ 9c45934:	je     9c459dd <size Expr.res.ts:27+0x113>
+ 9c4593a:	cmp    $0x26ad8,%rax
+ 9c45940:	je     9c45bb5 <size Expr.res.ts:27+0x2eb>
+ 9c45946:	mov    -0x68(%r13),%rax
+ 9c4594a:	add    $0x18,%rsp
+ 9c4594e:	pop    %rbx
+ 9c4594f:	pop    %r15
+ 9c45951:	ret
+ 9c45952:	call   9c457d7 <NarrowCharactersOfString with arguments>
+ 9c45957:	mov    %rax,%rdx
+ 9c4595a:	mov    %edi,%esi
+ 9c4595c:	lea    0x5(%r14),%ecx
+ 9c45960:	jmp    9c45977 <size Expr.res.ts:27+0xad>
+ 9c45962:	mov    0x8(%r15),%rax
+ 9c45966:	test   $0x1,%al
+ 9c45968:	jne    9c45952 <size Expr.res.ts:27+0x88>
+ 9c4596a:	testb  $0x4,0x10(%rax)
+ 9c4596e:	je     9c45952 <size Expr.res.ts:27+0x88>
+ 9c45970:	mov    0x8(%rax),%rdx
+ 9c45974:	mov    0x4(%rax),%esi
+ 9c45977:	cmp    $0x3,%esi
+ 9c4597a:	jne    9c45946 <size Expr.res.ts:27+0x7c>
+ 9c4597c:	movzwl (%rdx),%eax
+ 9c4597f:	cmp    $0x6942,%rax
+ 9c45985:	jge    9c45999 <size Expr.res.ts:27+0xcf>
+ 9c45987:	cmp    $0x6156,%rax
+ 9c4598d:	je     9c459b3 <size Expr.res.ts:27+0xe9>
+ 9c4598f:	cmp    $0x654e,%rax
+ 9c45995:	je     9c459d3 <size Expr.res.ts:27+0x109>
+ 9c45997:	jmp    9c45946 <size Expr.res.ts:27+0x7c>
+ 9c45999:	cmp    $0x6942,%rax
+ 9c4599f:	je     9c45ba5 <size Expr.res.ts:27+0x2db>
+ 9c459a5:	cmp    $0x694c,%rax
+ 9c459ab:	je     9c45f01 <size Expr.res.ts:27+0x637>
+ 9c459b1:	jmp    9c45946 <size Expr.res.ts:27+0x7c>

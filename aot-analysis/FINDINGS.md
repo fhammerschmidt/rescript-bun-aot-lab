@@ -60,7 +60,7 @@ jae ...
 bt %eax,%ecx
 jae slow
 ```
-Both then fetch TAG via fixed offset mov 0x10(%rbx),%r15. This is a concrete annotation-only simplification of actual shape-check code, not a throughput claim. The snapshot inspection and raw log files were lost in an executor reset; summary above records observed values. Rerun snapshot verification before relying on timing or claiming raw artifact preservation.
+Both then fetch TAG via fixed offset mov 0x10(%rbx),%r15. This is a concrete annotation-only simplification of actual shape-check code, not a throughput claim. Re-ran this exact snapshot inspection following an executor reset; the same results were reproduced. See upstream-reports.json and upstream-typed/erased.asm.txt. Reproduce with inspect-upstream-snapshots.sh (optionally RESCRIPT_SOURCE pointing at the pinned checkout).
 
 ### Speculative Bun int32 (not ReScript emitter behavior)
 
@@ -76,3 +76,5 @@ Exact pinned release source files read and inspected:
 - [exe_format/image.rs](https://github.com/oven-sh/bun/blob/9749a871ac9f4fec0bc51eea60116890314e5e37/src/exe_format/image.rs) defines executable sections including payload. Default executable has no user function symbol from this fixture; symbol option is necessary here.
 
 Recommendation: annotation preservation can alter layout tests and calls, sometimes beneficial, sometimes not; Bun inference is already strong for local closed-world code. Separate exact annotations-erased control from JS-vs-TS emitter structure before drawing conclusions. Do not extrapolate to One native or the full benchmarks without independent validation.
+
+Restored after executor reset: the main controls, snapshot controls, and wrapping int32 fixture were re-run successfully. See raw-reports.json, control-results.txt, upstream-reports.json and wrapping-reports.json/results, plus local and upstream symbol-scoped assembly excerpts. To reproduce wrapping run `BUN=/absolute/bun ./wrapping.sh`; the script regenerates typed/erased fixtures, compiles all and verifies the six boundary inputs and negative compile.
