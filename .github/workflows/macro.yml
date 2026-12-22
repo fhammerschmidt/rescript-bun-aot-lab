@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'benchmarks/macro/**'
+      - '!benchmarks/macro/navier/**'
       - 'benchmarks/current-compiler.json'
       - 'benchmarks/tsn/**'
       - '.github/workflows/macro.yml'

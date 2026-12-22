@@ -1,0 +1,10 @@
+{
+  "workload": "navier",
+  "upstream": "https://github.com/WebKit/JetStream/blob/19027ebd82a40f3a39ab2b3c1ef5ad87118d4147/workloads/Octane/navier-stokes.js",
+  "revision": "19027ebd82a40f3a39ab2b3c1ef5ad87118d4147",
+  "license": "MIT (Copyright 2013 the V8 project authors; 2009 Oliver Hunt; notice in upstream.js), accompanying Octane LICENSE.upstream",
+  "canonical": {"n": 15, "seed": 0, "resolution": 128, "pressureIterations": 20, "expected": 77},
+  "timing": {"n": 15, "unit": "simulation frames"},
+  "adaptation": "Fixed 128x128 resolution, original 20 pressure iterations, 0.1 timestep, six normal JS arrays, same point coordinates and velocities, diffusion copies, pressure solve, advection, projection, boundaries and injection interval. UI callbacks are inlined; each invocation resets all arrays, and seed modulo six changes initial injection delay. The upstream benchmark checks 100 density cells at frame 15; our verifier compares every density cell and also checks both the original and a bounded weighted full-density checksum. This is a JetStream-derived workload, not an official JetStream score.",
+  "rescript": "Normal ReScript 13 stdlib build; bounds-proven Array.getUnsafe/Array.setUnsafe and Array.push with inline wrappers; typed floating-point operations and integer indices. No handwritten external or generated output patches."
+}

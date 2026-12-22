@@ -35,7 +35,7 @@ function summarize(name,root,runURL){
  assert.deepEqual(receipt.calibration,config);
  assert.deepEqual(config,{schemaVersion:1,...expected,sampleRuns:7,compileTrials:2,workloads:{[name]:{warmups:expected.warmups,repetitions:expected.repetitions}}});
  assert.equal(receipt.source,sha(join(repo,"benchmarks/macro",name,"Kernel.res")),"wrong ReScript source");
- const sources=["Kernel.res","handwritten.ts","handwritten-js.mjs","upstream.ts","verify.mjs","LICENSE.upstream","provenance.json"];
+ const sources=["Kernel.res","handwritten.ts","handwritten-js.mjs",name==="navier"?"upstream.js":"upstream.ts","verify.mjs","LICENSE.upstream","provenance.json"];
  assert.deepEqual(receipt.macro,Object.fromEntries(sources.map(p=>[p,sha(join(repo,"benchmarks/macro",name,p))])),"macro source changed");
  assert.equal(receipt.upstreamVerification,sha(join(b,"generated/upstream-verification.json")));
  const verification=json(join(b,"generated/upstream-verification.json"));
@@ -105,10 +105,11 @@ if(mode==="--validate"){
  const result=summarize(arg1,resolve(arg2),arg3);
  console.log(JSON.stringify({name:arg1,verified:Object.fromEntries(Object.entries(result.engines).map(([k,v])=>[k,Object.values(v.pipelines).filter(p=>p.correct).length]))}));
 }else{
- assert(mode==="--publish","usage: --validate <workload> <artifact-root> <run-url> | --publish <artifact-root> <run-url>");
+ assert(["--publish","--publish-jetstream"].includes(mode),"usage: --validate <workload> <artifact-root> <run-url> | --publish | --publish-jetstream <artifact-root> <run-url>");
  const root=resolve(arg1),runURL=arg2;
- const result=Object.keys(workloads).map(name=>summarize(name,join(root,"macro-"+name),runURL));
+ const jetstream=mode==="--publish-jetstream";
+ const result=Object.keys(workloads).filter(name=>jetstream?name==="navier":name!=="navier").map(name=>summarize(name,join(root,"macro-"+name),runURL));
  assert(result.every(w=>w.protocol===result[0].protocol),"Do not mix macro protocols");
  if(result[0].protocol==="macro-fixed-v3")for(const w of result)for(const key of ["buildMode","runtimePackage","runtimeVersion"])assert.equal(w[key],result[0][key],"Different ReScript runtimes across macro workloads");
- writeFileSync(join(repo,"docs/macro/data.json"),JSON.stringify({status:"complete",workloads:result})+"\n");
+ writeFileSync(join(repo,jetstream?"docs/jetstream/data.json":"docs/macro/data.json"),JSON.stringify({status:"complete",workloads:result})+"\n");
 }

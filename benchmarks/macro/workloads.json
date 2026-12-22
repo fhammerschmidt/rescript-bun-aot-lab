@@ -46,5 +46,29 @@
         1023
       ]
     ]
+  },
+  "navier": {
+    "n": 15,
+    "warmups": 2,
+    "repetitions": 2,
+    "unit": "simulation frames",
+    "checks": [
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        15,
+        42
+      ],
+      [
+        15,
+        1023
+      ]
+    ]
   }
 }

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
-for(const [pagePath,prefix] of [['index.html','./'],['core/index.html','../'],['macro/index.html','../']]){
+for(const [pagePath,prefix] of [['index.html','./'],['core/index.html','../'],['macro/index.html','../'],['jetstream/index.html','../']]){
  const page = new URL(pagePath, import.meta.url);
  let html = await readFile(page, 'utf8');
  for (const name of ['atlas.css', 'favicon.svg']) {

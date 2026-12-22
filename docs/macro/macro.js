@@ -1,5 +1,5 @@
 const labels={node:"Node.js",bun:"Bun",porffor:"Porffor",hermes:"Static Hermes",perry:"Perry",scriptc:"scriptc",tsn:"TSN"};
-const titles={crc32:"CRC32 · byte processing",pipeline:"Data-processing pipeline"};
+const titles={crc32:"CRC32 · byte processing",pipeline:"Data-processing pipeline",navier:"Navier–Stokes · fluid simulation"};
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a;};
 const format=(v,metric)=>!Number.isFinite(v)?"—":new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(metric==="maxRSSKiB"?v/1024:metric==="executableBytes"?v/1048576:v)+(metric==="throughput"?" /s":metric==="maxRSSKiB"||metric==="executableBytes"?" MiB":" ms");
 function laneList(engine,form){

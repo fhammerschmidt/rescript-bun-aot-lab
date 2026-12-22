@@ -1,11 +1,11 @@
-import {readFileSync,writeFileSync} from "node:fs";
+import {readFileSync,writeFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {join,resolve} from "node:path";
 import assert from "node:assert/strict";
 const [src,target]=process.argv.slice(2).map(p=>resolve(p)),b=join(target,"benchmarks");
 const sha=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
 const receiptPath=join(b,"generated/receipt.json"),receipt=JSON.parse(readFileSync(receiptPath,"utf8"));
-const paths=["Kernel.res","handwritten.ts","handwritten-js.mjs","upstream.ts","verify.mjs","LICENSE.upstream","provenance.json"];
+const paths=["Kernel.res","handwritten.ts","handwritten-js.mjs",existsSync(join(src,"upstream.js"))?"upstream.js":"upstream.ts","verify.mjs","LICENSE.upstream","provenance.json"];
 receipt.macro=Object.fromEntries(paths.map(p=>[p,sha(join(src,p))]));
 for(const p of paths.slice(0,3))assert.equal(sha(join(b,p)),receipt.macro[p]);
 receipt.upstreamVerification=sha(join(b,"generated/upstream-verification.json"));
