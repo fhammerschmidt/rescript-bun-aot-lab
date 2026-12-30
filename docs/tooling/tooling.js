@@ -26,9 +26,52 @@ function render(data){
      const bar=el("div","bar"),track=el("div","bar-track"),fill=el("div","bar-fill "+s.tool);
      fill.style.width=(100*s[stat]/max)+"%";track.append(fill);
      bar.append(el("span","",names[s.tool]),track,el("span","bar-value",ms(s[stat])));bar.setAttribute("aria-label",names[s.tool]+" "+ms(s[stat]));group.append(bar);
+      if(stat==="median"&&s.phaseMedian&&Object.keys(s.phaseMedian).length>1)group.append(el("p","phase-times",Object.entries(s.phaseMedian).map(([k,v])=>k+" "+ms(v)).join(" · ")));
     }card.append(group);
    }$("charts").append(card);
   }
  }$("stat").addEventListener("change",draw);draw();
 }
 try{const r=await fetch("./data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(r.status);render(await r.json());}catch(e){$("baseline-status").textContent="Awaiting verified data";console.error(e)}
+
+async function renderPaired(){
+ const response=await fetch("./paired-data.json?v="+Date.now(),{cache:"no-store"});
+ if(!response.ok)return;
+ const d=await response.json();if(d.schema!==3||d.status!=="complete")return;
+ $("paired-status").textContent=d.samples+" rotated samples on one "+d.hardware.cpu+". p95 is the sample maximum; shorter is better.";
+ $("port-status").textContent="Verified paired run";
+ $("paired-raw").href=d.runURL;$("paired-raw").textContent="Verified paired raw results ↗";
+ const scope=$("paired-scope");scope.replaceChildren();
+ for(const lane of ["original","port"]){
+  const s=d.scopes[lane],block=el("article","chart");
+  block.append(el("h3","",lane==="original"?"Original TypeScript":"ReScript + residual TypeScript"));
+  block.append(el("p","",s.authored.typescript+" TS/TSX + "+s.authored.declarations+" declarations; "+s.authored.rescript+" ReScript + "+s.authored.interfaces+" interfaces (authored production source files)."));
+  for(const p of ["ios","android","web"]){const v=s.platforms[p];block.append(el("p","",p+": actual TS roots "+v.realRoots.toLocaleString()+", resolved "+v.realProgram.toLocaleString()+"; production-only roots "+v.productionRoots.toLocaleString()+", resolved "+v.productionProgram.toLocaleString()));}
+  scope.append(block);
+ }
+ const metrics=[
+  ["01 / READY","Actual project check","real-project",["all"],"Actual application commands. ReScript compiles and emits, then residual TS checks three platforms. Original checks all three. Test roots in TS configs are retained."],
+  ["02 / CHECK","Production-only readiness","production-only",["all"],"Explicit production roots, same platform resolver configuration. Test roots and emitted ReScript JS roots excluded, genuine runtime dependencies retained."],
+  ["03 / EDIT","Incremental feedback","incremental",["no-op","leaf","shared"],"Warm web TS cache, plus incremental ReScript for the port. Equivalent leaf and shared public type edits. Not the full three-platform gate."],
+  ["04 / FORMAT","Formatting","format-write",["all"],"All authored production source files, deliberately dirtied with leading whitespace. Own language formatter; source sizes differ."],
+  ["05 / VERIFY","Format clean check","format-check",["all"],"Each formatter checks its own output. All files changed during dirty write and negative checks detected bad formatting."]
+ ];
+ function drawPaired(){
+  const target=$("paired-charts");target.replaceChildren();const stat=$("stat").value;
+  for(const [index,title,metric,scopes,description] of metrics){
+   const card=el("article","chart");card.append(el("div","chart-index",index),el("h3","",title),el("p","",description));
+   for(const name of scopes){
+    const rows=d.series.filter(s=>s.metric===metric&&s.scope===name);
+    const group=el("div","bar-group");if(name!=="all")group.append(el("h4","",name));
+    const max=Math.max(...rows.map(s=>s[stat]),1);
+    for(const s of rows){
+      const label=s.lane==="original"?"TypeScript":"ReScript + TS";
+      const bar=el("div","bar"),track=el("div","bar-track"),fill=el("div","bar-fill "+(s.lane==="original"?"ts7":"rescript"));
+      fill.style.width=(100*s[stat]/max)+"%";track.append(fill);bar.append(el("span","",label),track,el("span","bar-value",ms(s[stat])));bar.setAttribute("aria-label",label+" "+ms(s[stat]));group.append(bar);
+    }card.append(group);
+   }target.append(card);
+  }
+ }
+ $("stat").addEventListener("change",drawPaired);drawPaired();
+}
+try{await renderPaired()}catch(e){console.error(e)}
