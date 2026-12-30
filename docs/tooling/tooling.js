@@ -26,7 +26,6 @@ function render(data){
      const bar=el("div","bar"),track=el("div","bar-track"),fill=el("div","bar-fill "+s.tool);
      fill.style.width=(100*s[stat]/max)+"%";track.append(fill);
      bar.append(el("span","",names[s.tool]),track,el("span","bar-value",ms(s[stat])));bar.setAttribute("aria-label",names[s.tool]+" "+ms(s[stat]));group.append(bar);
-      if(stat==="median"&&s.phaseMedian&&Object.keys(s.phaseMedian).length>1)group.append(el("p","phase-times",Object.entries(s.phaseMedian).map(([k,v])=>k+" "+ms(v)).join(" · ")));
     }card.append(group);
    }$("charts").append(card);
   }
@@ -38,7 +37,12 @@ async function renderPaired(){
  const response=await fetch("./paired-data.json?v="+Date.now(),{cache:"no-store"});
  if(!response.ok)return;
  const d=await response.json();if(d.schema!==3||d.status!=="complete")return;
- $("paired-status").textContent=d.samples+" rotated samples on one "+d.hardware.cpu+". p95 is the sample maximum; shorter is better.";
+ $("paired-status").textContent=d.samples+" rotated samples on one "+d.hardware.cpu+". Medians only; three samples do not establish tail latency.";
+ const pair=(metric,scope="all")=>["original","port"].map(lane=>d.series.find(s=>s.lane===lane&&s.metric===metric&&s.scope===scope).median);
+ const [realOriginal,realPort]=pair("real-project"),[prodOriginal,prodPort]=pair("production-only"),[leafOriginal,leafPort]=pair("incremental","leaf");
+ const change=(a,b)=>Math.abs((b-a)/a*100).toFixed(1)+"% "+(b>a?"slower":"faster");
+ const finding=$("paired-finding");finding.replaceChildren();
+ for(const [label,detail] of [["Full shipped check",change(realOriginal,realPort)],["Production-only",change(prodOriginal,prodPort)],["Warm leaf edit",(leafOriginal/leafPort).toFixed(1)+"× faster"]]){const card=el("div","finding");card.append(el("small","",label),el("strong","",detail));finding.append(card);}
  $("port-status").textContent="Verified paired run";
  $("paired-raw").href=d.runURL;$("paired-raw").textContent="Verified paired raw results ↗";
  const scope=$("paired-scope");scope.replaceChildren();
@@ -57,7 +61,7 @@ async function renderPaired(){
   ["05 / VERIFY","Format clean check","format-check",["all"],"Each formatter checks its own output. All files changed during dirty write and negative checks detected bad formatting."]
  ];
  function drawPaired(){
-  const target=$("paired-charts");target.replaceChildren();const stat=$("stat").value;
+  const target=$("paired-charts");target.replaceChildren();const stat="median";
   for(const [index,title,metric,scopes,description] of metrics){
    const card=el("article","chart");card.append(el("div","chart-index",index),el("h3","",title),el("p","",description));
    for(const name of scopes){
@@ -68,10 +72,11 @@ async function renderPaired(){
       const label=s.lane==="original"?"TypeScript":"ReScript + TS";
       const bar=el("div","bar"),track=el("div","bar-track"),fill=el("div","bar-fill "+(s.lane==="original"?"ts7":"rescript"));
       fill.style.width=(100*s[stat]/max)+"%";track.append(fill);bar.append(el("span","",label),track,el("span","bar-value",ms(s[stat])));bar.setAttribute("aria-label",label+" "+ms(s[stat]));group.append(bar);
+      if(s.phaseMedian&&Object.keys(s.phaseMedian).length>1)group.append(el("p","phase-times",Object.entries(s.phaseMedian).map(([k,v])=>k+" "+ms(v)).join(" · ")));
     }card.append(group);
    }target.append(card);
   }
  }
- $("stat").addEventListener("change",drawPaired);drawPaired();
+ drawPaired();
 }
 try{await renderPaired()}catch(e){console.error(e)}
