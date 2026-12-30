@@ -154,6 +154,27 @@ jobs:
               echo "::warning::Development tooling artifact did not match current pins"
             fi
           fi
+      - name: Download paired development tooling results
+        id: paired_tooling_archive
+        if: steps.tooling.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.tooling.outputs.run_id }}
+          name: tooling-bluesky-paired
+          path: .work/paired-tooling-publish
+          digest-mismatch: error
+      - name: Verify paired development tooling results
+        env:
+          TOOLING_RUN: ${{ steps.tooling.outputs.run_id }}
+          PAIRED_STATUS: ${{ steps.paired_tooling_archive.outcome }}
+        run: |
+          if [ "$PAIRED_STATUS" = success ] && [ -n "$TOOLING_RUN" ]; then
+            if ! node docs/generate-paired-tooling-data.mjs .work/paired-tooling-publish/paired-results.json "https://github.com/$GITHUB_REPOSITORY/actions/runs/$TOOLING_RUN"; then
+              echo "::warning::Paired tooling artifact did not match current pins"
+            fi
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs

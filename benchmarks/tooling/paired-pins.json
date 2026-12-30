@@ -1,0 +1,96 @@
+{
+  "original": {
+    "repository": "bluesky-social/social-app",
+    "commit": "9d1a840c3c3849df9652565e729e8bd530c65a02",
+    "lockSha256": "dca8dc68fbb0b986cc39ceda9c53f533b5e3ab4c1e3cfdd465422179a9a3d936"
+  },
+  "port": {
+    "repository": "fhammerschmidt/bluesky-social-app-rescript",
+    "commit": "250bacd2650b7fac4c8bec9fe45baa9177fc0cd5",
+    "tree": "d704b270eba6809dae06649bdf4b081ac95c2ffb",
+    "lockSha256": "6531df365df79510fc2465b538bd9b2a58f77766cd4f584236c4db68390f8f65",
+    "compilerCommit": "105c0b4040c01305419822e797e4dd294bcf3695",
+    "compilerVersion": "13.0.0-alpha.8",
+    "emittedJS": 2801
+  },
+  "node": "24.24.0",
+  "projectNode": "24.22.1",
+  "pnpm": "12.16.1",
+  "typescript": "7.1.2",
+  "prettier": "3.9.6",
+  "samples": 3,
+  "expectedScopes": {
+    "original": {
+      "authored": {
+        "typescript": 2093,
+        "declarations": 3,
+        "rescript": 0,
+        "interfaces": 0,
+        "bytes": 9088520,
+        "sha256": "ec1b44283f81fa697b736c1c1f6abad42282ae3a209af5bd8b57cd172740ba80"
+      },
+      "platforms": {
+        "ios": {
+          "realRoots": 3142,
+          "realProgram": 6687,
+          "productionRoots": 2882,
+          "productionProgram": 6325,
+          "transitiveTestlike": [
+            "src/state/queries/notifications/grouped/__fixtures__/index.ts"
+          ]
+        },
+        "android": {
+          "realRoots": 3143,
+          "realProgram": 6689,
+          "productionRoots": 2883,
+          "productionProgram": 6327,
+          "transitiveTestlike": [
+            "src/state/queries/notifications/grouped/__fixtures__/index.ts"
+          ]
+        },
+        "web": {
+          "realRoots": 108,
+          "realProgram": 5633,
+          "productionRoots": 108,
+          "productionProgram": 5633,
+          "transitiveTestlike": [
+            "src/state/queries/notifications/grouped/__fixtures__/index.ts"
+          ]
+        }
+      }
+    },
+    "port": {
+      "authored": {
+        "typescript": 60,
+        "declarations": 1822,
+        "rescript": 2795,
+        "interfaces": 930,
+        "bytes": 12106608,
+        "sha256": "f8862b3c830d69b4f5ea9cb1fa41de895576fcd114057b89b8481ba5ee028a84"
+      },
+      "platforms": {
+        "ios": {
+          "realRoots": 5914,
+          "realProgram": 9434,
+          "productionRoots": 2665,
+          "productionProgram": 5424,
+          "transitiveTestlike": []
+        },
+        "android": {
+          "realRoots": 5915,
+          "realProgram": 9436,
+          "productionRoots": 2666,
+          "productionProgram": 5427,
+          "transitiveTestlike": []
+        },
+        "web": {
+          "realRoots": 4,
+          "realProgram": 736,
+          "productionRoots": 4,
+          "productionProgram": 736,
+          "transitiveTestlike": []
+        }
+      }
+    }
+  }
+}
