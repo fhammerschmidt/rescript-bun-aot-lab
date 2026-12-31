@@ -1,0 +1,14 @@
+{
+  "name": "rescript-compiler-scalability",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "benchmark": "node scale.mjs"
+  },
+  "dependencies": {
+    "rescript": "13.0.0-alpha.8",
+    "@rescript/runtime": "13.0.0-alpha.8",
+    "typescript": "7.1.2"
+  }
+}
