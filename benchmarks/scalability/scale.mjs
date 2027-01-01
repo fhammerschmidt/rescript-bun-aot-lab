@@ -7,10 +7,12 @@ import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {packedWorkload} from './packed.mjs';
 
 const TOOLCHAIN = fileURLToPath(new URL('./node_modules',import.meta.url));
 const OUT = path.resolve(process.env.OUT ?? 'scale-output-'+new Date().toISOString().replaceAll(':','-'));
-const SIZES = (process.env.SIZES ?? '28,280,2800').split(',').map(Number);
+const PACKING = process.env.PACKING === undefined ? null : Number(process.env.PACKING);
+const SIZES = (process.env.SIZES ?? (PACKING === null ? '28,280,2800' : '280,2800')).split(',').map(Number);
 const SAMPLES = Number(process.env.SAMPLES ?? 4);
 const rs = path.join(TOOLCHAIN,'rescript/cli/rescript.js');
 const ts = path.join(TOOLCHAIN, 'typescript/bin/tsc');
@@ -18,6 +20,7 @@ const rsPlatform = '@rescript/'+process.platform+'-'+process.arch;
 const tsPlatform = '@typescript/typescript-'+process.platform+'-'+process.arch;
 assert(SIZES.length>0 && new Set(SIZES).size===SIZES.length && SIZES.every(n=>Number.isSafeInteger(n)&&n>=2&&n<=9999),'SIZES must be unique integers, 2–9999');
 assert(Number.isSafeInteger(SAMPLES)&&SAMPLES>=1,'SAMPLES must be a positive integer');
+assert(PACKING===null || (Number.isSafeInteger(PACKING)&&PACKING>=Math.max(...SIZES)&&PACKING<=9999),'PACKING must be an integer >= largest SIZES value and <=9999');
 assert(!fs.existsSync(OUT),'Use a new OUT directory');
 const version = p => JSON.parse(fs.readFileSync(path.join(TOOLCHAIN,p,'package.json'),'utf8')).version;
 const command = (cwd,lane) => lane === 'rs' ? [rs,'build'] :
@@ -91,8 +94,10 @@ function generate(n,lane){
   else json(path.join(dir,'tsconfig.json'),{compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',strict:true,allowImportingTsExtensions:true,types:[],skipLibCheck:false,noEmit:true,incremental:true},include:['src/*.ts']});
   const suffix=lane==='rs'?'.res':'.ts';
   fs.writeFileSync(path.join(dir,'src','Shared'+suffix),lane==='rs'?rsShared:tsShared);
-  for(let i=1;i<n;i++)fs.writeFileSync(path.join(dir,'src',name(i)+suffix),lane==='rs'?rsModule(i):tsModule(i));
-  const graph=Array.from({length:n-1},(_,x)=>[x+1,parents(x+1)]);
+  const packed=PACKING===null?null:packedWorkload(n,PACKING,lane,parents,name);
+  if(packed)for(const [module,contents] of packed.sources)fs.writeFileSync(path.join(dir,'src',module+suffix),contents);
+  else for(let i=1;i<n;i++)fs.writeFileSync(path.join(dir,'src',name(i)+suffix),lane==='rs'?rsModule(i):tsModule(i));
+  const graph=Array.from({length:n-1},(_,x)=>[x+1,packed?packed.imports.get(name(x+1)).filter(m=>m!=='Shared').map(m=>Number(m.slice(1))):parents(x+1)]);
   const depth=Array(n).fill(0);
   for(const [i,p] of graph)depth[i]=1+Math.max(0,...p.map(x=>depth[x]));
   const fanout=Array(n).fill(0);
@@ -109,8 +114,8 @@ for(let i=1;i<${n};i++){
 }
 console.log(JSON.stringify(rows));
 `;
-  fs.writeFileSync(path.join(dir,'verify.mjs'),runner);
-  return {dir,lane,suffix,source:fingerprint(dir,suffix),graph:{modules:n,edges:n-1+graph.reduce((s,[,p])=>s+p.length,0),maxDepth:Math.max(...depth),maxFanout:Math.max(...fanout),leafDependents:fanout[n-1]}};
+  fs.writeFileSync(path.join(dir,'verify.mjs'),packed?.verify??runner);
+  return {dir,lane,suffix,source:fingerprint(dir,suffix),imports:packed?.imports,graph:{modules:n,edges:n-1+graph.reduce((s,[,p])=>s+p.length,0),maxDepth:Math.max(...depth),maxFanout:Math.max(...fanout),leafDependents:fanout[n-1],...(packed?{logicalModules:PACKING,logicalEdges:packed.logicalEdges,minUnitsPerFile:Math.min(...packed.groupSizes),maxUnitsPerFile:Math.max(...packed.groupSizes)}:{})}};
 }
 function compile(p,opts) {return run(p.dir,command(p.dir,p.lane),opts);}
 function clean(p){if(p.lane==='rs'){fs.rmSync(path.join(p.dir,'lib'),{recursive:true,force:true});for(const f of files(p.dir,'.res.mjs'))fs.unlinkSync(f);}else {fs.rmSync(path.join(p.dir,'.tsbuildinfo'),{force:true});if(p.lane==='ts-emit')fs.rmSync(path.join(p.dir,'dist'),{recursive:true,force:true});}}
@@ -134,13 +139,14 @@ function verifyImportGraph(p,n){
   for(let i=1;i<n;i++){
     const source=fs.readFileSync(path.join(p.dir,subdir,name(i)+ext),'utf8');
     const actual=[...source.matchAll(/from "\.\/([A-Za-z0-9]+)(?:\.res)?\.(?:mjs|js|ts)"/g)].map(m=>m[1]).sort();
-    assert.deepEqual(actual,['Shared',...parents(i).map(name)].sort());
+    assert.deepEqual(actual,p.imports?.get(name(i))??['Shared',...parents(i).map(name)].sort());
   }
 }
 function assertRestored(p,base){assert.deepEqual(fingerprint(p.dir,p.suffix),p.source);if(p.lane!=='ts')assert.deepEqual(outputHash(p),base);}
-const leafEdit=s=>s.replace(/ \+ 1(?=;?\n)/,' + 2');
+const replaceLast=(s,old,next)=>{const index=s.lastIndexOf(old);assert(index>=0);return s.slice(0,index)+next+s.slice(index+old.length);};
+const leafEdit=s=>replaceLast(s,' + 1',' + 2');
 const sharedEdit=(p,s)=>p.lane==='rs'?s.replace('weight: int}', 'weight: int, note?: string}') :s.replace('weight: number}', 'weight: number; note?: string}');
-const negativeLeaf=(p,s)=>p.lane==='rs'?s.replace('{item, total}','{item, total: "invalid"}'):s.replace('return {item, total};','return {item, total: "invalid"};');
+const negativeLeaf=(p,s)=>p.lane==='rs'?replaceLast(s,'{item, total}','{item, total: "invalid"}'):replaceLast(s,'return {item, total};','return {item, total: "invalid"};');
 const negativeShared=(p,s)=>p.lane==='rs'?s.replace('weight: int}','weight: string}') :s.replace('weight: number}','weight: string}');
 function measurement(p,phase,n,sample,rows,opts={}){
   const result=compile(p,opts);
@@ -164,12 +170,13 @@ assert.match(run(process.cwd(),[rs,'--version']).stdout,/13\.0\.0-alpha\.8/);
 const binarySha256=Object.fromEntries([rsPlatform+'/bin/rescript.exe',rsPlatform+'/bin/bsc.exe',tsPlatform+'/lib/tsc'].map(p=>[p,digest(fs.readFileSync(path.join(TOOLCHAIN,p)))]));
 const lock=JSON.parse(fs.readFileSync(new URL('./package-lock.json',import.meta.url),'utf8'));
 const packages=Object.fromEntries(['rescript','@rescript/runtime',rsPlatform,'typescript',tsPlatform].map(p=>[p,{version:version(p),integrity:lock.packages['node_modules/'+p].integrity}]));
-const info={binarySha256,packages,node:process.version,rescript:version('rescript'),rescriptRuntime:version('@rescript/runtime'),typescriptNative:version('typescript'),os:os.version(),release:os.release(),architecture:os.arch(),cpu:os.cpus()[0]?.model,logicalCpuCount:os.availableParallelism(),memory:os.totalmem(),samples:SAMPLES,commands:{rs:command('', 'rs').slice(1),ts:command('','ts').slice(1),'ts-emit':command('','ts-emit').slice(1)},startedAt:new Date().toISOString(),sizes:[],rows:[]};
+const info={binarySha256,packages,node:process.version,rescript:version('rescript'),rescriptRuntime:version('@rescript/runtime'),typescriptNative:version('typescript'),os:os.version(),release:os.release(),architecture:os.arch(),cpu:os.cpus()[0]?.model,logicalCpuCount:os.availableParallelism(),memory:os.totalmem(),samples:SAMPLES,packing:PACKING,commands:{rs:command('', 'rs').slice(1),ts:command('','ts').slice(1),'ts-emit':command('','ts-emit').slice(1)},startedAt:new Date().toISOString(),sizes:[],rows:[]};
 fs.mkdirSync(OUT,{recursive:true});
+const cases=[];
 for(const n of SIZES){
   const a=generate(n,'rs'),b=generate(n,'ts'),c=generate(n,'ts-emit');
   assert.deepEqual(a.graph,b.graph);assert.deepEqual(a.graph,c.graph);assert.deepEqual(b.source,c.source);
-  const reference=expected(n),leafReference=expected(n,true),baselines={};
+  const reference=expected(PACKING??n),leafReference=expected(PACKING??n,true),baselines={};
   // Untimed warm-up, semantic parity, real graph and negative controls.
   for(const p of [a,b,c]){
     compile(p);check(p,reference);verifyImportGraph(p,n);baselines[p.lane]=outputHash(p);
@@ -186,7 +193,13 @@ for(const n of SIZES){
     }
   }
   assert.equal(b.resolvedProgramFiles,c.resolvedProgramFiles);
-  for(let sample=1;sample<=SAMPLES;sample++){
+  const entry={n,a,b,c,baselines,reference,leafReference};
+  cases.push(entry);
+  if(PACKING===null)for(let sample=1;sample<=SAMPLES;sample++)runSample(entry,sample);
+  info.sizes.push({n,graph:a.graph,source:{rs:a.source,ts:b.source,'ts-emit':c.source},resolvedTsProgramFiles:b.resolvedProgramFiles,emittedRs:baselines.rs,emittedTs:baselines['ts-emit'],reference,leafReference});
+  json(path.join(OUT,'partial.json'),info);
+}
+function runSample({n,a,b,c,baselines,reference,leafReference},sample){
     const order=[[a,b,c],[c,b,a],[b,c,a],[a,c,b],[b,a,c],[c,a,b]][(sample-1)%6];
     for(const p of order){clean(p);measurement(p,'cold',n,sample,info.rows);assertRestored(p,baselines[p.lane]);}
     for(const p of order){measurement(p,'warm-noop',n,sample,info.rows);assertRestored(p,baselines[p.lane]);}
@@ -199,9 +212,11 @@ for(const n of SIZES){
       compile(p);check(p,reference);assertRestored(p,baselines[p.lane]);
     }
     json(path.join(OUT,'partial.json'),info);
-  }
-  info.sizes.push({n,graph:a.graph,source:{rs:a.source,ts:b.source,'ts-emit':c.source},resolvedTsProgramFiles:b.resolvedProgramFiles,emittedRs:baselines.rs,emittedTs:baselines['ts-emit'],reference,leafReference});
-  json(path.join(OUT,'partial.json'),info);
+}
+if(PACKING!==null){
+  assert(cases.every(c=>c.reference===cases[0].reference && c.leafReference===cases[0].leafReference));
+  // Alternate physical sizes across samples to avoid a simple time-order bias.
+  for(let sample=1;sample<=SAMPLES;sample++)for(const entry of sample%2?cases:[...cases].reverse())runSample(entry,sample);
 }
 const median=xs=>{let s=[...xs].sort((a,b)=>a-b);return (s[(s.length-1)>>1]+s[s.length>>1])/2;};
 info.summary=[];

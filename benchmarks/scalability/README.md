@@ -43,3 +43,21 @@ Four phases:
 Every timed edit is reverted and rebuilt before the next phase. Order rotates across lanes and samples. The runner checks actual import graphs, compares deterministic runtime values from every module against an independent reference, checks restoration of emitted JS/source hashes, and requires actual type errors for negative controls in both the leaf and the shared type. TypeScript's no-emit lane uses Node type stripping for the untimed runtime checks; the emit lane executes its emitted JS.
 
 This is a synthetic workload, not a claim that the languages have identical semantics, optimizers or artifact formats. Compare the two emit lanes for the closest build-readiness comparison. The check-only lane provides additional context. The tests do not measure bundling, editor/watch latency, UI code, or a full product build.
+
+## Keep the program size fixed; change the physical module count
+
+The usual size sweep increases both modules and total authored work. To investigate the cost of module granularity separately, run:
+
+```sh
+PACKING=2800 SIZES=280,2800 npm run benchmark
+```
+
+This keeps 2,799 logical work units plus the shared type module in both variants. Each unit has a distinct named type, score function and evaluation function, and the same logical dependency edges and runtime inputs in each language. The 280-file variant packs the work units into 279 files of ten or eleven units each, plus Shared. The 2,800-file variant has one work unit per file. References within a physical module become local calls, while references across modules retain real imports. The harness verifies those actual physical import graphs and the same complete runtime output and leaf-edit output across both sizes, and alternates the order of the sizes between samples.
+
+This is still a synthetic experiment: changes to file boundaries also change cross-module edges, optimization opportunities, and the size of the file that must be recompiled after a leaf edit. It does not isolate a particular compiler phase. The output records both logical and physical graph sizes and actual authored byte counts.
+
+For a quick packed smoke test:
+
+```sh
+PACKING=28 SIZES=4,28 SAMPLES=1 npm run benchmark
+```
