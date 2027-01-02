@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "Exact raw archives reproducing the current publicly published atlas; no superseded or raylib data.",
+  "validation": {
+    "source": "612d1d2bc2b067534f086104ce0dd4eeb9a5b5c3",
+    "zipDigests": "Matched GitHub Actions artifact SHA-256 and integrity tests.",
+    "generator": "All five generated data files byte-identical to both current committed snapshots and actual deployed data.",
+    "pins": {
+      "emitter": "05f5c8e3cab7d39d4386e91348e9d990ff227de3",
+      "runtimePackage": "7ea92e71b518f46c8d285e66dbd60538fc81be0551c48d15730be27ffdfffdd0",
+      "coreProtocol": "same-runner-calibrated-v4",
+      "macroProtocol": "macro-fixed-v3",
+      "bluesky": "9d1a840c3c3849df9652565e729e8bd530c65a02",
+      "port": "250bacd2650b7fac4c8bec9fe45baa9177fc0cd5"
+    }
+  },
+  "archives": [
+    {
+      "run": 51125443479,
+      "artifact": 17575944432,
+      "name": "current-benchmarks",
+      "sha256": "fd452192721d36ed92443e0816c776a23f203c33ab7e0d80e09ae6390d3cb221",
+      "bytes": 113897,
+      "source": "4b2b04fbb486d178f76a6aea2add97c0a37eb085",
+      "expires": "2027-01-05T18:06:09Z",
+      "file": "current-benchmarks.zip"
+    },
+    {
+      "run": 51138442018,
+      "artifact": 17582022660,
+      "name": "macro-crc32",
+      "sha256": "156dc27004472e156326f3384dfcbdc9616b11a45e3e7c8e4ba82da45e707441",
+      "bytes": 37708,
+      "source": "c857ece33c4080f335042c064798f7758f279353",
+      "expires": "2027-01-05T18:53:04Z",
+      "file": "macro-crc32.zip"
+    },
+    {
+      "run": 51138442018,
+      "artifact": 17580099882,
+      "name": "macro-pipeline",
+      "sha256": "99781a2c244023c6bf55929cfb72ef3c430bc7e1bf6f9d924c1912755964de11",
+      "bytes": 39732,
+      "source": "c857ece33c4080f335042c064798f7758f279353",
+      "expires": "2027-01-05T18:47:15Z",
+      "file": "macro-pipeline.zip"
+    },
+    {
+      "run": 51138441909,
+      "artifact": 17581976960,
+      "name": "macro-navier",
+      "sha256": "2ddd7f52b524d8d0dc3647db810591a81736b6346a0112ea0e67806691ad78f1",
+      "bytes": 43924,
+      "source": "c857ece33c4080f335042c064798f7758f279353",
+      "expires": "2027-01-05T18:50:57Z",
+      "file": "macro-navier.zip"
+    },
+    {
+      "run": 51146916678,
+      "artifact": 17585734649,
+      "name": "tooling-bluesky",
+      "sha256": "d2827b8379df21745724b4292a9f14133921c3d37dde511953a27315c9f45f0f",
+      "bytes": 2290,
+      "source": "b11007629a1eec662192485b3250793ca5ef9472",
+      "expires": "2027-01-05T19:34:28Z",
+      "file": "tooling-bluesky.zip"
+    },
+    {
+      "run": 52705886959,
+      "artifact": 18222197719,
+      "name": "tooling-bluesky-paired",
+      "sha256": "0b9ad0721b4ebbafd2a7ab5a4cad97c68933ef14bcadde5f8d87a04026360282",
+      "bytes": 3265,
+      "source": "9efeacf291297c7afcc78ba6fcdc9c7a71190f28",
+      "expires": "2027-01-13T07:57:22Z",
+      "file": "tooling-bluesky-paired.zip"
+    }
+  ],
+  "publishedData": {
+    "docs/data.js": "5b244be0009ea7267848c9497c3c174c85bfa3a297bebe1de9492f124589c9dc",
+    "docs/macro/data.json": "8a4ae98fb9ca9c71faeff1ad1dcc72d5864b41bdf3deb7ff4fcda95ce8bee08f",
+    "docs/jetstream/data.json": "834885a473eddc7d97baa4e2e94a0d54cdce6dfc357b51252e9ba33703c99c58",
+    "docs/tooling/data.json": "d49bc374c7890a9b68751cd4d1126ae2d81c46c044918d6b288b851640d031fb",
+    "docs/tooling/paired-data.json": "756f997499d684c2616d97dd5575b816ed5bc574ea37870f6cf80cf932c462a8"
+  },
+  "note": "Paired main run 52842692965 is newer and validates, but the live paired dataset still cites run 52705886959. This archive contains only publicly displayed data."
+}
